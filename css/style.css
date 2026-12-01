@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    Aplikasi Belajar - Modern Mobile-First Stylesheet
    ========================================================================== */
 
@@ -3216,7 +3216,7 @@ body {
   }
 
   .bottom-nav-bar::before {
-    content: "🎓 EduSmart 9B";
+    content: "🎓 EduSmart";
     display: block;
     font-size: 18px;
     font-weight: 800;
@@ -3497,4 +3497,235 @@ body {
   font-size: 11.5px;
   font-weight: 700;
   cursor: pointer;
+}
+
+/* ==========================================================================
+   PORTAL GURU & ADMIN + GAMBAR MATERI / SOAL
+   ========================================================================== */
+.profile-admin-btn {
+  border-color: var(--border-dark);
+  background: var(--bg-card);
+  color: var(--text-main);
+}
+.profile-admin-btn:hover {
+  background: var(--bg-card-subtle);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.admin-standalone-screen {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-app);
+  z-index: 260;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(18px);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.admin-standalone-screen.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.admin-tabs-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+.admin-tab-btn {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: var(--bg-app);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.admin-tab-btn.active {
+  background: var(--primary);
+  color: #FFFFFF;
+  border-color: var(--primary);
+}
+
+.admin-screen-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.admin-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.admin-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.admin-card-header,
+.admin-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.admin-card-header h3,
+.admin-list-header h3 {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.admin-cancel-edit-btn {
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card-subtle);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-textarea {
+  resize: vertical;
+  min-height: 68px;
+  font-family: inherit;
+}
+
+.admin-upload-box {
+  border: 1.5px dashed var(--border-dark);
+  border-radius: var(--radius-md);
+  padding: 10px;
+  background: var(--bg-app);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.admin-file-input {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  width: 100%;
+}
+.admin-image-preview-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.admin-image-preview {
+  max-width: 100%;
+  max-height: 180px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  object-fit: contain;
+}
+.admin-clear-img-btn {
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--danger);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-filter-select {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-app);
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.admin-item-row {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  background: var(--bg-app);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.admin-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.admin-item-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.admin-pill {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 99px;
+  background: var(--primary-bg);
+  color: var(--primary);
+}
+.admin-item-thumb {
+  width: 100%;
+  max-height: 140px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+}
+.admin-item-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.quiz-question-image,
+.module-uploaded-image {
+  width: 100%;
+  max-height: 240px;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  margin: 10px 0;
+  background: var(--bg-app);
+}
+
+@media (min-width: 768px) {
+  .admin-standalone-screen {
+    max-width: 900px;
+    height: 90vh;
+    margin: auto;
+    top: 5vh;
+    bottom: 5vh;
+    border-radius: 24px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+  }
 }
