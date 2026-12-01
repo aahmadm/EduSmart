@@ -29,6 +29,12 @@ document.addEventListener("DOMContentLoaded", () => {
     return "IX";
   };
 
+  const makeLocalAvatarSvg = (name = "S") => {
+    const initials = String(name).trim().split(/\s+/).slice(0, 2).map(w => w.charAt(0).toUpperCase()).join("") || "S";
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 150 150"><rect width="150" height="150" rx="75" fill="#16A34A"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="56" font-weight="700">${initials}</text></svg>`;
+    return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+  };
+
   const getDefaultTasksForLevel = (level, isDemoDefault = false) => {
     const lvl = String(level || "9");
     let raw = initialData.tugasList;
@@ -602,12 +608,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const user = appState.user;
     document.getElementById("header-user-name").textContent = user.nama;
     document.getElementById("greeting-name").textContent = user.nama;
-    const headerAvatar = document.getElementById("header-avatar");
-    if (headerAvatar && user.avatar) headerAvatar.src = user.avatar;
-    const profileAvatar = document.getElementById("profile-avatar-img");
-    if (profileAvatar && user.avatar) profileAvatar.src = user.avatar;
-    const sidebarAvatar = document.getElementById("sidebar-user-avatar");
-    if (sidebarAvatar && user.avatar) sidebarAvatar.src = user.avatar;
+    const fallbackAvatar = makeLocalAvatarSvg(user.nama);
+    [document.getElementById("header-avatar"), document.getElementById("profile-avatar-img"), document.getElementById("sidebar-user-avatar")].forEach(imgEl => {
+      if (!imgEl) return;
+      imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = fallbackAvatar; };
+      imgEl.src = user.avatar || fallbackAvatar;
+    });
     const sidebarName = document.getElementById("sidebar-user-name");
     if (sidebarName) sidebarName.textContent = user.nama;
     const sidebarSub = document.getElementById("sidebar-user-sub");
@@ -1728,7 +1734,7 @@ document.addEventListener("DOMContentLoaded", () => {
         email,
         noHp,
         password,
-        avatar: `https://ui-avatars.com/api/?name=${encodeURIComponent(nama)}&background=16A34A&color=fff&size=150`,
+        avatar: makeLocalAvatarSvg(nama),
         streakHari: 0,
         targetHarianPersen: 0,
         waktuBelajarHariIni: "0j 0m",
