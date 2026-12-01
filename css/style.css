@@ -234,9 +234,13 @@ body {
   flex-direction: column;
 }
 
-/* Ketika Dibuka di Layar HP Asli */
-@media (max-width: 500px) {
-  body {
+/* Ketika Dibuka di Layar HP Asli (Portrait <= 600px atau HP Landscape / APK WebView) */
+@media (max-width: 600px), (max-width: 767px) and (pointer: coarse) {
+  html, body {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    overscroll-behavior-y: none;
     padding: 0;
     background: var(--bg-app);
   }
@@ -246,16 +250,82 @@ body {
   .smartphone-frame {
     width: 100%;
     height: 100vh;
+    height: 100dvh;
     border-radius: 0;
     padding: 0;
     box-shadow: none;
     background: transparent;
+    transform: none !important;
+    margin: 0 !important;
   }
   .smartphone-screen {
     border-radius: 0;
   }
   .phone-btn-silent, .phone-btn-vol-up, .phone-btn-vol-down, .phone-btn-power, .phone-screen-glare, .phone-notch-bar, .phone-home-indicator-bar {
     display: none;
+  }
+
+  /* Hilangkan sudut melengkung bezel iPhone di overlay & drawer HP asli */
+  .modal-overlay,
+  .sidebar-overlay {
+    border-radius: 0;
+  }
+  .sidebar-panel {
+    width: min(84vw, 310px);
+    overflow-y: auto;
+    padding-top: calc(20px + env(safe-area-inset-top));
+    padding-bottom: calc(20px + env(safe-area-inset-bottom));
+  }
+
+  /* Safe area notch & navigation bar Android/iOS */
+  .app-header {
+    padding-top: calc(12px + env(safe-area-inset-top));
+  }
+  .quiz-app-bar,
+  .module-app-bar,
+  .ai-tutor-app-bar {
+    padding-top: calc(12px + env(safe-area-inset-top));
+  }
+  .bottom-nav-bar {
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+  .modal-sheet {
+    max-height: 88dvh;
+    padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  }
+  .quiz-screen-footer,
+  .module-screen-footer,
+  .ai-tutor-input-bar {
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+
+  /* Cegah auto-zoom input di HP & perbaiki scroll container */
+  .auth-input,
+  .ai-tutor-textarea,
+  .admin-filter-select,
+  #search-mapel-input {
+    font-size: 16px;
+  }
+  .app-content,
+  .quiz-screen-content,
+  .module-reader-content,
+  .ai-tutor-messages-area,
+  .admin-screen-content,
+  .modal-sheet {
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@media (max-width: 420px) {
+  .auth-row-2 {
+    grid-template-columns: 1fr;
+  }
+  .learning-stats-grid {
+    gap: 6px;
+  }
+  .stat-chip {
+    padding: 8px 8px;
   }
 }
 
@@ -397,11 +467,13 @@ body {
 .user-profile-badge {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   cursor: pointer;
   padding: 4px 8px 4px 4px;
   border-radius: var(--radius-full);
   transition: var(--transition-fast);
+  min-width: 0;
+  flex: 1;
 }
 .user-profile-badge:hover {
   background: var(--bg-card-subtle);
@@ -418,16 +490,20 @@ body {
 }
 
 .user-name-display {
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 700;
   color: var(--text-main);
   letter-spacing: -0.2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .icon-btn {
