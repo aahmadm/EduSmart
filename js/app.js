@@ -517,7 +517,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 Bab ${mod.no}: ${mod.judul}
               </h2>
             </div>
-            <span style="font-size: 26px;">📐</span>
+            <span style="font-size: 26px;">${activeModuleState.mapel?.icon || "📘"}</span>
           </div>
 
           <div style="background: var(--bg-card-subtle); padding: 10px 12px; border-radius: var(--radius-md); font-size: 12px; margin-top: 6px;">
@@ -662,10 +662,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const modalDetail = document.getElementById("modal-detail-mapel");
     if (modalDetail) modalDetail.classList.remove("active");
 
-    // Ambil data modul matematika sesuai bab
+    // Ambil data modul sesuai mata pelajaran & bab
     let moduleData = null;
     if (mapel.id === "matematika" && initialData.modulMatematikaKelas9) {
       moduleData = initialData.modulMatematikaKelas9.find(m => m.id === bab.modulId || m.no === bab.no);
+    } else if (mapel.id === "ipa" && initialData.modulIpaKelas9) {
+      moduleData = initialData.modulIpaKelas9.find(m => m.id === bab.modulId || m.no === bab.no);
     }
 
     if (!moduleData) {

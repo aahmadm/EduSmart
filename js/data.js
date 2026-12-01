@@ -95,12 +95,12 @@ const initialData = {
       progress: 68,
       soalKey: "kuisIpaKelas9",
       babList: [
-        { no: 1, judul: "Sistem Reproduksi & Pewarisan Sifat", durasi: "45m", selesai: true },
-        { no: 2, judul: "Sistem Peredaran Darah & Ekskresi", durasi: "50m", selesai: false, aktif: true },
-        { no: 3, judul: "Listrik Dinamis dalam Kehidupan Sehari-hari", durasi: "55m", selesai: false },
-        { no: 4, judul: "Kemagnetan & Pemanfaatannya dalam Teknologi", durasi: "50m", selesai: false },
-        { no: 5, judul: "Partikel Materi: Atom, Ion, & Molekul", durasi: "40m", selesai: false },
-        { no: 6, judul: "Bioteknologi Pangan Ramah Lingkungan", durasi: "45m", selesai: false }
+        { no: 1, judul: "Sistem Reproduksi & Pewarisan Sifat", durasi: "16 Menit Baca", selesai: true, modulId: "ipa-bab-1" },
+        { no: 2, judul: "Sistem Peredaran Darah & Ekskresi", durasi: "18 Menit Baca", selesai: false, aktif: true, modulId: "ipa-bab-2" },
+        { no: 3, judul: "Listrik Dinamis dalam Kehidupan Sehari-hari", durasi: "20 Menit Baca", selesai: false, modulId: "ipa-bab-3" },
+        { no: 4, judul: "Kemagnetan & Pemanfaatannya dalam Teknologi", durasi: "16 Menit Baca", selesai: false, modulId: "ipa-bab-4" },
+        { no: 5, judul: "Partikel Materi: Atom, Ion, & Molekul", durasi: "15 Menit Baca", selesai: false, modulId: "ipa-bab-5" },
+        { no: 6, judul: "Bioteknologi Pangan Ramah Lingkungan", durasi: "15 Menit Baca", selesai: false, modulId: "ipa-bab-6" }
       ]
     },
     {
@@ -1746,6 +1746,459 @@ const initialData = {
           ],
           kunci: "B",
           penjelasan: "Total kelereng n(S) = 5 + 3 + 2 = 10. Kelereng biru n(B) = 3. Peluang P(B) = n(B) / n(S) = 3/10."
+        }
+      ]
+    }
+  ],
+
+  // ==========================================================================
+  // MODUL PEMBELAJARAN IPA KELAS 9 SMP (KURIKULUM MERDEKA / FASE D)
+  // Berisi 6 Bab Lengkap: Biologi, Fisika, & Kimia Terpadu
+  // ==========================================================================
+  modulIpaKelas9: [
+    {
+      id: "ipa-bab-1",
+      no: 1,
+      judul: "Sistem Reproduksi & Pewarisan Sifat",
+      mapel: "IPA",
+      kelas: "Kelas IX SMP",
+      kurikulum: "Kurikulum Merdeka / Fase D",
+      waktuBaca: "16 Menit Baca",
+      totalHalaman: 3,
+      capaian: [
+        "Membedakan pembelahan sel secara Mitosis dan Meiosis beserta fungsi biologisnya.",
+        "Memahami struktur organ reproduksi manusia serta proses fertilisasi.",
+        "Menganalisis Hukum Mendel I dan II dalam persilangan monohibrid dan dihibrid."
+      ],
+      petaKonsep: "Pembelahan Sel (Mitosis & Meiosis) ➔ Sistem Reproduksi Manusia ➔ DNA & Kromosom ➔ Hukum Mendel",
+      materiHtml: `
+        <div class="module-section-card">
+          <div class="module-badge-topic">Bagian 1: Pembelahan Sel</div>
+          <p class="module-lead-text">
+            Sel tubuh dan sel kelamin memperbanyak diri melalui dua jenis pembelahan utama:
+          </p>
+          <div class="formula-box">
+            <div class="formula-title">Perbandingan Mitosis vs Meiosis:</div>
+            <div class="formula-item">• Mitosis: Terjadi pada sel tubuh (somatis), menghasilkan 2 sel anakan identik (diploid / 2n), berfungsi untuk pertumbuhan dan perbaikan jaringan.</div>
+            <div class="formula-item">• Meiosis: Terjadi pada sel kelamin (gamet), menghasilkan 4 sel anakan berbeda (haploid / n), berfungsi menjaga jumlah kromosom keturunan tetap konstan.</div>
+          </div>
+          <div class="tips-box">
+            <strong>💡 Urutan Fase Pembelahan (PMAT):</strong><br>
+            <strong>P</strong>rofase ➔ <strong>M</strong>etafase (kromosom di bidang ekuator/tengah) ➔ <strong>A</strong>nafase (ditarik ke kutub) ➔ <strong>T</strong>elofase (terbentuk 2 inti sel baru).
+          </div>
+        </div>
+
+        <div class="module-section-card">
+          <div class="module-badge-topic">Bagian 2: Pewarisan Sifat (Hukum Mendel)</div>
+          <p class="module-lead-text">
+            Sifat makhluk hidup dikendalikan oleh gen di dalam DNA/kromosom. Gen dominan ditulis huruf kapital (misal <strong>M</strong> = merah), sedangkan gen resesif huruf kecil (<strong>m</strong> = putih).
+          </p>
+          <div class="formula-box">
+            <div class="formula-title">Rasio Fenotipe Persilangan F₂ (Sesama Heterozigot):</div>
+            <div class="formula-item">• Monohibrid Dominan Penuh (Mm × Mm): 3 : 1 (3 Dominan : 1 Resesif)</div>
+            <div class="formula-item">• Monohibrid Intermediet (Mm × Mm): 1 : 2 : 1 (Merah : Merah Muda : Putih)</div>
+            <div class="formula-item">• Dihibrid 2 Sifat Beda (BbKk × BbKk): 9 : 3 : 3 : 1</div>
+          </div>
+        </div>
+      `,
+      contohSoal: [
+        {
+          no: 1,
+          judul: "Persilangan Monohibrid Dominan Penuh",
+          soal: "Tanaman berbunga merah homozigot (MM) disilangkan dengan tanaman berbunga putih (mm). Jika F₁ disilangkan sesamanya dan menghasilkan 120 tanaman F₂, berapakah perkiraan jumlah tanaman berbunga merah?",
+          diketahui: "P₁: MM (merah) × mm (putih). Total keturunan F₂ = 120 tanaman.",
+          ditanya: "Jumlah tanaman F₂ berbunga merah",
+          pembahasan: `
+            1. P₁: MM × mm ➔ F₁ = 100% Mm (Merah, karena M dominan).<br>
+            2. P₂: Mm × Mm ➔ F₂ menghasilkan genotipe: MM, Mm, Mm, mm.<br>
+            3. Rasio fenotipe F₂ = 3 Merah (MM, 2Mm) : 1 Putih (mm).<br>
+            4. Jumlah bunga merah = (3 / 4) × 120 = <strong>90 tanaman</strong>.
+          `,
+          hasil: "90 tanaman berbunga merah"
+        }
+      ],
+      cekPemahaman: [
+        {
+          id: "cp-ipa-1",
+          pertanyaan: "Pembelahan sel yang menghasilkan 4 sel anakan dengan jumlah kromosom setengah dari sel induk (haploid/n) adalah ...",
+          opsi: [
+            { label: "A", teks: "Mitosis pada sel kulit" },
+            { label: "B", teks: "Meiosis pada pembentukan sel gamet" },
+            { label: "C", teks: "Amitosis pada bakteri" },
+            { label: "D", teks: "Regenerasi sel otot" }
+          ],
+          kunci: "B",
+          penjelasan: "Meiosis terjadi pada organ reproduksi untuk membentuk sel gamet (sperma/ovum) dengan jumlah kromosom haploid (n) dan menghasilkan 4 sel anakan."
+        }
+      ]
+    },
+    {
+      id: "ipa-bab-2",
+      no: 2,
+      judul: "Sistem Peredaran Darah & Ekskresi",
+      mapel: "IPA",
+      kelas: "Kelas IX SMP",
+      kurikulum: "Kurikulum Merdeka / Fase D",
+      waktuBaca: "18 Menit Baca",
+      totalHalaman: 3,
+      capaian: [
+        "Mengidentifikasi komponen darah (plasma, eritrosit, leukosit, trombosit) dan mekanisme transfusi golongan darah ABO.",
+        "Membedakan jalur peredaran darah kecil (pulmonalis) dan peredaran darah besar (sistemik).",
+        "Memahami fungsi 4 organ ekskresi manusia: Ginjal, Kulit, Paru-paru, dan Hati."
+      ],
+      petaKonsep: "Komponen & Golongan Darah ➔ Ruang Jantung & Pembuluh Darah ➔ Mekanisme Ekskresi (Ginjal/Nefron)",
+      materiHtml: `
+        <div class="module-section-card">
+          <div class="module-badge-topic">Bagian 1: Komponen & Golongan Darah</div>
+          <div class="formula-box">
+            <div class="formula-title">4 Komponen Utama Darah:</div>
+            <div class="formula-item">• Eritrosit (Sel Darah Merah): Mengikat O₂ menggunakan Hemoglobin (Hb).</div>
+            <div class="formula-item">• Leukosit (Sel Darah Putih): Melawan kuman/bakteri penyakit.</div>
+            <div class="formula-item">• Trombosit (Keping Darah): Membantu pembekuan darah saat luka.</div>
+            <div class="formula-item">• Plasma Darah: Cairan pengangkut sari makanan, hormon, dan sisa metabolisme.</div>
+          </div>
+          <div class="tips-box">
+            <strong>💡 Transfusi Darah ABO:</strong><br>
+            • Golongan <strong>O</strong> = <em>Donor Universal</em> (tidak punya aglutinogen A/B).<br>
+            • Golongan <strong>AB</strong> = <em>Resipien Universal</em> (tidak punya antibodi anti-A/anti-B).
+          </div>
+        </div>
+
+        <div class="module-section-card">
+          <div class="module-badge-topic">Bagian 2: Jantung & Pembuluh Darah</div>
+          <div class="formula-box">
+            <div class="formula-title">Aliran Peredaran Darah Ganda:</div>
+            <div class="formula-item">• Peredaran Darah Kecil: Bilik Kanan ➔ Paru-paru ➔ Serambi Kiri (tukar CO₂ menjadi O₂).</div>
+            <div class="formula-item">• Peredaran Darah Besar: Bilik Kiri ➔ Seluruh Tubuh ➔ Serambi Kanan (edarkan O₂).</div>
+          </div>
+        </div>
+
+        <div class="module-section-card">
+          <div class="module-badge-topic">Bagian 3: Sistem Ekskresi (Ginjal)</div>
+          <p class="module-lead-text">
+            Ginjal menyaring darah melalui jutaan unit fungsional bernama <strong>nefron</strong> dalam 3 tahap berurutan:
+          </p>
+          <div class="formula-box">
+            <div class="formula-title">3 Tahap Pembentukan Urine:</div>
+            <div class="formula-item">1. Filtrasi (Glomerulus): Menyaring darah ➔ menghasilkan Urine Primer.</div>
+            <div class="formula-item">2. Reabsorpsi (Tubulus Kontortus Proksimal): Menyerap kembali zat berguna (glukosa, asam amino) ➔ Urine Sekunder.</div>
+            <div class="formula-item">3. Augmentasi (Tubulus Kontortus Distal): Menambah zat sisa (urea, ion) ➔ Urine Sesungguhnya.</div>
+          </div>
+        </div>
+      `,
+      contohSoal: [
+        {
+          no: 1,
+          judul: "Analisis Gangguan pada Nefron Ginjal",
+          soal: "Hasil uji laboratorium urine seorang pasien menunjukkan adanya kandungan glukosa (uji Benedict berwarna merah bata). Bagian nefron manakah yang mengalami gangguan?",
+          diketahui: "Urine mengandung glukosa (positif uji Benedict).",
+          ditanya: "Bagian nefron yang terganggu",
+          pembahasan: `
+            Pada kondisi normal, glukosa masih lolos pada tahap Filtrasi di glomerulus, lalu harus <strong>diserap kembali 100%</strong> pada tahap <strong>Reabsorpsi</strong> di Tubulus Kontortus Proksimal (TKP).<br>
+            Jika masih ada glukosa di urine akhir, berarti terjadi gangguan reabsorpsi di <strong>Tubulus Kontortus Proksimal</strong>.
+          `,
+          hasil: "Tubulus Kontortus Proksimal (tahap Reabsorpsi)"
+        }
+      ],
+      cekPemahaman: [
+        {
+          id: "cp-ipa-2",
+          pertanyaan: "Ruang jantung manusia yang bertugas memompa darah kaya oksigen (O₂) ke seluruh tubuh adalah ...",
+          opsi: [
+            { label: "A", teks: "Serambi Kanan" },
+            { label: "B", teks: "Bilik Kanan" },
+            { label: "C", teks: "Serambi Kiri" },
+            { label: "D", teks: "Bilik Kiri" }
+          ],
+          kunci: "D",
+          penjelasan: "Bilik Kiri memiliki dinding otot paling tebal karena harus memompa darah beroksigen ke seluruh tubuh melalui aorta."
+        }
+      ]
+    },
+    {
+      id: "ipa-bab-3",
+      no: 3,
+      judul: "Listrik Dinamis dalam Kehidupan Sehari-hari",
+      mapel: "IPA",
+      kelas: "Kelas IX SMP",
+      kurikulum: "Kurikulum Merdeka / Fase D",
+      waktuBaca: "20 Menit Baca",
+      totalHalaman: 3,
+      capaian: [
+        "Menghitung kuat arus listrik, beda potensial, dan hambatan menggunakan Hukum Ohm.",
+        "Menghitung hambatan pengganti pada rangkaian seri dan paralel.",
+        "Menghitung besar energi listrik, daya listrik, serta perkiraan biaya rekening listrik bulanan."
+      ],
+      petaKonsep: "Arus & Hukum Ohm (V = I·R) ➔ Rangkaian Seri & Paralel ➔ Daya & Energi Listrik (kWh)",
+      materiHtml: `
+        <div class="module-section-card">
+          <div class="module-badge-topic">Bagian 1: Kuat Arus & Hukum Ohm</div>
+          <div class="formula-box">
+            <div class="formula-title">Rumus Dasar Listrik Dinamis:</div>
+            <div class="formula-item">• Kuat Arus: I = Q / t  (Ampere)</div>
+            <div class="formula-item">• Hukum Ohm: V = I × R  (V = Volt, I = Ampere, R = Ohm/Ω)</div>
+            <div class="formula-item">• Hambatan Kawat: R = ρ × (L / A)</div>
+          </div>
+        </div>
+
+        <div class="module-section-card">
+          <div class="module-badge-topic">Bagian 2: Rangkaian Seri & Paralel</div>
+          <div class="formula-box">
+            <div class="formula-title">Hambatan Pengganti:</div>
+            <div class="formula-item">• Rangkaian Seri (arus sama): R_total = R₁ + R₂ + R₃</div>
+            <div class="formula-item">• Rangkaian Paralel (tegangan sama): 1 / R_total = (1 / R₁) + (1 / R₂) + (1 / R₃)</div>
+          </div>
+        </div>
+
+        <div class="module-section-card">
+          <div class="module-badge-topic">Bagian 3: Daya & Biaya Energi Listrik</div>
+          <div class="formula-box">
+            <div class="formula-title">Energi & Daya Listrik:</div>
+            <div class="formula-item">• Daya Listrik: P = V × I = I² × R = V² / R  (Watt)</div>
+            <div class="formula-item">• Energi Listrik: W = P × t  (Joule atau kWh)</div>
+            <div class="formula-item">• Konversi kWh: 1 kWh = 1.000 Watt × 1 jam</div>
+          </div>
+        </div>
+      `,
+      contohSoal: [
+        {
+          no: 1,
+          judul: "Menghitung Biaya Rekening Listrik Rumah",
+          soal: "Sebuah rumah menggunakan 4 lampu masing-masing 25 Watt yang menyala selama 10 jam setiap hari. Jika tarif listrik Rp 1.500 per kWh, berapa biaya pemakaian lampu tersebut selama 30 hari?",
+          diketahui: "4 lampu × 25 W = 100 W; t = 10 jam/hari; waktu = 30 hari; tarif = Rp 1.500/kWh",
+          ditanya: "Total biaya listrik selama 30 hari",
+          pembahasan: `
+            1. Daya total: P = 4 × 25 W = 100 Watt.<br>
+            2. Energi harian: W_hari = 100 W × 10 jam = 1.000 Wh = 1 kWh.<br>
+            3. Energi 30 hari: W_bulan = 1 kWh × 30 = 30 kWh.<br>
+            4. Biaya total: 30 kWh × Rp 1.500 = <strong>Rp 45.000</strong>.
+          `,
+          hasil: "Rp 45.000"
+        }
+      ],
+      cekPemahaman: [
+        {
+          id: "cp-ipa-3",
+          pertanyaan: "Dua buah resistor masing-masing bernilai 6 Ω dan 3 Ω dirangkai secara paralel. Hambatan penggantinya adalah ...",
+          opsi: [
+            { label: "A", teks: "9 Ω" },
+            { label: "B", teks: "4,5 Ω" },
+            { label: "C", teks: "2 Ω" },
+            { label: "D", teks: "1,5 Ω" }
+          ],
+          kunci: "C",
+          penjelasan: "1/R_p = 1/6 + 1/3 = 1/6 + 2/6 = 3/6. Maka R_p = 6 / 3 = 2 Ω."
+        }
+      ]
+    },
+    {
+      id: "ipa-bab-4",
+      no: 4,
+      judul: "Kemagnetan & Pemanfaatannya dalam Teknologi",
+      mapel: "IPA",
+      kelas: "Kelas IX SMP",
+      kurikulum: "Kurikulum Merdeka / Fase D",
+      waktuBaca: "16 Menit Baca",
+      totalHalaman: 3,
+      capaian: [
+        "Mengklasifikasikan bahan feromagnetik, paramagnetik, dan diamagnetik serta 3 cara membuat magnet.",
+        "Menghitung besar Gaya Lorentz (F = B · I · L) dan menentukan arahnya.",
+        "Menghitung tegangan, arus, dan jumlah lilitan pada transformator (trafo step-up & step-down)."
+      ],
+      petaKonsep: "Sifat Magnet ➔ Gaya Lorentz ➔ Induksi Elektromagnetik ➔ Transformator (Trafo)",
+      materiHtml: `
+        <div class="module-section-card">
+          <div class="module-badge-topic">Bagian 1: Sifat Bahan & Gaya Lorentz</div>
+          <div class="formula-box">
+            <div class="formula-title">Klasifikasi Bahan Magnetik:</div>
+            <div class="formula-item">• Feromagnetik (ditarik kuat): Besi, Baja, Nikel, Kobalt.</div>
+            <div class="formula-item">• Paramagnetik (ditarik lemah): Aluminium, Platina.</div>
+            <div class="formula-item">• Diamagnetik (ditolak lemah): Emas, Bismut, Seng.</div>
+          </div>
+          <div class="formula-box">
+            <div class="formula-title">Rumus Gaya Lorentz:</div>
+            <div class="formula-item">F = B × I × L  (F = Newton, B = Tesla, I = Ampere, L = meter)</div>
+          </div>
+        </div>
+
+        <div class="module-section-card">
+          <div class="module-badge-topic">Bagian 2: Transformator (Trafo)</div>
+          <p class="module-lead-text">
+            Trafo berfungsi menaikkan (<em>Step-Up</em>: V_s &gt; V_p, N_s &gt; N_p) atau menurunkan (<em>Step-Down</em>: V_s &lt; V_p, N_s &lt; N_p) tegangan listrik AC.
+          </p>
+          <div class="formula-box">
+            <div class="formula-title">Persamaan Trafo Ideal:</div>
+            <div class="formula-item">V_p / V_s = N_p / N_s = I_s / I_p</div>
+          </div>
+        </div>
+      `,
+      contohSoal: [
+        {
+          no: 1,
+          judul: "Menghitung Tegangan Sekunder Transformator",
+          soal: "Sebuah trafo ideal memiliki jumlah lilitan primer 500 lilitan dan lilitan sekunder 100 lilitan. Jika tegangan primer sebesar 220 Volt, berapakah tegangan keluarannya (sekunder)?",
+          diketahui: "N_p = 500, N_s = 100, V_p = 220 V",
+          ditanya: "Tegangan sekunder (V_s)",
+          pembahasan: `
+            V_p / V_s = N_p / N_s<br>
+            220 / V_s = 500 / 100<br>
+            220 / V_s = 5<br>
+            V_s = 220 / 5 = <strong>44 Volt</strong> (Trafo Step-Down).
+          `,
+          hasil: "44 Volt"
+        }
+      ],
+      cekPemahaman: [
+        {
+          id: "cp-ipa-4",
+          pertanyaan: "Kawat berarus listrik 2 A sepanjang 50 cm berada tegak lurus dalam medan magnet 4 Tesla. Besar Gaya Lorentz yang dialami kawat adalah ...",
+          opsi: [
+            { label: "A", teks: "4 Newton" },
+            { label: "B", teks: "8 Newton" },
+            { label: "C", teks: "40 Newton" },
+            { label: "D", teks: "400 Newton" }
+          ],
+          kunci: "A",
+          penjelasan: "Ubah panjang L = 50 cm = 0,5 m. Gaya Lorentz F = B × I × L = 4 × 2 × 0,5 = 4 Newton."
+        }
+      ]
+    },
+    {
+      id: "ipa-bab-5",
+      no: 5,
+      judul: "Partikel Materi: Atom, Ion, & Molekul",
+      mapel: "IPA",
+      kelas: "Kelas IX SMP",
+      kurikulum: "Kurikulum Merdeka / Fase D",
+      waktuBaca: "15 Menit Baca",
+      totalHalaman: 3,
+      capaian: [
+        "Mengidentifikasi partikel subatomik: Proton (+), Neutron (netral), dan Elektron (-).",
+        "Menghitung jumlah proton, elektron, dan neutron dari notasi atom (Nomor Atom Z dan Nomor Massa A).",
+        "Membedakan molekul unsur, molekul senyawa, kation (+), dan anion (-)."
+      ],
+      petaKonsep: "Subatomik (p, n, e) ➔ Notasi Atom ➔ Pembentukan Ion ➔ Molekul Unsur & Senyawa",
+      materiHtml: `
+        <div class="module-section-card">
+          <div class="module-badge-topic">Bagian 1: Partikel Penyusun Atom</div>
+          <div class="formula-box">
+            <div class="formula-title">Notasi Atom (ᴬ_Z X):</div>
+            <div class="formula-item">• Nomor Atom (Z) = Jumlah Proton = Jumlah Elektron (pada atom netral)</div>
+            <div class="formula-item">• Nomor Massa (A) = Jumlah Proton + Jumlah Neutron</div>
+            <div class="formula-item">• Jumlah Neutron = A - Z</div>
+          </div>
+          <div class="tips-box">
+            <strong>💡 Pembentukan Ion:</strong><br>
+            • <strong>Kation (Ion Positif)</strong>: Atom melepas elektron (contoh: Na⁺).<br>
+            • <strong>Anion (Ion Negatif)</strong>: Atom menangkap elektron (contoh: Cl⁻).
+          </div>
+        </div>
+
+        <div class="module-section-card">
+          <div class="module-badge-topic">Bagian 2: Molekul Unsur vs Senyawa</div>
+          <div class="formula-box">
+            <div class="formula-title">Perbedaan Jenis Molekul:</div>
+            <div class="formula-item">• Molekul Unsur: Gabungan atom-atom sejenis (contoh: O₂, H₂, N₂, O₃).</div>
+            <div class="formula-item">• Molekul Senyawa: Gabungan atom-atom berbeda jenis (contoh: H₂O, CO₂, NaCl).</div>
+          </div>
+        </div>
+      `,
+      contohSoal: [
+        {
+          no: 1,
+          judul: "Menghitung Partikel Subatomik",
+          soal: "Atom Natrium memiliki lambang ²³₁₁Na. Tentukan jumlah proton, elektron, dan neutron pada atom netral tersebut.",
+          diketahui: "Nomor Massa A = 23, Nomor Atom Z = 11",
+          ditanya: "Jumlah proton, elektron, neutron",
+          pembahasan: `
+            • Proton = Z = <strong>11</strong><br>
+            • Elektron (atom netral) = Z = <strong>11</strong><br>
+            • Neutron = A - Z = 23 - 11 = <strong>12</strong>.
+          `,
+          hasil: "Proton = 11, Elektron = 11, Neutron = 12"
+        }
+      ],
+      cekPemahaman: [
+        {
+          id: "cp-ipa-5",
+          pertanyaan: "Manakah di bawah ini yang termasuk contoh Molekul Unsur?",
+          opsi: [
+            { label: "A", teks: "H₂O (Air)" },
+            { label: "B", teks: "CO₂ (Karbon dioksida)" },
+            { label: "C", teks: "O₂ (Gas Oksigen)" },
+            { label: "D", teks: "NaCl (Garam Dapur)" }
+          ],
+          kunci: "C",
+          penjelasan: "O₂ tersusun dari dua atom sejenis (sama-sama atom Oksigen), sehingga disebut molekul unsur."
+        }
+      ]
+    },
+    {
+      id: "ipa-bab-6",
+      no: 6,
+      judul: "Bioteknologi Pangan Ramah Lingkungan",
+      mapel: "IPA",
+      kelas: "Kelas IX SMP",
+      kurikulum: "Kurikulum Merdeka / Fase D",
+      waktuBaca: "15 Menit Baca",
+      totalHalaman: 3,
+      capaian: [
+        "Membedakan bioteknologi konvensional (fermentasi mikroorganisme) dan bioteknologi modern (rekayasa genetika).",
+        "Mengidentifikasi mikroorganisme yang berperan dalam pembuatan tempe, tape, roti, yoghurt, dan kecap.",
+        "Menganalisis dampak positif serta risiko produk bioteknologi bagi kesehatan dan lingkungan."
+      ],
+      petaKonsep: "Bioteknologi Konvensional ➔ Mikroorganisme Pangan ➔ Bioteknologi Modern (GMO/Kultur Jaringan)",
+      materiHtml: `
+        <div class="module-section-card">
+          <div class="module-badge-topic">Bagian 1: Bioteknologi Konvensional</div>
+          <p class="module-lead-text">
+            Bioteknologi konvensional memanfaatkan mikroorganisme secara langsung melalui proses <strong>fermentasi</strong> tanpa rekayasa DNA.
+          </p>
+          <div class="formula-box">
+            <div class="formula-title">Mikroorganisme & Produk Pangan:</div>
+            <div class="formula-item">• Tempe: Jamur <em>Rhizopus oryzae</em> (bahan: kedelai)</div>
+            <div class="formula-item">• Tape & Roti: Jamur/Ragi <em>Saccharomyces cerevisiae</em> (fermentasi alkohol & CO₂)</div>
+            <div class="formula-item">• Yoghurt: Bakteri <em>Lactobacillus bulgaricus</em> (bahan: susu)</div>
+            <div class="formula-item">• Kecap: Jamur <em>Aspergillus wentii</em> (bahan: kedelai hitam)</div>
+            <div class="formula-item">• Nata de Coco: Bakteri <em>Acetobacter xylinum</em> (bahan: air kelapa)</div>
+          </div>
+        </div>
+
+        <div class="module-section-card">
+          <div class="module-badge-topic">Bagian 2: Bioteknologi Modern</div>
+          <div class="formula-box">
+            <div class="formula-title">Teknik Bioteknologi Modern:</div>
+            <div class="formula-item">• Rekayasa Genetika (DNA Rekombinan): Produksi insulin manusia oleh bakteri <em>E. coli</em> & tanaman transgenik tahan hama.</div>
+            <div class="formula-item">• Kultur Jaringan: Perbanyakan tanaman unggul secara cepat dalam media steril dari potongan sel (eksplan).</div>
+          </div>
+        </div>
+      `,
+      contohSoal: [
+        {
+          no: 1,
+          judul: "Peran Ragi dalam Pembuatan Roti",
+          soal: "Mengapa adonan roti yang diberi ragi (Saccharomyces cerevisiae) dan didiamkan dapat mengembang sebelum dipanggang?",
+          diketahui: "Adonan tepung + ragi Saccharomyces cerevisiae",
+          ditanya: "Penyebab adonan mengembang",
+          pembahasan: `
+            Ragi melakukan fermentasi glukosa secara anaerob dan menghasilkan gas <strong>karbon dioksida (CO₂)</strong> serta sedikit alkohol.<br>
+            Gas CO₂ yang terperangkap di dalam jaringan gluten adonan membuat adonan <strong>mengembang dan berpori</strong>.
+          `,
+          hasil: "Terbentuknya gas CO₂ hasil fermentasi ragi"
+        }
+      ],
+      cekPemahaman: [
+        {
+          id: "cp-ipa-6",
+          pertanyaan: "Mikroorganisme yang berperan dalam proses fermentasi kedelai menjadi tempe adalah ...",
+          opsi: [
+            { label: "A", teks: "Lactobacillus bulgaricus" },
+            { label: "B", teks: "Rhizopus oryzae" },
+            { label: "C", teks: "Aspergillus wentii" },
+            { label: "D", teks: "Acetobacter xylinum" }
+          ],
+          kunci: "B",
+          penjelasan: "Jamur Rhizopus oryzae membentuk benang hifa putih yang mengikat biji-biji kedelai menjadi tempe."
         }
       ]
     }
