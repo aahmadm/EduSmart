@@ -434,48 +434,67 @@ const initialData = {
     }
   ],
 
-  // Jadwal Mapel Mingguan Kelas 9B Sesuai Tabel Resmi
+  // Jadwal Mapel Mingguan Kelas 9B (Triwulan I - TP 2026-2027)
   jadwal: {
     Senin: [
-      { id: "j-sen-1", jam: "11.00 - 11.35", mapel: "Al-Qur'an", ruang: "Ruang Kelas 9B", guru: "Ustadz H. Ahmad, Lc", icon: "📖", aktif: false },
-      { id: "j-sen-2", jam: "11.35 - 12.30", mapel: "Istirahat & Sholat Dzuhur", ruang: "Masjid Sekolah", guru: "Pembiasaan Ibadah", icon: "🕌", aktif: false },
-      { id: "j-sen-3", jam: "12.30 - 13.50", mapel: "IPA", ruang: "Laboratorium IPA / Kelas 9B", guru: "Dra. Siti Rahmah, M.Pd", icon: "🔬", aktif: true },
-      { id: "j-sen-4", jam: "13.50 - 14.30", mapel: "P. Pancasila", ruang: "Ruang Kelas 9B", guru: "Drs. Hendro Wibowo", icon: "🇮🇩", aktif: false },
-      { id: "j-sen-5", jam: "14.30 - 15.10", mapel: "B Sunda", ruang: "Ruang Kelas 9B", guru: "Dra. Yuyun Rohanah", icon: "🎭", aktif: false },
-      { id: "j-sen-6", jam: "15.10 - 15.30", mapel: "Sholat Ashar & Persiapan Pulang", ruang: "Masjid Sekolah", guru: "Pembiasaan Ibadah", icon: "🕌", aktif: false }
+      { id: "j-sen-1", jam: "07.00 - 07.20", mapel: "Fresh Morning & Shalat Duha", ruang: "Masjid / Kelas 9B", guru: "Pembiasaan Pagi", icon: "🌅" },
+      { id: "j-sen-2", jam: "07.20 - 08.00", mapel: "Upacara", ruang: "Lapangan Upacara", guru: "Pembina Upacara", icon: "🇮🇩" },
+      { id: "j-sen-3", jam: "08.00 - 08.40", mapel: "MM / Wali Kelas", ruang: "Ruang Kelas 9B", guru: "Wali Kelas 9B", icon: "📋" },
+      { id: "j-sen-4", jam: "08.40 - 10.00", mapel: "Al-Qur'an", ruang: "Ruang Kelas 9B", guru: "Ustadz H. Ahmad, Lc", icon: "📖" },
+      { id: "j-sen-5", jam: "10.00 - 10.15", mapel: "Istirahat", ruang: "Area Sekolah", guru: "Istirahat Pagi", icon: "🥪" },
+      { id: "j-sen-6", jam: "10.15 - 11.35", mapel: "Matematika", ruang: "Ruang Kelas 9B", guru: "Budi Santoso, S.Pd", icon: "📐" },
+      { id: "j-sen-7", jam: "11.35 - 12.30", mapel: "Istirahat / Shalat Dzuhur", ruang: "Masjid Sekolah", guru: "Pembiasaan Ibadah", icon: "🕌" },
+      { id: "j-sen-8", jam: "12.30 - 13.50", mapel: "IPA", ruang: "Laboratorium IPA / Kelas 9B", guru: "Dra. Siti Rahmah, M.Pd", icon: "🔬" },
+      { id: "j-sen-9", jam: "13.50 - 15.10", mapel: "Al-Qur'an", ruang: "Ruang Kelas 9B", guru: "Ustadz H. Ahmad, Lc", icon: "📖" },
+      { id: "j-sen-10", jam: "15.10 - 15.30", mapel: "Shalat Ashar", ruang: "Masjid Sekolah", guru: "Pembiasaan Ibadah", icon: "🕌" }
     ],
     Selasa: [
-      { id: "j-sel-1", jam: "11.00 - 11.35", mapel: "Al-Qur'an", ruang: "Ruang Kelas 9B", guru: "Ustadz H. Ahmad, Lc", icon: "📖", aktif: false },
-      { id: "j-sel-2", jam: "11.35 - 12.30", mapel: "Istirahat & Sholat Dzuhur", ruang: "Masjid Sekolah", guru: "Pembiasaan Ibadah", icon: "🕌", aktif: false },
-      { id: "j-sel-3", jam: "12.30 - 13.50", mapel: "PAIBP", ruang: "Ruang Kelas 9B", guru: "H. Abdul Somad, M.Pd.I", icon: "🕌", aktif: false },
-      { id: "j-sel-4", jam: "13.50 - 14.30", mapel: "BK (Bimbingan Konseling)", ruang: "Ruang BK / Kelas 9B", guru: "Rina Kusuma, S.Psi", icon: "🤝", aktif: false },
-      { id: "j-sel-5", jam: "14.30 - 15.10", mapel: "CIB", ruang: "Ruang Kelas 9B", guru: "Tim Pembina Karakter 9B", icon: "🌱", aktif: false },
-      { id: "j-sel-6", jam: "15.10 - 15.30", mapel: "Sholat Ashar & Persiapan Pulang", ruang: "Masjid Sekolah", guru: "Pembiasaan Ibadah", icon: "🕌", aktif: false }
+      { id: "j-sel-1", jam: "07.00 - 07.20", mapel: "Fresh Morning & Shalat Duha", ruang: "Masjid / Kelas 9B", guru: "Pembiasaan Pagi", icon: "🌅" },
+      { id: "j-sel-2", jam: "07.20 - 08.40", mapel: "PAIBP", ruang: "Ruang Kelas 9B", guru: "H. Abdul Somad, M.Pd.I", icon: "🕌" },
+      { id: "j-sel-3", jam: "08.40 - 10.00", mapel: "Al-Qur'an", ruang: "Ruang Kelas 9B", guru: "Ustadz H. Ahmad, Lc", icon: "📖" },
+      { id: "j-sel-4", jam: "10.00 - 10.15", mapel: "Istirahat", ruang: "Area Sekolah", guru: "Istirahat Pagi", icon: "🥪" },
+      { id: "j-sel-5", jam: "10.15 - 11.35", mapel: "B Inggris", ruang: "Ruang Kelas 9B", guru: "Sarah Wijaya, M.Hum", icon: "🌏" },
+      { id: "j-sel-6", jam: "11.35 - 12.30", mapel: "Istirahat / Shalat Dzuhur", ruang: "Masjid Sekolah", guru: "Pembiasaan Ibadah", icon: "🕌" },
+      { id: "j-sel-7", jam: "12.30 - 13.10", mapel: "BK", ruang: "Ruang BK / Kelas 9B", guru: "Rina Kusuma, S.Psi", icon: "🤝" },
+      { id: "j-sel-8", jam: "13.10 - 13.50", mapel: "CIB", ruang: "Ruang Kelas 9B", guru: "Tim Pembina Karakter 9B", icon: "🌱" },
+      { id: "j-sel-9", jam: "13.50 - 15.10", mapel: "PANAHAN", ruang: "Lapangan Panahan", guru: "Pelatih Panahan", icon: "🏹" },
+      { id: "j-sel-10", jam: "15.10 - 15.30", mapel: "Shalat Ashar", ruang: "Masjid Sekolah", guru: "Pembiasaan Ibadah", icon: "🕌" }
     ],
     Rabu: [
-      { id: "j-rab-1", jam: "11.00 - 11.35", mapel: "Al-Qur'an", ruang: "Ruang Kelas 9B", guru: "Ustadz H. Ahmad, Lc", icon: "📖", aktif: false },
-      { id: "j-rab-2", jam: "11.35 - 12.30", mapel: "Istirahat & Sholat Dzuhur", ruang: "Masjid Sekolah", guru: "Pembiasaan Ibadah", icon: "🕌", aktif: false },
-      { id: "j-rab-3", jam: "12.30 - 13.50", mapel: "B Inggris", ruang: "Ruang Kelas 9B", guru: "Sarah Wijaya, M.Hum", icon: "🌏", aktif: false },
-      { id: "j-rab-4", jam: "13.50 - 15.10", mapel: "IPS", ruang: "Ruang Kelas 9B", guru: "Drs. M. Ridwan", icon: "🌍", aktif: false },
-      { id: "j-rab-5", jam: "15.10 - 15.30", mapel: "Sholat Ashar & Persiapan Pulang", ruang: "Masjid Sekolah", guru: "Pembiasaan Ibadah", icon: "🕌", aktif: false }
+      { id: "j-rab-1", jam: "07.00 - 07.20", mapel: "Fresh Morning & Shalat Duha", ruang: "Masjid / Kelas 9B", guru: "Pembiasaan Pagi", icon: "🌅" },
+      { id: "j-rab-2", jam: "07.20 - 08.40", mapel: "B. Indonesia", ruang: "Ruang Kelas 9B", guru: "Ratna Sari, M.Pd", icon: "📚" },
+      { id: "j-rab-3", jam: "08.40 - 10.00", mapel: "Al-Qur'an", ruang: "Ruang Kelas 9B", guru: "Ustadz H. Ahmad, Lc", icon: "📖" },
+      { id: "j-rab-4", jam: "10.00 - 10.15", mapel: "Istirahat", ruang: "Area Sekolah", guru: "Istirahat Pagi", icon: "🥪" },
+      { id: "j-rab-5", jam: "10.15 - 11.35", mapel: "B Inggris", ruang: "Ruang Kelas 9B", guru: "Sarah Wijaya, M.Hum", icon: "🌏" },
+      { id: "j-rab-6", jam: "11.35 - 12.30", mapel: "Istirahat / Shalat Dzuhur", ruang: "Masjid Sekolah", guru: "Pembiasaan Ibadah", icon: "🕌" },
+      { id: "j-rab-7", jam: "12.30 - 13.50", mapel: "IPA", ruang: "Laboratorium IPA / Kelas 9B", guru: "Dra. Siti Rahmah, M.Pd", icon: "🔬" },
+      { id: "j-rab-8", jam: "13.50 - 15.10", mapel: "Al-Qur'an", ruang: "Ruang Kelas 9B", guru: "Ustadz H. Ahmad, Lc", icon: "📖" },
+      { id: "j-rab-9", jam: "15.10 - 15.30", mapel: "Shalat Ashar", ruang: "Masjid Sekolah", guru: "Pembiasaan Ibadah", icon: "🕌" }
     ],
     Kamis: [
-      { id: "j-kam-1", jam: "11.00 - 11.35", mapel: "Al-Qur'an", ruang: "Ruang Kelas 9B", guru: "Ustadz H. Ahmad, Lc", icon: "📖", aktif: false },
-      { id: "j-kam-2", jam: "11.35 - 12.30", mapel: "Istirahat & Sholat Dzuhur", ruang: "Masjid Sekolah", guru: "Pembiasaan Ibadah", icon: "🕌", aktif: false },
-      { id: "j-kam-3", jam: "12.30 - 13.50", mapel: "Matematika", ruang: "Ruang Kelas 9B", guru: "Budi Santoso, S.Pd", icon: "📐", aktif: false },
-      { id: "j-kam-4", jam: "13.50 - 15.10", mapel: "B. Indonesia", ruang: "Ruang Kelas 9B", guru: "Ratna Sari, M.Pd", icon: "📚", aktif: false },
-      { id: "j-kam-5", jam: "15.10 - 15.30", mapel: "Sholat Ashar & Persiapan Pulang", ruang: "Masjid Sekolah", guru: "Pembiasaan Ibadah", icon: "🕌", aktif: false }
+      { id: "j-kam-1", jam: "07.00 - 07.20", mapel: "Fresh Morning & Shalat Duha", ruang: "Masjid / Kelas 9B", guru: "Pembiasaan Pagi", icon: "🌅" },
+      { id: "j-kam-2", jam: "07.20 - 08.40", mapel: "B. Arab", ruang: "Ruang Kelas 9B", guru: "Ustadz Faisal, Lc, M.Ag", icon: "📜" },
+      { id: "j-kam-3", jam: "08.40 - 10.00", mapel: "Al-Qur'an", ruang: "Ruang Kelas 9B", guru: "Ustadz H. Ahmad, Lc", icon: "📖" },
+      { id: "j-kam-4", jam: "10.00 - 10.15", mapel: "Istirahat", ruang: "Area Sekolah", guru: "Istirahat Pagi", icon: "🥪" },
+      { id: "j-kam-5", jam: "10.15 - 11.35", mapel: "B. Indonesia", ruang: "Ruang Kelas 9B", guru: "Ratna Sari, M.Pd", icon: "📚" },
+      { id: "j-kam-6", jam: "11.35 - 12.30", mapel: "Istirahat / Shalat Dzuhur", ruang: "Masjid Sekolah", guru: "Pembiasaan Ibadah", icon: "🕌" },
+      { id: "j-kam-7", jam: "12.30 - 13.50", mapel: "Matematika", ruang: "Ruang Kelas 9B", guru: "Budi Santoso, S.Pd", icon: "📐" },
+      { id: "j-kam-8", jam: "13.50 - 14.30", mapel: "PAIBP", ruang: "Ruang Kelas 9B", guru: "H. Abdul Somad, M.Pd.I", icon: "🕌" },
+      { id: "j-kam-9", jam: "14.30 - 15.10", mapel: "Pramuka", ruang: "Lapangan Sekolah", guru: "Pembina Pramuka", icon: "⚜️" },
+      { id: "j-kam-10", jam: "15.10 - 15.30", mapel: "Shalat Ashar", ruang: "Masjid Sekolah", guru: "Pembiasaan Ibadah", icon: "🕌" },
+      { id: "j-kam-11", jam: "15.30 - 16.10", mapel: "Pramuka", ruang: "Lapangan Sekolah", guru: "Pembina Pramuka", icon: "⚜️" }
     ],
     Jumat: [
-      { id: "j-jum-1", jam: "07.00 - 07.20", mapel: "Pembiasaan Pagi / Apel", ruang: "Lapangan Upacara 9B", guru: "Wali Kelas 9B", icon: "🏫", aktif: false },
-      { id: "j-jum-2", jam: "07.20 - 08.40", mapel: "PJOK", ruang: "Lapangan Olahraga", guru: "Bambang Pamungkas, S.Pd", icon: "🏃", aktif: false },
-      { id: "j-jum-3", jam: "08.40 - 09.35", mapel: "Al-Qur'an", ruang: "Ruang Kelas 9B", guru: "Ustadz H. Ahmad, Lc", icon: "📖", aktif: false },
-      { id: "j-jum-4", jam: "09.35 - 10.15", mapel: "Istirahat Pagi & Dhuha", ruang: "Kantin / Masjid Sekolah", guru: "Istirahat", icon: "🥪", aktif: false },
-      { id: "j-jum-5", jam: "10.15 - 11.35", mapel: "Informatika", ruang: "Laboratorium Komputer", guru: "Fajar Nugraha, S.Kom", icon: "💻", aktif: false },
-      { id: "j-jum-6", jam: "11.35 - 12.30", mapel: "Sholat Jumat Berjamaah", ruang: "Masjid Utama Sekolah", guru: "Dewan Kemakmuran Masjid", icon: "🕌", aktif: false },
-      { id: "j-jum-7", jam: "12.30 - 13.50", mapel: "IPA", ruang: "Laboratorium IPA / Kelas 9B", guru: "Dra. Siti Rahmah, M.Pd", icon: "🔬", aktif: false },
-      { id: "j-jum-8", jam: "13.50 - 15.10", mapel: "B Arab", ruang: "Ruang Kelas 9B", guru: "Ustadz Faisal, Lc, M.Ag", icon: "📜", aktif: false },
-      { id: "j-jum-9", jam: "15.10 - 15.30", mapel: "Doa Penutup & Pulang", ruang: "Ruang Kelas 9B", guru: "Wali Kelas 9B", icon: "🏫", aktif: false }
+      { id: "j-jum-1", jam: "07.00 - 07.20", mapel: "Fresh Morning & Shalat Duha", ruang: "Masjid / Kelas 9B", guru: "Pembiasaan Pagi", icon: "🌅" },
+      { id: "j-jum-2", jam: "07.20 - 08.40", mapel: "PJOK", ruang: "Lapangan Olahraga", guru: "Bambang Pamungkas, S.Pd", icon: "🏃" },
+      { id: "j-jum-3", jam: "08.40 - 10.00", mapel: "Al-Qur'an", ruang: "Ruang Kelas 9B", guru: "Ustadz H. Ahmad, Lc", icon: "📖" },
+      { id: "j-jum-4", jam: "10.00 - 10.15", mapel: "Istirahat", ruang: "Area Sekolah", guru: "Istirahat Pagi", icon: "🥪" },
+      { id: "j-jum-5", jam: "10.15 - 11.35", mapel: "Informatika", ruang: "Laboratorium Komputer", guru: "Fajar Nugraha, S.Kom", icon: "💻" },
+      { id: "j-jum-6", jam: "11.35 - 12.30", mapel: "Istirahat / Shalat Jumat", ruang: "Masjid Sekolah", guru: "Pembiasaan Ibadah", icon: "🕌" },
+      { id: "j-jum-7", jam: "12.30 - 13.10", mapel: "Keputraan", ruang: "Masjid / Kelas 9B", guru: "Pembina Keputraan", icon: "🌙" },
+      { id: "j-jum-8", jam: "13.10 - 13.50", mapel: "MM / Wali Kelas", ruang: "Ruang Kelas 9B", guru: "Wali Kelas 9B", icon: "📋" },
+      { id: "j-jum-9", jam: "13.50 - 15.10", mapel: "Al-Qur'an", ruang: "Ruang Kelas 9B", guru: "Ustadz H. Ahmad, Lc", icon: "📖" },
+      { id: "j-jum-10", jam: "15.10 - 15.30", mapel: "Shalat Ashar", ruang: "Masjid Sekolah", guru: "Pembiasaan Ibadah", icon: "🕌" }
     ]
   },
 
