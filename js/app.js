@@ -219,7 +219,7 @@ document.addEventListener("DOMContentLoaded", () => {
     quotes: [...initialData.quotes],
     quoteIndex: 0,
     currentTab: "view-home",
-    selectedDay: "Senin",
+    selectedDay: ["Senin", "Selasa", "Rabu", "Kamis", "Jumat"][new Date().getDay() - 1] || "Senin",
     taskFilter: "semua",
     tasks: activeAccount.tasks,
     streak: activeAccount.streak,
@@ -599,6 +599,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const minutes = String(now.getMinutes()).padStart(2, "0");
     const clockEl = document.getElementById("current-time");
     if (clockEl) clockEl.textContent = `${hours}:${minutes}`;
+    if (typeof renderSchedule === "function" && appState.currentTab === "view-jadwal") {
+      renderSchedule();
+    }
   };
   updateClock();
   setInterval(updateClock, 30000);
@@ -1283,10 +1286,34 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 8. Render Tab 3: Jadwal Mapel
+  // Helper: Parse rentang jam pelajaran (misal "12.30 - 13.50") ke menit dari tengah malam
+  const parseScheduleRange = (jamStr) => {
+    const match = String(jamStr || "").match(/(\d{1,2})[.:](\d{2})\s*-\s*(\d{1,2})[.:](\d{2})/);
+    if (!match) return null;
+    return {
+      start: parseInt(match[1], 10) * 60 + parseInt(match[2], 10),
+      end: parseInt(match[3], 10) * 60 + parseInt(match[4], 10)
+    };
+  };
+
+  // 8. Render Tab 3: Jadwal Mapel (Otomatis menandai pelajaran yang sedang berlangsung)
   const renderSchedule = () => {
     const container = document.getElementById("schedule-items-container");
+    if (!container) return;
     container.innerHTML = "";
+
+    // Sinkronkan pill hari aktif
+    document.querySelectorAll(".day-pill").forEach(p => {
+      p.classList.toggle("active", p.dataset.day === appState.selectedDay);
+    });
+
+    const now = new Date();
+    const dayNames = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+    const todayName = dayNames[now.getDay()];
+    const nowMinutes = now.getHours() * 60 + now.getMinutes();
+    const hh = String(now.getHours()).padStart(2, "0");
+    const mm = String(now.getMinutes()).padStart(2, "0");
+    const isToday = appState.selectedDay === todayName;
 
     const items = initialData.jadwal[appState.selectedDay] || [];
     if (items.length === 0) {
@@ -1294,19 +1321,66 @@ document.addEventListener("DOMContentLoaded", () => {
         <div style="text-align: center; padding: 45px 20px; color: var(--text-muted); background: var(--bg-card); border-radius: var(--radius-xl); border: 1.5px dashed var(--border-color);">
           <div style="font-size: 42px; margin-bottom: 10px;">📅</div>
           <h4 style="font-weight: 700; font-size: 15px; color: var(--text-main); margin-bottom: 4px;">Jadwal Pelajaran Kosong</h4>
-          <p style="font-size: 12.5px; line-height: 1.5;">Tidak ada jadwal kelas untuk hari <strong>${appState.selectedDay}</strong>. Seluruh jadwal telah dibersihkan.</p>
+          <p style="font-size: 12.5px; line-height: 1.5;">Tidak ada jadwal kelas untuk hari <strong>${appState.selectedDay}</strong>.</p>
         </div>
       `;
       return;
     }
 
-    items.forEach(sch => {
+    let ongoingItem = null;
+    let nextItem = null;
+
+    const evaluatedItems = items.map(sch => {
+      const range = parseScheduleRange(sch.jam);
+      let isOngoing = false;
+      let isPast = false;
+      if (isToday && range) {
+        if (nowMinutes >= range.start && nowMinutes < range.end) {
+          isOngoing = true;
+          ongoingItem = { ...sch, remaining: range.end - nowMinutes };
+        } else if (nowMinutes >= range.end) {
+          isPast = true;
+        } else if (!nextItem && nowMinutes < range.start) {
+          nextItem = sch;
+        }
+      }
+      return { sch, isOngoing, isPast };
+    });
+
+    // Banner status pelajaran saat ini
+    const statusBanner = document.createElement("div");
+    statusBanner.style.cssText = "padding: 10px 14px; border-radius: var(--radius-md); font-size: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; border: 1px solid var(--border-color);";
+    if (isToday && ongoingItem) {
+      statusBanner.style.background = "var(--primary-bg)";
+      statusBanner.style.borderColor = "var(--primary)";
+      statusBanner.style.color = "var(--primary-dark)";
+      statusBanner.innerHTML = `
+        <div><strong>🟢 Sedang Berlangsung (${hh}:${mm}):</strong> ${ongoingItem.mapel}</div>
+        <span style="font-weight: 800; white-space: nowrap;">Sisa ${ongoingItem.remaining} mnt</span>
+      `;
+    } else if (isToday) {
+      statusBanner.style.background = "var(--bg-card-subtle)";
+      statusBanner.style.color = "var(--text-secondary)";
+      statusBanner.innerHTML = nextItem
+        ? `<div>🕒 <strong>Sekarang (${hh}:${mm}):</strong> Belum jam pelajaran</div><span style="font-weight: 700; color: var(--primary);">Berikutnya: ${nextItem.mapel} (${nextItem.jam.split("-")[0].trim()})</span>`
+        : `<div>🕒 <strong>Sekarang (${hh}:${mm}):</strong> Jam pelajaran hari ini telah selesai</div>`;
+    } else {
+      statusBanner.style.background = "var(--bg-card-subtle)";
+      statusBanner.style.color = "var(--text-secondary)";
+      statusBanner.innerHTML = `<div>📅 Menampilkan jadwal hari <strong>${appState.selectedDay}</strong></div><span>Hari ini: <strong>${todayName}</strong></span>`;
+    }
+    container.appendChild(statusBanner);
+
+    evaluatedItems.forEach(({ sch, isOngoing, isPast }) => {
       const card = document.createElement("div");
-      card.className = `schedule-card ${sch.aktif ? "active-class" : ""}`;
+      card.className = `schedule-card ${isOngoing ? "active-class" : ""}`;
+      if (isPast) {
+        card.style.opacity = "0.62";
+      }
       card.innerHTML = `
         <div class="schedule-icon-wrap">${sch.icon}</div>
         <div class="schedule-details">
-          <div class="schedule-time">${sch.jam}</div>
+          <div class="schedule-time">${sch.jam} ${isPast ? "• Selesai ✓" : ""}</div>
           <div class="schedule-subject">${sch.mapel}</div>
           <div class="schedule-room">📍 ${sch.ruang} • ${sch.guru}</div>
         </div>
