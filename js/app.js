@@ -599,7 +599,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const minutes = String(now.getMinutes()).padStart(2, "0");
     const clockEl = document.getElementById("current-time");
     if (clockEl) clockEl.textContent = `${hours}:${minutes}`;
-    if (typeof renderSchedule === "function" && appState.currentTab === "view-jadwal") {
+    if (appState.currentTab === "view-jadwal" && typeof renderSchedule === "function") {
       renderSchedule();
     }
   };
