@@ -1,8 +1,12 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#16A34A">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <title>EduSmart - Aplikasi Belajar Siswa</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
@@ -199,18 +203,18 @@
                 <circle cx="12" cy="12" r="10"></circle>
                 <polyline points="12 6 12 12 16 14"></polyline>
               </svg>
-              18 Menit Baca
+              <span id="continue-duration-text">18 Menit Baca</span>
             </span>
           </div>
-          <h2 class="continue-title">Matematika Kelas IX</h2>
-          <p class="continue-sub">Bab 2: Persamaan & Fungsi Kuadrat</p>
+          <h2 class="continue-title" id="continue-title-text">Matematika</h2>
+          <p class="continue-sub" id="continue-sub-text">Bab 1: Memuat materi...</p>
           <div class="progress-bar-wrapper">
             <div class="progress-bar-bg">
-              <div class="progress-bar-fill" style="width: 68%;"></div>
+              <div class="progress-bar-fill" id="continue-progress-fill" style="width: 0%;"></div>
             </div>
             <div class="progress-bar-labels">
               <span>Progress Modul</span>
-              <span>68% (4/6 Bab)</span>
+              <span id="continue-progress-text">0% (0/6 Bab)</span>
             </div>
           </div>
           <button class="continue-btn">
@@ -276,9 +280,9 @@
         <div class="view-header">
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 2px;">
             <h2 class="view-page-title">Aktivitas & Daftar Tugas</h2>
-            <span class="info-pill" style="background: var(--primary); color: #fff; font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 99px;">Kelas 9B</span>
+            <span class="info-pill" id="tugas-class-badge" style="background: var(--primary); color: #fff; font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 99px;">Kelas 9B</span>
           </div>
-          <p class="view-page-subtitle">Tugas mandiri, PR, dan latihan kuis harian siswa Kelas 9B</p>
+          <p class="view-page-subtitle" id="tugas-class-subtitle">Tugas mandiri, PR, dan latihan kuis harian siswa</p>
         </div>
 
         <!-- Filter Chips -->
@@ -300,9 +304,9 @@
         <div class="view-header">
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 2px;">
             <h2 class="view-page-title">Jadwal Pelajaran</h2>
-            <span class="info-pill" style="background: var(--primary); color: #fff; font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 99px;">Kelas 9B</span>
+            <span class="info-pill" id="jadwal-class-badge" style="background: var(--primary); color: #fff; font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 99px;">Kelas 9B</span>
           </div>
-          <p class="view-page-subtitle">Kalender waktu & mata pelajaran mingguan Kelas 9B</p>
+          <p class="view-page-subtitle" id="jadwal-class-subtitle">Kalender waktu & mata pelajaran mingguan siswa</p>
         </div>
 
         <!-- Day Selector Pills (Senin - Jumat) -->
@@ -367,6 +371,17 @@
               <strong id="info-phone">0812-3456-7890</strong>
             </div>
           </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <button class="profile-switch-account-btn" id="btn-profile-auth">
+            <span>👤</span>
+            <span>Daftar Akun Baru / Ganti Akun</span>
+          </button>
+          <button class="profile-switch-account-btn profile-admin-btn" id="btn-profile-admin">
+            <span>👩‍🏫</span>
+            <span>Portal Guru / Admin (Input Materi &amp; Soal)</span>
+          </button>
         </div>
       </section>
 
@@ -458,14 +473,22 @@
         </div>
 
         <div style="display: flex; align-items: center; gap: 12px; padding: 12px; background: var(--bg-card-subtle); border-radius: var(--radius-md);">
-          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" alt="Avatar" style="width: 44px; height: 44px; border-radius: 50%;">
+          <img id="sidebar-user-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" alt="Avatar" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover;">
           <div>
-            <div style="font-weight: 700; font-size: 14px;">Ahmad Rayhan</div>
-            <div style="font-size: 11px; color: var(--text-muted);">Siswa Aktif • Kelas 9B SMP</div>
+            <div id="sidebar-user-name" style="font-weight: 700; font-size: 14px;">Ahmad Rayhan</div>
+            <div id="sidebar-user-sub" style="font-size: 11px; color: var(--text-muted);">Siswa Aktif • Kelas 9B SMP</div>
           </div>
         </div>
 
         <nav class="sidebar-menu-list">
+          <div class="sidebar-item" id="btn-open-auth">
+            <span>👤</span>
+            <span>Daftar / Ganti Akun</span>
+          </div>
+          <div class="sidebar-item" id="btn-open-admin">
+            <span>👩‍🏫</span>
+            <span>Portal Guru / Admin</span>
+          </div>
           <div class="sidebar-item" id="btn-toggle-theme">
             <span>🌓</span>
             <span style="flex: 1;">Mode Gelap / Terang</span>
@@ -564,6 +587,86 @@
       </div>
       <div id="interactive-content" style="display: flex; flex-direction: column; gap: 12px; font-size: 13.5px;">
         <!-- Konten interaktif diisi dinamis -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================
+       MODAL 6: AKUN SISWA (DAFTAR / MASUK / GANTI AKUN)
+       ========================================================== -->
+  <div class="modal-overlay" id="modal-auth">
+    <div class="modal-sheet">
+      <div class="modal-sheet-handle"></div>
+      <div class="modal-header">
+        <h3 class="modal-title" id="auth-modal-title">Akun Siswa EduSmart</h3>
+        <button class="modal-close-btn" data-close="modal-auth">✕</button>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab-btn active" data-auth-tab="register">Daftar Baru</button>
+        <button type="button" class="auth-tab-btn" data-auth-tab="login">Masuk</button>
+        <button type="button" class="auth-tab-btn" data-auth-tab="accounts">Akun Tersimpan</button>
+      </div>
+
+      <div id="auth-feedback" class="auth-feedback" style="display: none;"></div>
+
+      <!-- Form Daftar Akun Baru -->
+      <form id="form-register" class="auth-form">
+        <div class="auth-field">
+          <label for="reg-nama">Nama Lengkap *</label>
+          <input type="text" id="reg-nama" class="auth-input" placeholder="Contoh: Siti Aisyah" required>
+        </div>
+        <div class="auth-row-2">
+          <div class="auth-field">
+            <label for="reg-level">Tingkat (Level) *</label>
+            <select id="reg-level" class="auth-input" required>
+              <option value="7">Kelas 7 (VII)</option>
+              <option value="8">Kelas 8 (VIII)</option>
+              <option value="9" selected>Kelas 9 (IX)</option>
+            </select>
+          </div>
+          <div class="auth-field">
+            <label for="reg-kelas">Nama Kelas *</label>
+            <input type="text" id="reg-kelas" class="auth-input" placeholder="Contoh: 7A / 8B / 9B" value="9B" required>
+          </div>
+        </div>
+        <div class="auth-field">
+          <label for="reg-nisn">NISN</label>
+          <input type="text" id="reg-nisn" class="auth-input" placeholder="Opsional (10 digit)">
+        </div>
+        <div class="auth-field">
+          <label for="reg-email">Email Siswa *</label>
+          <input type="email" id="reg-email" class="auth-input" placeholder="nama@smp.belajar.sch.id" required>
+        </div>
+        <div class="auth-row-2">
+          <div class="auth-field">
+            <label for="reg-hp">No. HP / WA</label>
+            <input type="text" id="reg-hp" class="auth-input" placeholder="0812-xxxx-xxxx">
+          </div>
+          <div class="auth-field">
+            <label for="reg-password">Kata Sandi *</label>
+            <input type="password" id="reg-password" class="auth-input" placeholder="Min. 4 karakter" minlength="4" required>
+          </div>
+        </div>
+        <button type="submit" class="auth-submit-btn">Buat &amp; Masuk ke Akun</button>
+      </form>
+
+      <!-- Form Masuk (Login) -->
+      <form id="form-login" class="auth-form" style="display: none;">
+        <div class="auth-field">
+          <label for="login-identifier">Email atau NISN *</label>
+          <input type="text" id="login-identifier" class="auth-input" placeholder="Masukkan email atau NISN" required>
+        </div>
+        <div class="auth-field">
+          <label for="login-password">Kata Sandi *</label>
+          <input type="password" id="login-password" class="auth-input" placeholder="Masukkan kata sandi" required>
+        </div>
+        <button type="submit" class="auth-submit-btn">Masuk</button>
+      </form>
+
+      <!-- Daftar Akun Tersimpan -->
+      <div id="auth-accounts-panel" class="auth-accounts-panel" style="display: none;">
+        <div id="auth-accounts-list" class="auth-accounts-list"></div>
       </div>
     </div>
   </div>
@@ -727,7 +830,7 @@
       <div class="ai-tutor-bar-center">
         <div class="ai-tutor-bar-badge">
           <span class="ai-pulse-dot"></span>
-          <span>AI Tutor Sokratik • Kelas 9B</span>
+          <span>AI Tutor Sokratik • EduSmart</span>
         </div>
         <div class="ai-tutor-bar-title">Tutor Pembimbing Langkah demi Langkah</div>
       </div>
@@ -792,6 +895,220 @@
     <!-- Home Indicator Bar Khusus Layar AI Tutor -->
     <div class="phone-home-indicator-bar" style="background: var(--bg-card); border-top: none;">
       <div class="phone-home-pill"></div>
+    </div>
+  </div>
+
+  <!-- ==========================================================
+       PORTAL GURU & ADMIN (KELOLA MATERI & SOAL TERPISAH + UPLOAD GAMBAR)
+       ========================================================== -->
+  <div class="admin-standalone-screen" id="admin-standalone-screen">
+    <div class="ai-tutor-app-bar">
+      <button class="ai-tutor-bar-back-btn" id="btn-admin-back" title="Kembali ke Mode Siswa">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+      </button>
+
+      <div class="ai-tutor-bar-center">
+        <div class="ai-tutor-bar-badge">
+          <span class="ai-pulse-dot"></span>
+          <span>Portal Guru &amp; Admin • EduSmart</span>
+        </div>
+        <div class="ai-tutor-bar-title">Input Materi &amp; Bank Soal</div>
+      </div>
+
+      <div style="width: 36px;"></div>
+    </div>
+
+    <div class="admin-tabs-bar">
+      <button type="button" class="admin-tab-btn active" data-admintab="materi">📚 Halaman Materi</button>
+      <button type="button" class="admin-tab-btn" data-admintab="soal">📝 Halaman Soal Kuis</button>
+    </div>
+
+    <div class="admin-screen-content">
+      <div id="admin-feedback" class="auth-feedback" style="display: none;"></div>
+
+      <!-- PANEL 1: KHUSUS INPUT & KELOLA MATERI -->
+      <div id="admin-panel-materi" class="admin-panel active">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h3 id="admin-materi-form-title">➕ Tambah Materi Pelajaran</h3>
+            <button type="button" class="admin-cancel-edit-btn" id="btn-cancel-edit-materi" style="display: none;">Batal Edit</button>
+          </div>
+          <form id="form-admin-materi" class="auth-form">
+            <input type="hidden" id="admin-materi-edit-id">
+            <div class="auth-row-2">
+              <div class="auth-field">
+                <label for="admin-materi-level">Level / Kelas *</label>
+                <select id="admin-materi-level" class="auth-input" required>
+                  <option value="7">Kelas 7 (VII)</option>
+                  <option value="8">Kelas 8 (VIII)</option>
+                  <option value="9">Kelas 9 (IX)</option>
+                </select>
+              </div>
+              <div class="auth-field">
+                <label for="admin-materi-mapel">Mata Pelajaran *</label>
+                <select id="admin-materi-mapel" class="auth-input" required>
+                  <option value="matematika">Matematika</option>
+                  <option value="ipa">IPA</option>
+                  <option value="ips">IPS</option>
+                  <option value="pai">PAI</option>
+                  <option value="seni_budaya">Seni Budaya</option>
+                  <option value="bahasa_arab">Bahasa Arab</option>
+                  <option value="bahasa_inggris">Bahasa Inggris</option>
+                  <option value="bahasa_indonesia">Bahasa Indonesia</option>
+                  <option value="bahasa_sunda">Bahasa Sunda</option>
+                </select>
+              </div>
+            </div>
+            <div class="auth-row-2">
+              <div class="auth-field">
+                <label for="admin-materi-judul">Judul Materi / Bab *</label>
+                <input type="text" id="admin-materi-judul" class="auth-input" placeholder="Contoh: Hukum Newton &amp; Penerapannya" required>
+              </div>
+              <div class="auth-field">
+                <label for="admin-materi-durasi">Waktu Baca</label>
+                <input type="text" id="admin-materi-durasi" class="auth-input" value="15 Menit Baca" placeholder="15 Menit Baca">
+              </div>
+            </div>
+            <div class="auth-field">
+              <label for="admin-materi-isi">Isi / Ringkasan Materi *</label>
+              <textarea id="admin-materi-isi" class="auth-input admin-textarea" rows="4" placeholder="Tulis penjelasan materi, rumus penting, atau ringkasan bab..." required></textarea>
+            </div>
+            <div class="auth-field">
+              <label for="admin-materi-contoh">Contoh Soal &amp; Pembahasan (Opsional)</label>
+              <textarea id="admin-materi-contoh" class="auth-input admin-textarea" rows="2" placeholder="Tuliskan contoh soal singkat jika ada..."></textarea>
+            </div>
+            <div class="auth-field">
+              <label for="admin-materi-image">Upload Gambar Materi (Opsional)</label>
+              <div class="admin-upload-box">
+                <input type="file" id="admin-materi-image" accept="image/*" class="admin-file-input">
+                <div id="admin-materi-image-preview-wrap" class="admin-image-preview-wrap" style="display: none;">
+                  <img id="admin-materi-image-preview" src="" alt="Preview Materi" class="admin-image-preview">
+                  <button type="button" id="btn-clear-materi-image" class="admin-clear-img-btn">Hapus Gambar</button>
+                </div>
+              </div>
+            </div>
+            <button type="submit" class="auth-submit-btn" id="btn-save-admin-materi">Simpan Materi ke EduSmart</button>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-list-header">
+            <h3>Daftar Materi Tambahan Guru</h3>
+            <select id="admin-filter-materi-level" class="admin-filter-select">
+              <option value="all">Semua Level</option>
+              <option value="7">Kelas 7</option>
+              <option value="8">Kelas 8</option>
+              <option value="9">Kelas 9</option>
+            </select>
+          </div>
+          <div id="admin-materi-list" class="admin-items-list"></div>
+        </div>
+      </div>
+
+      <!-- PANEL 2: KHUSUS INPUT & KELOLA SOAL KUIS -->
+      <div id="admin-panel-soal" class="admin-panel" style="display: none;">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h3 id="admin-soal-form-title">➕ Tambah Soal Kuis</h3>
+            <button type="button" class="admin-cancel-edit-btn" id="btn-cancel-edit-soal" style="display: none;">Batal Edit</button>
+          </div>
+          <form id="form-admin-soal" class="auth-form">
+            <input type="hidden" id="admin-soal-edit-id">
+            <div class="auth-row-2">
+              <div class="auth-field">
+                <label for="admin-soal-level">Level / Kelas *</label>
+                <select id="admin-soal-level" class="auth-input" required>
+                  <option value="7">Kelas 7 (VII)</option>
+                  <option value="8">Kelas 8 (VIII)</option>
+                  <option value="9">Kelas 9 (IX)</option>
+                </select>
+              </div>
+              <div class="auth-field">
+                <label for="admin-soal-mapel">Mata Pelajaran *</label>
+                <select id="admin-soal-mapel" class="auth-input" required>
+                  <option value="matematika">Matematika</option>
+                  <option value="ipa">IPA</option>
+                  <option value="ips">IPS</option>
+                  <option value="pai">PAI</option>
+                  <option value="seni_budaya">Seni Budaya</option>
+                  <option value="bahasa_arab">Bahasa Arab</option>
+                  <option value="bahasa_inggris">Bahasa Inggris</option>
+                  <option value="bahasa_indonesia">Bahasa Indonesia</option>
+                  <option value="bahasa_sunda">Bahasa Sunda</option>
+                </select>
+              </div>
+            </div>
+            <div class="auth-field">
+              <label for="admin-soal-topik">Topik Soal *</label>
+              <input type="text" id="admin-soal-topik" class="auth-input" placeholder="Contoh: Segitiga Siku-Siku" required>
+            </div>
+            <div class="auth-field">
+              <label for="admin-soal-pertanyaan">Pertanyaan Soal *</label>
+              <textarea id="admin-soal-pertanyaan" class="auth-input admin-textarea" rows="3" placeholder="Tulis pertanyaan kuis..." required></textarea>
+            </div>
+            <div class="auth-field">
+              <label for="admin-soal-image">Upload Gambar Soal (Opsional)</label>
+              <div class="admin-upload-box">
+                <input type="file" id="admin-soal-image" accept="image/*" class="admin-file-input">
+                <div id="admin-soal-image-preview-wrap" class="admin-image-preview-wrap" style="display: none;">
+                  <img id="admin-soal-image-preview" src="" alt="Preview Soal" class="admin-image-preview">
+                  <button type="button" id="btn-clear-soal-image" class="admin-clear-img-btn">Hapus Gambar</button>
+                </div>
+              </div>
+            </div>
+            <div class="auth-row-2">
+              <div class="auth-field">
+                <label for="admin-soal-a">Pilihan A *</label>
+                <input type="text" id="admin-soal-a" class="auth-input" placeholder="Jawaban A" required>
+              </div>
+              <div class="auth-field">
+                <label for="admin-soal-b">Pilihan B *</label>
+                <input type="text" id="admin-soal-b" class="auth-input" placeholder="Jawaban B" required>
+              </div>
+            </div>
+            <div class="auth-row-2">
+              <div class="auth-field">
+                <label for="admin-soal-c">Pilihan C *</label>
+                <input type="text" id="admin-soal-c" class="auth-input" placeholder="Jawaban C" required>
+              </div>
+              <div class="auth-field">
+                <label for="admin-soal-d">Pilihan D *</label>
+                <input type="text" id="admin-soal-d" class="auth-input" placeholder="Jawaban D" required>
+              </div>
+            </div>
+            <div class="auth-field">
+              <label for="admin-soal-kunci">Kunci Jawaban *</label>
+              <select id="admin-soal-kunci" class="auth-input" required>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+              </select>
+            </div>
+            <div class="auth-field">
+              <label for="admin-soal-pembahasan">Pembahasan Jawaban *</label>
+              <textarea id="admin-soal-pembahasan" class="auth-input admin-textarea" rows="2" placeholder="Jelaskan cara menjawab soal ini..." required></textarea>
+            </div>
+            <button type="submit" class="auth-submit-btn" id="btn-save-admin-soal">Simpan Soal ke EduSmart</button>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-list-header">
+            <h3>Daftar Soal Tambahan Guru</h3>
+            <select id="admin-filter-soal-level" class="admin-filter-select">
+              <option value="all">Semua Level</option>
+              <option value="7">Kelas 7</option>
+              <option value="8">Kelas 8</option>
+              <option value="9">Kelas 9</option>
+            </select>
+          </div>
+          <div id="admin-soal-list" class="admin-items-list"></div>
+        </div>
+      </div>
     </div>
   </div>
 

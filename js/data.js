@@ -1,11 +1,11 @@
 // Data dummy dan state awal untuk Aplikasi Belajar - Jenjang SMP (Sekolah Menengah Pertama)
 const initialData = {
   user: {
-    nama: "Ahmad Rayhan",
+    nama: "Ahmad Mubarak",
     kelas: "9B",
     detailLain: "Semester Ganjil 2024/2025",
     nisn: "0098943211",
-    sekolah: "SMP Negeri 1 Prestasi Bangsa",
+    sekolah: "SMPIT Al-Irsyad Al-Islamiyyah Bandung",
     email: "rayhan.ahmad@smp.belajar.sch.id",
     noHp: "0812-3456-7890",
     avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
@@ -2203,4 +2203,706 @@ const initialData = {
       ]
     }
   ]
+};
+
+// ==========================================================================
+// DATA MATERI, BAB, TUGAS, & SOAL BERBEDA PER TINGKAT KELAS (7, 8, 9)
+// ==========================================================================
+initialData.levelData = {
+  "7": {
+    label: "Kelas VII SMP",
+    babByMapel: {
+      matematika: [
+        { no: 1, judul: "Bilangan Bulat & Bilangan Pecahan", durasi: "15 Menit Baca", modulId: "k7-mat-1" },
+        { no: 2, judul: "Bentuk Aljabar & Operasi Sederhana", durasi: "16 Menit Baca", modulId: "k7-mat-2" },
+        { no: 3, judul: "Persamaan & Pertidaksamaan Linear Satu Variabel", durasi: "18 Menit Baca", modulId: "k7-mat-3" },
+        { no: 4, judul: "Perbandingan Senilai, Berbalik Nilai, & Aritmetika Sosial", durasi: "15 Menit Baca", modulId: "k7-mat-4" },
+        { no: 5, judul: "Garis, Sudut, & Bangun Datar Segitiga/Segiempat", durasi: "18 Menit Baca", modulId: "k7-mat-5" },
+        { no: 6, judul: "Penyajian Data & Diagram Statistika Dasar", durasi: "14 Menit Baca", modulId: "k7-mat-6" }
+      ],
+      ipa: [
+        { no: 1, judul: "Hakikat Ilmu Sains, Alat Lab, & Pengukuran Besaran", durasi: "35m", modulId: "k7-ipa-1" },
+        { no: 2, judul: "Zat dan Perubahannya (Wujud, Massa Jenis, Perubahan Fisika/Kimia)", durasi: "40m", modulId: "k7-ipa-2" },
+        { no: 3, judul: "Suhu, Kalor, dan Pemuaian Benda", durasi: "45m" },
+        { no: 4, judul: "Gerak Lurus dan Gaya (Hukum Newton)", durasi: "40m" },
+        { no: 5, judul: "Klasifikasi Makhluk Hidup (Kunci Dikotomi & 5 Kingdom)", durasi: "40m" },
+        { no: 6, judul: "Ekologi & Keanekaragaman Hayati Indonesia", durasi: "35m" }
+      ],
+      ips: [
+        { no: 1, judul: "Keluarga Awal Kehidupan & Kondisi Geografis Indonesia", durasi: "35m" },
+        { no: 2, judul: "Keberagaman Lingkungan Sekitar & Interaksi Sosial", durasi: "40m" },
+        { no: 3, judul: "Potensi Ekonomi Lingkungan & Kelangkaan Sumber Daya", durasi: "40m" },
+        { no: 4, judul: "Pemberdayaan Masyarakat & Budaya Lokal", durasi: "35m" }
+      ],
+      pai: [
+        { no: 1, judul: "Al-Qur'an dan Sunah sebagai Pedoman Hidup", durasi: "35m" },
+        { no: 2, judul: "Meneladani Asmaul Husna (Al-'Alim, Al-Khabir, As-Sami', Al-Bashir)", durasi: "40m" },
+        { no: 3, judul: "Menghadirkan Salat dan Zikir dalam Kehidupan", durasi: "40m" },
+        { no: 4, judul: "Sujud Syukur, Sujud Sahwi, dan Sujud Tilawah", durasi: "35m" }
+      ],
+      seni_budaya: [
+        { no: 1, judul: "Menggambar Flora, Fauna, dan Alam Benda", durasi: "35m" },
+        { no: 2, judul: "Ragam Hias Nusantara pada Media Kayu & Tekstil", durasi: "40m" },
+        { no: 3, judul: "Bernyanyi Secara Unisono & Teknik Pernapasan", durasi: "35m" },
+        { no: 4, judul: "Gerak Tari Berdasarkan Ruang, Waktu, dan Tenaga", durasi: "35m" }
+      ],
+      bahasa_arab: [
+        { no: 1, judul: "At-Ta'aruf (Perkenalan Diri & Kata Ganti)", durasi: "35m" },
+        { no: 2, judul: "Al-Marafiq al-Madrasah (Fasilitas Sekolah)", durasi: "40m" },
+        { no: 3, judul: "Al-Adawat al-Madrasiyyah (Peralatan Sekolah)", durasi: "35m" },
+        { no: 4, judul: "Al-Alwan (Mengenal Warna dalam Bahasa Arab)", durasi: "35m" }
+      ],
+      bahasa_inggris: [
+        { no: 1, judul: "Greeting, Leave-Taking, Thanking, and Apologizing", durasi: "30m" },
+        { no: 2, judul: "Introducing Self & Others (Pronouns & To Be)", durasi: "35m" },
+        { no: 3, judul: "Telling Time, Days, Dates, and Months", durasi: "35m" },
+        { no: 4, judul: "Descriptive Text: Describing People, Animals, & Things", durasi: "40m" }
+      ],
+      bahasa_indonesia: [
+        { no: 1, judul: "Menjelajah Nusantara lewat Teks Deskripsi", durasi: "35m" },
+        { no: 2, judul: "Berkelana di Dunia Imajinasi: Puisi Rakyat & Cerita Fantasi", durasi: "40m" },
+        { no: 3, judul: "Hal yang Baik bagi Tubuh: Teks Prosedur", durasi: "35m" },
+        { no: 4, judul: "Aksi Nyata Para Pelindung Bumi: Teks Berita", durasi: "40m" }
+      ],
+      bahasa_sunda: [
+        { no: 1, judul: "Paguneman (Percakapan Sehari-hari Basa Lemes)", durasi: "35m" },
+        { no: 2, judul: "Kaulinan Barudak (Permainan Tradisional Sunda)", durasi: "35m" },
+        { no: 3, judul: "Wawangkongan & Pangalaman Pribadi", durasi: "35m" },
+        { no: 4, judul: "Pupujian & Sajak Sunda Dasar", durasi: "35m" }
+      ]
+    },
+    modules: {
+      "k7-mat-1": {
+        id: "k7-mat-1",
+        no: 1,
+        judul: "Bilangan Bulat & Bilangan Pecahan",
+        mapel: "Matematika",
+        kelas: "Kelas VII SMP",
+        kurikulum: "Kurikulum Merdeka / Fase D",
+        waktuBaca: "15 Menit Baca",
+        capaian: [
+          "Membandingkan dan mengurutkan bilangan bulat positif, nol, dan negatif.",
+          "Melakukan operasi hitung campuran pada bilangan bulat dan pecahan.",
+          "Menyelesaikan masalah kontekstual menggunakan konsep bilangan bulat dan pecahan."
+        ],
+        petaKonsep: "Garis Bilangan ➔ Operasi Bilangan Bulat ➔ Pecahan & Desimal ➔ Soal Kontekstual",
+        materiHtml: `
+          <div class="module-section-card">
+            <div class="module-badge-topic">Bagian 1: Bilangan Bulat & Garis Bilangan</div>
+            <p class="module-lead-text">
+              Bilangan bulat terdiri atas bilangan bulat negatif (..., -3, -2, -1), nol (0), dan bilangan bulat positif (1, 2, 3, ...). Semakin ke kanan pada garis bilangan, nilainya semakin besar.
+            </p>
+            <div class="formula-box">
+              <div class="formula-title">Aturan Tanda Perkalian & Pembagian:</div>
+              <div class="formula-item">• (+) × (+) = (+)  dan  (-) × (-) = (+)</div>
+              <div class="formula-item">• (+) × (-) = (-)  dan  (-) × (+) = (-)</div>
+              <div class="formula-item">• Urutan Operasi (KABATAKU): Kurung ➔ Kali/Bagi ➔ Tambah/Kurang</div>
+            </div>
+          </div>
+          <div class="module-section-card">
+            <div class="module-badge-topic">Bagian 2: Operasi Bilangan Pecahan</div>
+            <div class="formula-box">
+              <div class="formula-title">Rumus Cepat Pecahan:</div>
+              <div class="formula-item">• Penjumlahan/Pengurangan: Samakan penyebut (KPK) terlebih dahulu</div>
+              <div class="formula-item">• Perkalian: (a/b) × (c/d) = (a × c) / (b × d)</div>
+              <div class="formula-item">• Pembagian: (a/b) ÷ (c/d) = (a/b) × (d/c)</div>
+            </div>
+          </div>
+        `,
+        contohSoal: [
+          {
+            no: 1,
+            judul: "Operasi Campuran Suhu Ruangan",
+            soal: "Suhu di dalam kulkas mula-mula -4°C. Setelah listrik padam selama 2 jam, suhu naik 3°C setiap jam. Berapakah suhu kulkas sekarang?",
+            diketahui: "Suhu awal = -4°C, kenaikan = 3°C/jam selama 2 jam",
+            ditanya: "Suhu akhir kulkas",
+            pembahasan: "Kenaikan total = 2 × 3°C = 6°C.<br>Suhu akhir = -4°C + 6°C = <strong>2°C</strong>.",
+            hasil: "2°C"
+          }
+        ],
+        cekPemahaman: [
+          {
+            id: "cp-k7-mat-1",
+            pertanyaan: "Hasil dari -12 + 8 × (-3) adalah ...",
+            opsi: [
+              { label: "A", teks: "12" },
+              { label: "B", teks: "-36" },
+              { label: "C", teks: "-12" },
+              { label: "D", teks: "36" }
+            ],
+            kunci: "B",
+            penjelasan: "Kerjakan perkalian terlebih dahulu: 8 × (-3) = -24. Lalu -12 + (-24) = -36."
+          }
+        ]
+      },
+      "k7-mat-2": {
+        id: "k7-mat-2",
+        no: 2,
+        judul: "Bentuk Aljabar & Operasi Sederhana",
+        mapel: "Matematika",
+        kelas: "Kelas VII SMP",
+        kurikulum: "Kurikulum Merdeka / Fase D",
+        waktuBaca: "16 Menit Baca",
+        capaian: [
+          "Mengidentifikasi suku, koefisien, variabel, dan konstanta pada bentuk aljabar.",
+          "Menyederhanakan penjumlahan, pengurangan, dan perkalian suku sejenis."
+        ],
+        petaKonsep: "Unsur Aljabar ➔ Suku Sejenis ➔ Penjumlahan & Pengurangan ➔ Sifat Distributif",
+        materiHtml: `
+          <div class="module-section-card">
+            <div class="module-badge-topic">Unsur-Unsur Bentuk Aljabar</div>
+            <p class="module-lead-text">Misalkan pada bentuk <strong>5x + 3y - 7</strong>:</p>
+            <div class="formula-box">
+              <div class="formula-item">• <strong>Variabel:</strong> huruf pengganti bilangan (x dan y)</div>
+              <div class="formula-item">• <strong>Koefisien:</strong> angka di depan variabel (5 adalah koefisien x, 3 adalah koefisien y)</div>
+              <div class="formula-item">• <strong>Konstanta:</strong> bilangan tanpa variabel (-7)</div>
+              <div class="formula-item">• <strong>Suku Sejenis:</strong> suku dengan variabel dan pangkat yang sama (hanya suku sejenis yang bisa dijumlahkan/dikurangkan)</div>
+            </div>
+          </div>
+        `,
+        contohSoal: [
+          {
+            no: 1,
+            judul: "Menyederhanakan Suku Sejenis",
+            soal: "Sederhanakan bentuk aljabar 4x + 5y - 2x + 3y.",
+            diketahui: "4x + 5y - 2x + 3y",
+            ditanya: "Bentuk paling sederhana",
+            pembahasan: "Kelompokkan suku sejenis: (4x - 2x) + (5y + 3y) = <strong>2x + 8y</strong>.",
+            hasil: "2x + 8y"
+          }
+        ],
+        cekPemahaman: [
+          {
+            id: "cp-k7-mat-2",
+            pertanyaan: "Bentuk sederhana dari 3(2x - 4) + 5x adalah ...",
+            opsi: [
+              { label: "A", teks: "11x - 12" },
+              { label: "B", teks: "11x - 4" },
+              { label: "C", teks: "6x - 12" },
+              { label: "D", teks: "8x - 12" }
+            ],
+            kunci: "A",
+            penjelasan: "3(2x - 4) = 6x - 12. Kemudian 6x - 12 + 5x = 11x - 12."
+          }
+        ]
+      }
+    },
+    quizzes: {
+      matematika: [
+        {
+          no: 1,
+          topik: "Bilangan Bulat (Kelas 7)",
+          pertanyaan: "Hasil dari (-15) + 24 ÷ (-3) × 2 adalah ...",
+          opsi: [
+            { label: "A", teks: "-31" },
+            { label: "B", teks: "-6" },
+            { label: "C", teks: "1" },
+            { label: "D", teks: "-23" }
+          ],
+          kunci: "A",
+          pembahasan: "Kerjakan bagi dan kali dari kiri: 24 ÷ (-3) = -8, lalu -8 × 2 = -16. Terakhir (-15) + (-16) = -31."
+        },
+        {
+          no: 2,
+          topik: "Pecahan (Kelas 7)",
+          pertanyaan: "Hasil dari 3/4 + 2/5 adalah ...",
+          opsi: [
+            { label: "A", teks: "5/9" },
+            { label: "B", teks: "23/20" },
+            { label: "C", teks: "19/20" },
+            { label: "D", teks: "6/20" }
+          ],
+          kunci: "B",
+          pembahasan: "Samakan penyebut menjadi 20: 15/20 + 8/20 = 23/20."
+        },
+        {
+          no: 3,
+          topik: "Aljabar Dasar (Kelas 7)",
+          pertanyaan: "Hasil penyederhanaan dari 7a - 3b + 2a + 5b adalah ...",
+          opsi: [
+            { label: "A", teks: "9a + 2b" },
+            { label: "B", teks: "9a - 8b" },
+            { label: "C", teks: "5a + 2b" },
+            { label: "D", teks: "11ab" }
+          ],
+          kunci: "A",
+          pembahasan: "Gabungkan suku sejenis: (7a + 2a) + (-3b + 5b) = 9a + 2b."
+        },
+        {
+          no: 4,
+          topik: "PLSV (Kelas 7)",
+          pertanyaan: "Nilai x yang memenuhi persamaan 3x - 5 = 16 adalah ...",
+          opsi: [
+            { label: "A", teks: "5" },
+            { label: "B", teks: "6" },
+            { label: "C", teks: "7" },
+            { label: "D", teks: "8" }
+          ],
+          kunci: "C",
+          pembahasan: "3x = 16 + 5 ➔ 3x = 21 ➔ x = 21 / 3 = 7."
+        }
+      ],
+      ipa: [
+        {
+          no: 1,
+          topik: "Pengukuran & Besaran (Kelas 7)",
+          pertanyaan: "Manakah yang termasuk kelompok besaran pokok dalam Satuan Internasional (SI)?",
+          opsi: [
+            { label: "A", teks: "Panjang, Massa, dan Waktu" },
+            { label: "B", teks: "Kecepatan, Luas, dan Volume" },
+            { label: "C", teks: "Massa Jenis, Gaya, dan Suhu" },
+            { label: "D", teks: "Energi, Daya, dan Kuat Arus" }
+          ],
+          kunci: "A",
+          pembahasan: "Panjang (meter), Massa (kilogram), dan Waktu (sekon) termasuk 7 besaran pokok SI."
+        },
+        {
+          no: 2,
+          topik: "Zat & Perubahannya (Kelas 7)",
+          pertanyaan: "Peristiwa berikut yang merupakan contoh perubahan kimia adalah ...",
+          opsi: [
+            { label: "A", teks: "Es batu mencair di ruang terbuka" },
+            { label: "B", teks: "Kertas dibakar menjadi abu" },
+            { label: "C", teks: "Air mendidih menjadi uap" },
+            { label: "D", teks: "Gula dilarutkan dalam air" }
+          ],
+          kunci: "B",
+          pembahasan: "Pembakaran kertas menghasilkan zat baru (abu dan asap) yang tidak bisa kembali menjadi kertas, sehingga merupakan perubahan kimia."
+        },
+        {
+          no: 3,
+          topik: "Klasifikasi Makhluk Hidup (Kelas 7)",
+          pertanyaan: "Ilmu yang mempelajari pengelompokan makhluk hidup disebut ...",
+          opsi: [
+            { label: "A", teks: "Ekologi" },
+            { label: "B", teks: "Taksonomi" },
+            { label: "C", teks: "Anatomi" },
+            { label: "D", teks: "Genetika" }
+          ],
+          kunci: "B",
+          pembahasan: "Taksonomi adalah cabang biologi yang khusus membahas penamaan dan pengelompokan (klasifikasi) makhluk hidup."
+        }
+      ],
+      bahasa_inggris: [
+        {
+          no: 1,
+          topik: "Greeting & Leave Taking (Kelas 7)",
+          pertanyaan: "Rina: 'Good morning, Andi. How are you today?' — Andi: '...'",
+          opsi: [
+            { label: "A", teks: "Good night, Rina." },
+            { label: "B", teks: "I'm fine, thank you. And you?" },
+            { label: "C", teks: "See you tomorrow." },
+            { label: "D", teks: "I am sorry." }
+          ],
+          kunci: "B",
+          pembahasan: "Ungkapan untuk menjawab kabar 'How are you today?' yang tepat adalah 'I'm fine, thank you. And you?'."
+        },
+        {
+          no: 2,
+          topik: "Pronouns & To Be (Kelas 7)",
+          pertanyaan: "My sister and I ... students at SMP EduSmart.",
+          opsi: [
+            { label: "A", teks: "am" },
+            { label: "B", teks: "is" },
+            { label: "C", teks: "are" },
+            { label: "D", teks: "be" }
+          ],
+          kunci: "C",
+          pembahasan: "Subjek 'My sister and I' setara dengan 'We' (jamak), sehingga kata kerja bantu (to be) yang benar adalah 'are'."
+        }
+      ],
+      bahasa_indonesia: [
+        {
+          no: 1,
+          topik: "Teks Deskripsi (Kelas 7)",
+          pertanyaan: "Tujuan utama dari teks deskripsi adalah ...",
+          opsi: [
+            { label: "A", teks: "Menggambarkan suatu objek secara rinci seolah pembaca ikut merasakan/melihatnya" },
+            { label: "B", teks: "Menjelaskan langkah-langkah membuat sesuatu" },
+            { label: "C", teks: "Menyampaikan pendapat pro dan kontra" },
+            { label: "D", teks: "Menceritakan kejadian bersejarah secara kronologis" }
+          ],
+          kunci: "A",
+          pembahasan: "Teks deskripsi melukiskan objek, tempat, atau peristiwa secara konkret dan terperinci menggunakan pancaindra."
+        }
+      ],
+      ips: [
+        {
+          no: 1,
+          topik: "Kondisi Geografis Indonesia (Kelas 7)",
+          pertanyaan: "Secara astronomis, wilayah Indonesia terletak di antara ...",
+          opsi: [
+            { label: "A", teks: "6°LU - 11°LS dan 95°BT - 141°BT" },
+            { label: "B", teks: "6°LS - 11°LU dan 95°BB - 141°BB" },
+            { label: "C", teks: "11°LU - 20°LU dan 90°BT - 130°BT" },
+            { label: "D", teks: "0° - 15°LS dan 100°BT - 150°BT" }
+          ],
+          kunci: "A",
+          pembahasan: "Letak astronomis Indonesia berada pada 6°LU–11°LS dan 95°BT–141°BT."
+        }
+      ],
+      pai: [
+        {
+          no: 1,
+          topik: "Asmaul Husna (Kelas 7)",
+          pertanyaan: "Asmaul Husna yang artinya Allah Maha Mengetahui segala sesuatu yang tampak maupun tersembunyi adalah ...",
+          opsi: [
+            { label: "A", teks: "Al-'Alim" },
+            { label: "B", teks: "As-Sami'" },
+            { label: "C", teks: "Al-Bashir" },
+            { label: "D", teks: "Al-Khabir" }
+          ],
+          kunci: "A",
+          pembahasan: "Al-'Alim berarti Yang Maha Mengetahui secara menyeluruh."
+        }
+      ]
+    },
+    tugasList: [
+      {
+        id: "tugas-k7-mat",
+        judul: "Latihan Soal Bilangan Bulat & Aljabar Dasar",
+        mapel: "Matematika",
+        guru: "Budi Santoso, S.Pd",
+        deadline: "2026-12-10T23:59:00",
+        tenggatTeks: "Kamis (12.30 - 13.50)",
+        status: "belum",
+        poin: 100,
+        icon: "📐",
+        warna: "#16A34A",
+        deskripsi: "Kerjakan kuis operasi bilangan bulat, pecahan, dan penyederhanaan bentuk aljabar Kelas 7."
+      },
+      {
+        id: "tugas-k7-ipa",
+        judul: "Pengukuran Besaran Pokok & Perubahan Zat",
+        mapel: "IPA",
+        guru: "Dra. Siti Rahmah, M.Pd",
+        deadline: "2026-12-11T23:59:00",
+        tenggatTeks: "Jumat (09.00 - 10.20)",
+        status: "belum",
+        poin: 100,
+        icon: "🔬",
+        warna: "#0284C7",
+        deskripsi: "Evaluasi pemahaman tentang satuan SI dan perbedaan perubahan fisika serta kimia untuk Kelas 7."
+      },
+      {
+        id: "tugas-k7-bing",
+        judul: "Greeting, Self Introduction, & To Be",
+        mapel: "Bahasa Inggris",
+        guru: "Sarah Wijaya, M.Hum",
+        deadline: "2026-12-12T23:59:00",
+        tenggatTeks: "Sabtu (12.00)",
+        status: "belum",
+        poin: 100,
+        icon: "🌏",
+        warna: "#9333EA",
+        deskripsi: "Kuis dialog perkenalan diri dan penggunaan kata ganti dalam bahasa Inggris Kelas 7."
+      }
+    ]
+  },
+
+  "8": {
+    label: "Kelas VIII SMP",
+    babByMapel: {
+      matematika: [
+        { no: 1, judul: "Pola Bilangan & Barisan Aritmetika Sederhana", durasi: "15 Menit Baca", modulId: "k8-mat-1" },
+        { no: 2, judul: "Teorema Pythagoras & Tripel Pythagoras", durasi: "18 Menit Baca", modulId: "k8-mat-2" },
+        { no: 3, judul: "Relasi, Fungsi, & Grafik Koordinat Kartesius", durasi: "16 Menit Baca", modulId: "k8-mat-3" },
+        { no: 4, judul: "Persamaan Garis Lurus & Gradien", durasi: "18 Menit Baca", modulId: "k8-mat-4" },
+        { no: 5, judul: "Sistem Persamaan Linear Dua Variabel (SPLDV)", durasi: "20 Menit Baca", modulId: "k8-mat-5" },
+        { no: 6, judul: "Lingkaran & Bangun Ruang Sisi Datar (Kubus, Balok, Prisma)", durasi: "18 Menit Baca", modulId: "k8-mat-6" }
+      ],
+      ipa: [
+        { no: 1, judul: "Pengenalan Sel Hewan, Tumbuhan, & Mikroskop", durasi: "40m", modulId: "k8-ipa-1" },
+        { no: 2, judul: "Struktur & Fungsi Sistem Pencernaan serta Pernapasan Manusia", durasi: "45m" },
+        { no: 3, judul: "Usaha, Energi, dan Pesawat Sederhana", durasi: "45m" },
+        { no: 4, judul: "Getaran, Gelombang, Bunyi, & Sifat Cahaya", durasi: "50m" },
+        { no: 5, judul: "Unsur, Senyawa, dan Pemisahan Campuran", durasi: "40m" },
+        { no: 6, judul: "Struktur Bumi, Lempeng Tektonik, & Mitigasi Bencana", durasi: "40m" }
+      ],
+      ips: [
+        { no: 1, judul: "Kondisi Geografis & Pelestarian Sumber Daya Alam", durasi: "40m" },
+        { no: 2, judul: "Kemajemukan Masyarakat Indonesia & Mobilitas Sosial", durasi: "45m" },
+        { no: 3, judul: "Nasionalisme & Jati Diri Bangsa pada Masa Pergerakan", durasi: "45m" },
+        { no: 4, judul: "Perdagangan Antarpulau & Pembangunan Perekonomian Indonesia", durasi: "40m" }
+      ],
+      pai: [
+        { no: 1, judul: "Menginspirasi Alam dengan Al-Qur'an: Pelestarian Lingkungan", durasi: "40m" },
+        { no: 2, judul: "Meyakini Kitab-Kitab Allah & Menjadi Generasi Toleran", durasi: "40m" },
+        { no: 3, judul: "Menjadi Pribadi Berintegritas dengan Sifat Amanah & Jujur", durasi: "40m" },
+        { no: 4, judul: "Ibadah dengan Disiplin: Salat Gerhana, Istisqa, & Jenazah", durasi: "45m" }
+      ],
+      seni_budaya: [
+        { no: 1, judul: "Menggambar Perspektif & Ilustrasi", durasi: "40m" },
+        { no: 2, judul: "Membuat Poster & Ragam Desain Komunikasi Visual", durasi: "40m" },
+        { no: 3, judul: "Lagu Daerah & Alat Musik Tradisional Nusantara", durasi: "40m" },
+        { no: 4, judul: "Tari Tradisional Berdasarkan Pola Lantai & Iringan", durasi: "40m" }
+      ],
+      bahasa_arab: [
+        { no: 1, judul: "As-Sa'ah (Mengenal Jam & Waktu dalam Bahasa Arab)", durasi: "40m" },
+        { no: 2, judul: "Yaumiyatuna (Aktivitas Sehari-hari / Fi'il Mudhari')", durasi: "45m" },
+        { no: 3, judul: "Al-Hiwayah (Hobi dan Kegemaran Siswa)", durasi: "40m" },
+        { no: 4, judul: "Ar-Riyadhah (Olahraga & Kebugaran)", durasi: "40m" }
+      ],
+      bahasa_inggris: [
+        { no: 1, judul: "Simple Past Tense & Recount Text (Celebrating Independence Day)", durasi: "40m" },
+        { no: 2, judul: "Expression of Asking & Giving Opinion", durasi: "35m" },
+        { no: 3, judul: "Degree of Comparison (Positive, Comparative, Superlative)", durasi: "40m" },
+        { no: 4, judul: "Short Functional Text: Greeting Cards, Notices, & Messages", durasi: "35m" }
+      ],
+      bahasa_indonesia: [
+        { no: 1, judul: "Menulis Teks Laporan Hasil Observasi (LHO)", durasi: "40m" },
+        { no: 2, judul: "Membuat Iklan, Slogan, dan Poster Efektif", durasi: "35m" },
+        { no: 3, judul: "Menulis Artikel Ilmiah Populer & Teks Eksplanasi", durasi: "45m" },
+        { no: 4, judul: "Mengulas Karya Fiksi & Menulis Puisi Modern", durasi: "40m" }
+      ],
+      bahasa_sunda: [
+        { no: 1, judul: "Kawih Sunda & Pupuh Asmarandana/Kinanti", durasi: "40m" },
+        { no: 2, judul: "Warta (Menyusun & Membaca Berita Basa Sunda)", durasi: "40m" },
+        { no: 3, judul: "Sisindiran (Rarakitan, Paparikan, & Wawangsalan)", durasi: "40m" },
+        { no: 4, judul: "Artikel Budaya & Tata Krama Basa", durasi: "40m" }
+      ]
+    },
+    modules: {
+      "k8-mat-2": {
+        id: "k8-mat-2",
+        no: 2,
+        judul: "Teorema Pythagoras & Tripel Pythagoras",
+        mapel: "Matematika",
+        kelas: "Kelas VIII SMP",
+        kurikulum: "Kurikulum Merdeka / Fase D",
+        waktuBaca: "18 Menit Baca",
+        capaian: [
+          "Membuktikan dan menggunakan Teorema Pythagoras untuk menentukan panjang sisi segitiga siku-siku.",
+          "Mengidentifikasi jenis segitiga dan bilangan Tripel Pythagoras."
+        ],
+        petaKonsep: "Segitiga Siku-Siku ➔ Rumus c² = a² + b² ➔ Tripel Pythagoras ➔ Penerapan Kontekstual",
+        materiHtml: `
+          <div class="module-section-card">
+            <div class="module-badge-topic">Bagian 1: Bunyi & Rumus Teorema Pythagoras</div>
+            <p class="module-lead-text">
+              Pada segitiga siku-siku, kuadrat panjang sisi miring (hipotenusa, <em>c</em>) sama dengan jumlah kuadrat panjang dua sisi siku-sikunya (<em>a</em> dan <em>b</em>).
+            </p>
+            <div class="formula-box">
+              <div class="formula-title">Rumus Pythagoras:</div>
+              <div class="formula-item">• c² = a² + b²  ➔  c = √(a² + b²)</div>
+              <div class="formula-item">• a² = c² - b²  ➔  a = √(c² - b²)</div>
+              <div class="formula-item">• b² = c² - a²  ➔  b = √(c² - a²)</div>
+            </div>
+            <div class="tips-box">
+              <strong>💡 Tripel Pythagoras Populer:</strong><br>
+              • (3, 4, 5) dan kelipatannya: (6, 8, 10), (9, 12, 15)<br>
+              • (5, 12, 13) dan (10, 24, 26)<br>
+              • (7, 24, 25) dan (8, 15, 17)
+            </div>
+          </div>
+        `,
+        contohSoal: [
+          {
+            no: 1,
+            judul: "Menghitung Panjang Tangga",
+            soal: "Sebuah tangga bersandar pada dinding. Jarak kaki tangga ke dinding adalah 6 m dan tinggi ujung tangga di dinding 8 m. Berapa panjang tangga tersebut?",
+            diketahui: "a = 6 m, b = 8 m",
+            ditanya: "Sisi miring c (panjang tangga)",
+            pembahasan: "c = √(6² + 8²) = √(36 + 64) = √100 = <strong>10 m</strong>.",
+            hasil: "10 meter"
+          }
+        ],
+        cekPemahaman: [
+          {
+            id: "cp-k8-mat-2",
+            pertanyaan: "Pasangan tiga bilangan berikut yang merupakan Tripel Pythagoras adalah ...",
+            opsi: [
+              { label: "A", teks: "4, 5, 6" },
+              { label: "B", teks: "5, 12, 13" },
+              { label: "C", teks: "6, 7, 10" },
+              { label: "D", teks: "8, 12, 15" }
+            ],
+            kunci: "B",
+            penjelasan: "5² + 12² = 25 + 144 = 169 = 13². Jadi (5, 12, 13) adalah Tripel Pythagoras."
+          }
+        ]
+      }
+    },
+    quizzes: {
+      matematika: [
+        {
+          no: 1,
+          topik: "Teorema Pythagoras (Kelas 8)",
+          pertanyaan: "Sebuah segitiga siku-siku memiliki panjang sisi penyiku 9 cm dan 12 cm. Panjang sisi miring (hipotenusa) segitiga tersebut adalah ...",
+          opsi: [
+            { label: "A", teks: "14 cm" },
+            { label: "B", teks: "15 cm" },
+            { label: "C", teks: "16 cm" },
+            { label: "D", teks: "21 cm" }
+          ],
+          kunci: "B",
+          pembahasan: "c = √(9² + 12²) = √(81 + 144) = √225 = 15 cm."
+        },
+        {
+          no: 2,
+          topik: "Gradien Garis Lurus (Kelas 8)",
+          pertanyaan: "Gradien garis dengan persamaan y = 3x - 7 adalah ...",
+          opsi: [
+            { label: "A", teks: "-7" },
+            { label: "B", teks: "7" },
+            { label: "C", teks: "3" },
+            { label: "D", teks: "-3" }
+          ],
+          kunci: "C",
+          pembahasan: "Pada bentuk eksplisit y = mx + c, koefisien x (m) adalah gradiennya. Maka m = 3."
+        },
+        {
+          no: 3,
+          topik: "SPLDV (Kelas 8)",
+          pertanyaan: "Diketahui sistem persamaan x + y = 10 dan x - y = 4. Nilai x dan y berturut-turut adalah ...",
+          opsi: [
+            { label: "A", teks: "x = 7 dan y = 3" },
+            { label: "B", teks: "x = 6 dan y = 4" },
+            { label: "C", teks: "x = 8 dan y = 2" },
+            { label: "D", teks: "x = 3 dan y = 7" }
+          ],
+          kunci: "A",
+          pembahasan: "Eliminasi dengan menjumlahkan kedua persamaan: 2x = 14 ➔ x = 7. Substitusi ke x + y = 10 ➔ y = 3."
+        },
+        {
+          no: 4,
+          topik: "Relasi & Fungsi (Kelas 8)",
+          pertanyaan: "Diketahui fungsi f(x) = 2x + 5. Nilai dari f(4) adalah ...",
+          opsi: [
+            { label: "A", teks: "11" },
+            { label: "B", teks: "13" },
+            { label: "C", teks: "9" },
+            { label: "D", teks: "15" }
+          ],
+          kunci: "B",
+          pembahasan: "f(4) = 2(4) + 5 = 8 + 5 = 13."
+        }
+      ],
+      ipa: [
+        {
+          no: 1,
+          topik: "Sel (Kelas 8)",
+          pertanyaan: "Organel sel yang berfungsi sebagai tempat respirasi sel untuk menghasilkan energi (ATP) adalah ...",
+          opsi: [
+            { label: "A", teks: "Mitokondria" },
+            { label: "B", teks: "Ribosom" },
+            { label: "C", teks: "Vakuola" },
+            { label: "D", teks: "Dinding Sel" }
+          ],
+          kunci: "A",
+          pembahasan: "Mitokondria dijuluki 'powerhouse of the cell' karena menghasilkan energi melalui respirasi seluler."
+        },
+        {
+          no: 2,
+          topik: "Usaha & Pesawat Sederhana (Kelas 8)",
+          pertanyaan: "Sebuah benda didorong dengan gaya 50 N sehingga berpindah sejauh 4 meter. Besar usaha yang dilakukan adalah ...",
+          opsi: [
+            { label: "A", teks: "12,5 Joule" },
+            { label: "B", teks: "54 Joule" },
+            { label: "C", teks: "200 Joule" },
+            { label: "D", teks: "100 Joule" }
+          ],
+          kunci: "C",
+          pembahasan: "Usaha W = F × s = 50 N × 4 m = 200 Joule."
+        },
+        {
+          no: 3,
+          topik: "Getaran & Gelombang (Kelas 8)",
+          pertanyaan: "Jika sebuah bandul bergetar sebanyak 60 kali dalam waktu 15 detik, maka frekuensinya adalah ...",
+          opsi: [
+            { label: "A", teks: "0,25 Hz" },
+            { label: "B", teks: "4 Hz" },
+            { label: "C", teks: "45 Hz" },
+            { label: "D", teks: "75 Hz" }
+          ],
+          kunci: "B",
+          pembahasan: "Frekuensi f = n / t = 60 / 15 = 4 Hz."
+        }
+      ],
+      bahasa_inggris: [
+        {
+          no: 1,
+          topik: "Simple Past Tense (Kelas 8)",
+          pertanyaan: "Yesterday, my friends and I ... to the school library to borrow science books.",
+          opsi: [
+            { label: "A", teks: "go" },
+            { label: "B", teks: "goes" },
+            { label: "C", teks: "went" },
+            { label: "D", teks: "going" }
+          ],
+          kunci: "C",
+          pembahasan: "Karena ada keterangan waktu lampau 'Yesterday', gunakan Verb 2 dari 'go' yaitu 'went'."
+        },
+        {
+          no: 2,
+          topik: "Degree of Comparison (Kelas 8)",
+          pertanyaan: "Mount Everest is the ... mountain in the world.",
+          opsi: [
+            { label: "A", teks: "high" },
+            { label: "B", teks: "higher" },
+            { label: "C", teks: "highest" },
+            { label: "D", teks: "most high" }
+          ],
+          kunci: "C",
+          pembahasan: "Kata 'the ... in the world' menunjukkan bentuk superlative (paling), sehingga menggunakan 'highest'."
+        }
+      ],
+      bahasa_indonesia: [
+        {
+          no: 1,
+          topik: "Teks Laporan Hasil Observasi (Kelas 8)",
+          pertanyaan: "Struktur pembuka dalam teks Laporan Hasil Observasi yang berisi pengenalan objek secara umum disebut ...",
+          opsi: [
+            { label: "A", teks: "Deskripsi bagian" },
+            { label: "B", teks: "Pernyataan umum / Definisi umum" },
+            { label: "C", teks: "Simpulan" },
+            { label: "D", teks: "Orientasi" }
+          ],
+          kunci: "B",
+          pembahasan: "Bagian awal teks LHO adalah pernyataan umum (definisi umum) yang mengklasifikasikan objek yang diamati."
+        }
+      ]
+    },
+    tugasList: [
+      {
+        id: "tugas-k8-mat",
+        judul: "Kuis Teorema Pythagoras & SPLDV",
+        mapel: "Matematika",
+        guru: "Budi Santoso, S.Pd",
+        deadline: "2026-12-10T23:59:00",
+        tenggatTeks: "Kamis (12.30 - 13.50)",
+        status: "belum",
+        poin: 100,
+        icon: "📐",
+        warna: "#16A34A",
+        deskripsi: "Latihan soal segitiga siku-siku Pythagoras, gradien garis, dan SPLDV untuk Kelas 8."
+      },
+      {
+        id: "tugas-k8-ipa",
+        judul: "Organel Sel, Usaha, & Getaran Gelombang",
+        mapel: "IPA",
+        guru: "Dra. Siti Rahmah, M.Pd",
+        deadline: "2026-12-11T23:59:00",
+        tenggatTeks: "Jumat (09.00 - 10.20)",
+        status: "belum",
+        poin: 100,
+        icon: "🔬",
+        warna: "#0284C7",
+        deskripsi: "Kuis evaluasi pengenalan sel, perhitungan usaha (W = F × s), dan frekuensi getaran Kelas 8."
+      },
+      {
+        id: "tugas-k8-bing",
+        judul: "Recount Text & Degree of Comparison",
+        mapel: "Bahasa Inggris",
+        guru: "Sarah Wijaya, M.Hum",
+        deadline: "2026-12-12T23:59:00",
+        tenggatTeks: "Sabtu (12.00)",
+        status: "belum",
+        poin: 100,
+        icon: "🌏",
+        warna: "#9333EA",
+        deskripsi: "Latihan Simple Past Tense dan perbandingan kata sifat Bahasa Inggris Kelas 8."
+      }
+    ]
+  }
 };
