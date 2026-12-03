@@ -228,6 +228,74 @@ const initialData = {
         { no: 4, judul: "Pakeman Basa: Babasan & Paribasa", durasi: "40m", selesai: false },
         { no: 5, judul: "Paguneman & Naskah Drama Basa Sunda", durasi: "45m", selesai: false }
       ]
+    },
+    {
+      id: "ppkn",
+      nama: "P. Pancasila",
+      subnama: "Pendidikan Pancasila & Kewarganegaraan",
+      icon: "🇮🇩",
+      warna: "#DC2626",
+      warnaBg: "#FEF2F2",
+      totalBab: 4,
+      progress: 75,
+      soalKey: "kuisIpsKelas9",
+      babList: [
+        { no: 1, judul: "Dinamika Perwujudan Pancasila sebagai Dasar Negara", durasi: "15 Menit Baca", selesai: true },
+        { no: 2, judul: "Pembukaan UUD Negara Republik Indonesia Tahun 1945", durasi: "15 Menit Baca", selesai: true },
+        { no: 3, judul: "Kedaulatan Negara Kesatuan Republik Indonesia", durasi: "16 Menit Baca", selesai: true },
+        { no: 4, judul: "Keberagaman Masyarakat Indonesia dalam Bingkai Bhinneka", durasi: "15 Menit Baca", selesai: false, aktif: true }
+      ]
+    },
+    {
+      id: "pjok",
+      nama: "PJOK",
+      subnama: "Pendidikan Jasmani, Olahraga, & Kesehatan",
+      icon: "🏃",
+      warna: "#EA580C",
+      warnaBg: "#FFF7ED",
+      totalBab: 4,
+      progress: 75,
+      soalKey: "kuisIpaKelas9",
+      babList: [
+        { no: 1, judul: "Permainan Bola Besar & Bola Kecil", durasi: "15 Menit Baca", selesai: true },
+        { no: 2, judul: "Atletik: Lari Jarak Pendek & Lompat Jauh", durasi: "15 Menit Baca", selesai: true },
+        { no: 3, judul: "Kebugaran Jasmani & Latihan Daya Tahan", durasi: "15 Menit Baca", selesai: true },
+        { no: 4, judul: "Pencegahan Pergaulan Bebas & P3K", durasi: "15 Menit Baca", selesai: false, aktif: true }
+      ]
+    },
+    {
+      id: "informatika",
+      nama: "Informatika",
+      subnama: "Berpikir Komputasional & Algoritma",
+      icon: "💻",
+      warna: "#0284C7",
+      warnaBg: "#F0F9FF",
+      totalBab: 4,
+      progress: 75,
+      soalKey: "kuisMatematikaKelas9",
+      babList: [
+        { no: 1, judul: "Berpikir Komputasional & Struktur Data", durasi: "15 Menit Baca", selesai: true },
+        { no: 2, judul: "Teknologi Informasi & Integrasi Aplikasi Perkantoran", durasi: "15 Menit Baca", selesai: true },
+        { no: 3, judul: "Algoritma & Pemrograman Blok Sederhana", durasi: "18 Menit Baca", selesai: true },
+        { no: 4, judul: "Dampak Sosial Informatika & Keamanan Digital", durasi: "15 Menit Baca", selesai: false, aktif: true }
+      ]
+    },
+    {
+      id: "alquran",
+      nama: "Al-Qur'an",
+      subnama: "Tahsin, Tahfidz, & Ilmu Tajwid",
+      icon: "📖",
+      warna: "#15803D",
+      warnaBg: "#F0FDF4",
+      totalBab: 4,
+      progress: 75,
+      soalKey: "kuisPaiKelas9",
+      babList: [
+        { no: 1, judul: "Hukum Bacaan Mad & Waqaf", durasi: "15 Menit Baca", selesai: true },
+        { no: 2, judul: "Tahfidz Juz 30 & Surat Pilihan", durasi: "20 Menit Baca", selesai: true },
+        { no: 3, judul: "Makharijul Huruf & Sifatul Huruf", durasi: "15 Menit Baca", selesai: true },
+        { no: 4, judul: "Tadabbur Ayat-Ayat Pilihan Kelas IX", durasi: "15 Menit Baca", selesai: false, aktif: true }
+      ]
     }
   ],
 

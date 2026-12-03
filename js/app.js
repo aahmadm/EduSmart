@@ -1349,7 +1349,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Banner status pelajaran saat ini
     const statusBanner = document.createElement("div");
-    statusBanner.style.cssText = "padding: 10px 14px; border-radius: var(--radius-md); font-size: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; border: 1px solid var(--border-color);";
+    statusBanner.style.cssText = "grid-column: 1 / -1; padding: 10px 14px; border-radius: var(--radius-md); font-size: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; border: 1px solid var(--border-color);";
     if (isToday && ongoingItem) {
       statusBanner.style.background = "var(--primary-bg)";
       statusBanner.style.borderColor = "var(--primary)";
