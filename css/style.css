@@ -262,7 +262,7 @@ body {
     border-radius: 0;
   }
   .phone-btn-silent, .phone-btn-vol-up, .phone-btn-vol-down, .phone-btn-power, .phone-screen-glare, .phone-notch-bar, .phone-home-indicator-bar {
-    display: none;
+    display: none !important;
   }
 
   /* Hilangkan sudut melengkung bezel iPhone di overlay & drawer HP asli */
