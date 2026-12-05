@@ -2,13 +2,14 @@
 const initialData = {
   user: {
     nama: "Ahmad Mubarak",
+    role: "student",
     kelas: "9B",
     detailLain: "Semester Ganjil 2024/2025",
     nisn: "0098943211",
     sekolah: "SMPIT Al-Irsyad Al-Islamiyyah Bandung",
     email: "rayhan.ahmad@smp.belajar.sch.id",
     noHp: "0812-3456-7890",
-    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
+    avatar: "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22150%22%20height%3D%22150%22%20viewBox%3D%220%200%20150%20150%22%3E%3Crect%20width%3D%22150%22%20height%3D%22150%22%20rx%3D%2275%22%20fill%3D%22%2316A34A%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2254%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2256%22%20font-weight%3D%22700%22%3EAM%3C%2Ftext%3E%3C%2Fsvg%3E",
     streakHari: 5,
     targetHarianPersen: 75,
     targetHarianTeks: "3 dari 4 materi selesai",

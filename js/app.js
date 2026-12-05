@@ -29,10 +29,15 @@ document.addEventListener("DOMContentLoaded", () => {
     return "IX";
   };
 
-  const makeLocalAvatarSvg = (name = "S") => {
+  const makeLocalAvatarSvg = (name = "S", bgColor = "#16A34A") => {
     const initials = String(name).trim().split(/\s+/).slice(0, 2).map(w => w.charAt(0).toUpperCase()).join("") || "S";
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 150 150"><rect width="150" height="150" rx="75" fill="#16A34A"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="56" font-weight="700">${initials}</text></svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 150 150"><rect width="150" height="150" rx="75" fill="${bgColor}"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="56" font-weight="700">${initials}</text></svg>`;
     return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+  };
+
+  const isAdminAccount = (acc) => {
+    const target = acc || (typeof appState !== "undefined" ? appState.user : null);
+    return Boolean(target && target.role === "admin");
   };
 
   const getDefaultTasksForLevel = (level, isDemoDefault = false) => {
@@ -117,8 +122,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const isDemo = acc.id === "default_ahmad";
     const level = getUserLevel(acc);
     const streak = validateStreakDates(acc.streak ? { ...acc.streak } : createDefaultStreak(isDemo));
+    const role = (acc.role === "admin" || acc.id === "admin_edusmart") ? "admin" : "student";
+    const avatarBg = role === "admin" ? "#1D4ED8" : "#16A34A";
+    const safeAvatar = (!acc.avatar || String(acc.avatar).includes("unsplash.com"))
+      ? makeLocalAvatarSvg(acc.nama || "S", avatarBg)
+      : acc.avatar;
     return {
       ...acc,
+      role,
+      avatar: safeAvatar,
       level,
       kelas: acc.kelas || `${level}B`,
       detailLain: acc.detailLain || initialData.user.detailLain || "Semester Ganjil 2024/2025",
@@ -178,8 +190,26 @@ document.addEventListener("DOMContentLoaded", () => {
       saveAccounts(accounts);
     } else {
       accounts = accounts.map(normalizeAccount);
-      saveAccounts(accounts);
     }
+    if (!accounts.some(a => a.role === "admin" || a.id === "admin_edusmart")) {
+      accounts.push(normalizeAccount({
+        id: "admin_edusmart",
+        nama: "Admin EduSmart",
+        role: "admin",
+        level: "9",
+        kelas: "9B",
+        detailLain: "Administrator & Guru Pengelola",
+        nisn: "ADMIN-001",
+        sekolah: initialData.user.sekolah,
+        email: "admin@edusmart.sch.id",
+        noHp: "0811-0000-0001",
+        password: "admin123",
+        avatar: makeLocalAvatarSvg("Admin EduSmart", "#1D4ED8"),
+        poin: 0,
+        peringkatKelas: 1
+      }));
+    }
+    saveAccounts(accounts);
     return accounts;
   };
 
@@ -619,8 +649,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     const sidebarName = document.getElementById("sidebar-user-name");
     if (sidebarName) sidebarName.textContent = user.nama;
+    const adminMode = isAdminAccount(user);
     const sidebarSub = document.getElementById("sidebar-user-sub");
-    if (sidebarSub) sidebarSub.textContent = `Siswa Aktif • Kelas ${user.kelas} SMP`;
+    if (sidebarSub) {
+      sidebarSub.textContent = adminMode ? "Admin / Guru • Akses Kelola Soal & Materi" : `Siswa Aktif • Kelas ${user.kelas} SMP`;
+    }
+    const btnSidebarAdmin = document.getElementById("btn-open-admin");
+    if (btnSidebarAdmin) btnSidebarAdmin.style.display = adminMode ? "flex" : "none";
+    const btnProfileAdmin = document.getElementById("btn-profile-admin");
+    if (btnProfileAdmin) btnProfileAdmin.style.display = adminMode ? "" : "none";
     document.getElementById("greeting-kelas").textContent = user.kelas;
     document.getElementById("greeting-detail-lain").textContent = user.detailLain;
 
@@ -1705,7 +1742,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <div class="auth-account-info">
             <img src="${acc.avatar}" alt="Avatar" class="auth-account-avatar">
             <div class="auth-account-meta">
-              <div class="auth-account-name">${acc.nama} ${isCurrent ? "(Aktif)" : ""}</div>
+              <div class="auth-account-name">${acc.nama} ${acc.role === "admin" ? '<span style="background:#DBEAFE;color:#1D4ED8;font-size:10px;font-weight:800;padding:2px 6px;border-radius:99px;margin-left:4px;">Admin</span>' : ""} ${isCurrent ? "(Aktif)" : ""}</div>
               <div class="auth-account-sub">Kelas ${acc.kelas} (Level ${getUserLevel(acc)}) • ${acc.poin || 0} Poin • 🔥 ${acc.streak ? acc.streak.count : 0}</div>
             </div>
           </div>
@@ -3365,6 +3402,10 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const openAdminScreen = (defaultTab = "materi") => {
+    if (!isAdminAccount()) {
+      alert("Akses ditolak! Hanya akun Admin yang dapat membuat atau mengubah materi dan soal.");
+      return;
+    }
     document.querySelectorAll("[data-admintab]").forEach(b => {
       b.classList.toggle("active", b.dataset.admintab === defaultTab);
     });
@@ -3417,6 +3458,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("form-admin-materi")?.addEventListener("submit", (e) => {
     e.preventDefault();
+    if (!isAdminAccount()) {
+      alert("Akses ditolak! Hanya akun Admin yang dapat menambahkan materi.");
+      return;
+    }
     const editId = document.getElementById("admin-materi-edit-id").value;
     const item = {
       id: editId || `cmat-${Date.now()}`,
@@ -3446,6 +3491,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("form-admin-soal")?.addEventListener("submit", (e) => {
     e.preventDefault();
+    if (!isAdminAccount()) {
+      alert("Akses ditolak! Hanya akun Admin yang dapat membuat soal.");
+      return;
+    }
     const editId = document.getElementById("admin-soal-edit-id").value;
     const item = {
       id: editId || `csoal-${Date.now()}`,
