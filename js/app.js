@@ -956,6 +956,8 @@ document.addEventListener("DOMContentLoaded", () => {
       moduleData = initialData.modulMatematikaKelas9.find(m => m.id === bab.modulId || m.no === bab.no);
     } else if (level === "9" && mapel.id === "ipa" && initialData.modulIpaKelas9) {
       moduleData = initialData.modulIpaKelas9.find(m => m.id === bab.modulId || m.no === bab.no);
+    } else if (level === "9" && mapel.id === "ips" && initialData.modulIpsKelas9) {
+      moduleData = initialData.modulIpsKelas9.find(m => m.id === bab.modulId || m.no === bab.no);
     }
 
     if (!moduleData) {

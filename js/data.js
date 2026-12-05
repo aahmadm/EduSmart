@@ -114,11 +114,11 @@ const initialData = {
       progress: 60,
       soalKey: "kuisIpsKelas9",
       babList: [
-        { no: 1, judul: "Interaksi Antarruang Benua Asia & Benua Lain", durasi: "40m", selesai: true },
-        { no: 2, judul: "Perubahan Sosial Budaya & Globalisasi", durasi: "45m", selesai: true },
-        { no: 3, judul: "Ketergantungan Antarruang & Pengaruhnya pada Ekonomi", durasi: "50m", selesai: false, aktif: true },
-        { no: 4, judul: "Masa Kemerdekaan hingga Masa Reformasi", durasi: "55m", selesai: false },
-        { no: 5, judul: "Lembaga Sosial & Pelestarian Sumber Daya Alam", durasi: "40m", selesai: false }
+        { no: 1, judul: "Interaksi Antarruang Benua Asia & Benua Lain", durasi: "16 Menit Baca", selesai: true, modulId: "ips-bab-1" },
+        { no: 2, judul: "Perubahan Sosial Budaya & Globalisasi", durasi: "16 Menit Baca", selesai: true, modulId: "ips-bab-2" },
+        { no: 3, judul: "Ketergantungan Antarruang & Pengaruhnya pada Ekonomi", durasi: "18 Menit Baca", selesai: false, aktif: true, modulId: "ips-bab-3" },
+        { no: 4, judul: "Masa Kemerdekaan hingga Masa Reformasi", durasi: "20 Menit Baca", selesai: false, modulId: "ips-bab-4" },
+        { no: 5, judul: "Lembaga Sosial & Pelestarian Sumber Daya Alam", durasi: "15 Menit Baca", selesai: false, modulId: "ips-bab-5" }
       ]
     },
     {
@@ -2286,6 +2286,364 @@ const initialData = {
           ],
           kunci: "B",
           penjelasan: "Jamur Rhizopus oryzae membentuk benang hifa putih yang mengikat biji-biji kedelai menjadi tempe."
+        }
+      ]
+    }
+  ],
+
+  // ==========================================================================
+  // MODUL PEMBELAJARAN IPS KELAS 9 SMP (KURIKULUM MERDEKA / FASE D)
+  // Berisi 5 Bab Lengkap: Geografi, Sosiologi, Ekonomi, & Sejarah Terpadu
+  // ==========================================================================
+  modulIpsKelas9: [
+    {
+      id: "ips-bab-1",
+      no: 1,
+      judul: "Interaksi Antarruang Benua Asia & Benua Lain",
+      mapel: "IPS",
+      kelas: "Kelas IX SMP",
+      kurikulum: "Kurikulum Merdeka / Fase D",
+      waktuBaca: "16 Menit Baca",
+      totalHalaman: 3,
+      capaian: [
+        "Mengidentifikasi letak astronomis, geografis, serta luas benua-benua di dunia (Asia, Amerika, Eropa, Afrika, Australia).",
+        "Menganalisis kondisi alam dan dinamika penduduk di masing-masing benua.",
+        "Menjelaskan pengaruh perubahan dan interaksi ruang antarnegara terhadap kehidupan ekonomi, sosial, dan pendidikan."
+      ],
+      petaKonsep: "Letak & Luas 5 Benua ➔ Kondisi Alam & Iklim ➔ Dinamika Penduduk (HDI) ➔ Dampak Interaksi Antarruang",
+      materiHtml: `
+        <div class="module-section-card">
+          <div class="module-badge-topic">Bagian 1: Urutan Luas & Karakteristik Benua</div>
+          <p class="module-lead-text">
+            Permukaan bumi terdiri atas daratan luas yang disebut benua. Berikut urutan 5 benua berpenghuni dari yang terluas hingga terkecil:
+          </p>
+          <div class="formula-box">
+            <div class="formula-title">5 Benua Utama Dunia:</div>
+            <div class="formula-item">1. Asia (±44 juta km²): Benua terluas dan berpenduduk terbanyak di dunia (Cina, India, Indonesia).</div>
+            <div class="formula-item">2. Amerika (±42 juta km²): Membentang dari Kutub Utara hingga Selatan, dijuluki Benua Merah.</div>
+            <div class="formula-item">3. Afrika (±30 juta km²): Memiliki gurun terluas (Sahara) dan sungai terpanjang (Nil), dijuluki Benua Hitam.</div>
+            <div class="formula-item">4. Eropa (±10,3 juta km²): Menyatu secara daratan dengan Asia (Eurasia), dijuluki Benua Biru.</div>
+            <div class="formula-item">5. Australia (±8,9 juta km²): Benua terkecil sekaligus negara benua dengan fauna khas berkantung.</div>
+          </div>
+        </div>
+
+        <div class="module-section-card">
+          <div class="module-badge-topic">Bagian 2: Dinamika Penduduk & Interaksi Ruang</div>
+          <p class="module-lead-text">
+            Kualitas penduduk diukur melalui <strong>Indeks Pembangunan Manusia (IPM / HDI)</strong> yang mencakup 3 indikator utama:
+          </p>
+          <div class="formula-box">
+            <div class="formula-title">3 Indikator IPM (HDI):</div>
+            <div class="formula-item">• Kesehatan (Angka Harapan Hidup)</div>
+            <div class="formula-item">• Pendidikan (Rata-rata Lama Sekolah)</div>
+            <div class="formula-item">• Ekonomi (Pendapatan Per Kapita)</div>
+          </div>
+          <div class="tips-box">
+            <strong>💡 Pengaruh Interaksi Antarruang:</strong><br>
+            Interaksi antara desa dan kota atau antarnegara mendorong alih teknologi, pertukaran budaya, dan peningkatan perdagangan, tetapi juga memicu urbanisasi serta persaingan tenaga kerja.
+          </div>
+        </div>
+      `,
+      contohSoal: [
+        {
+          no: 1,
+          judul: "Karakteristik Letak & Julukan Benua",
+          soal: "Benua Eropa memiliki sebagian besar penduduk bermata biru dan secara historis menjadi pusat kerajaan-kerajaan besar. Meskipun luasnya lebih kecil dari Afrika, mengapa Eropa dan Asia sering disebut sebagai satu daratan Eurasia?",
+          diketahui: "Benua Eropa dan Benua Asia berada pada satu lempeng daratan yang menyambung.",
+          ditanya: "Batas pemisah alami antara Benua Asia dan Eropa",
+          pembahasan: `
+            Secara fisik, Asia dan Eropa tidak dipisahkan oleh samudra luas melainkan menyatu membentuk daratan <strong>Eurasia</strong>.<br>
+            Keduanya dipisahkan oleh batas alami berupa <strong>Pegunungan Ural</strong>, Laut Kaspia, Pegunungan Kaukasus, dan Laut Hitam.
+          `,
+          hasil: "Dipisahkan oleh Pegunungan Ural dan Laut Kaspia"
+        }
+      ],
+      cekPemahaman: [
+        {
+          id: "cp-ips-1",
+          pertanyaan: "Urutan benua dari yang terluas hingga yang terkecil di dunia adalah ...",
+          opsi: [
+            { label: "A", teks: "Asia - Afrika - Amerika - Eropa - Australia" },
+            { label: "B", teks: "Asia - Amerika - Afrika - Eropa - Australia" },
+            { label: "C", teks: "Amerika - Asia - Afrika - Australia - Eropa" },
+            { label: "D", teks: "Asia - Amerika - Eropa - Afrika - Australia" }
+          ],
+          kunci: "B",
+          penjelasan: "Urutan luas benua berpenghuni: Asia (±44 juta km²), Amerika (±42 juta km²), Afrika (±30 juta km²), Eropa (±10,3 juta km²), dan Australia (±8,9 juta km²)."
+        }
+      ]
+    },
+    {
+      id: "ips-bab-2",
+      no: 2,
+      judul: "Perubahan Sosial Budaya & Globalisasi",
+      mapel: "IPS",
+      kelas: "Kelas IX SMP",
+      kurikulum: "Kurikulum Merdeka / Fase D",
+      waktuBaca: "16 Menit Baca",
+      totalHalaman: 3,
+      capaian: [
+        "Membedakan bentuk perubahan sosial budaya berdasarkan waktu (evolusi/revolusi), pengaruh (kecil/besar), dan perencanaan.",
+        "Mengidentifikasi faktor pendorong dan penghambat perubahan sosial budaya.",
+        "Menganalisis dampak positif dan negatif globalisasi di bidang IPTEK, ekonomi, komunikasi, dan budaya."
+      ],
+      petaKonsep: "Bentuk Perubahan Sosial ➔ Faktor Penyebab & Penghambat ➔ Globalisasi ➔ Sikap Kritis Menghadapi Globalisasi",
+      materiHtml: `
+        <div class="module-section-card">
+          <div class="module-badge-topic">Bagian 1: Bentuk Perubahan Sosial Budaya</div>
+          <div class="formula-box">
+            <div class="formula-title">Klasifikasi Perubahan Sosial:</div>
+            <div class="formula-item">• Evolusi vs Revolusi: Evolusi berlangsung lambat (perubahan mata pencaharian), Revolusi berlangsung cepat (Revolusi Industri).</div>
+            <div class="formula-item">• Pengaruh Kecil vs Besar: Pengaruh kecil tidak mengubah struktur (tren gaya rambut), Pengaruh besar mengubah sendi masyarakat (industrialisasi).</div>
+            <div class="formula-item">• Direncanakan vs Tidak Direncanakan: Direncanakan (pembangunan jalan tol), Tidak direncanakan (bencana alam).</div>
+          </div>
+        </div>
+
+        <div class="module-section-card">
+          <div class="module-badge-topic">Bagian 2: Globalisasi & Dampak Negatifnya</div>
+          <p class="module-lead-text">
+            Globalisasi menjadikan dunia seakan tanpa batas (<em>borderless</em>) akibat kemajuan transportasi dan teknologi informasi.
+          </p>
+          <div class="formula-box">
+            <div class="formula-title">Tantangan & Dampak Negatif Globalisasi:</div>
+            <div class="formula-item">• Westernisasi: Meniru gaya hidup Barat secara berlebihan tanpa seleksi.</div>
+            <div class="formula-item">• Konsumerisme: Pola hidup boros dan membeli barang karena gengsi, bukan kebutuhan.</div>
+            <div class="formula-item">• Kesenjangan Sosial Ekonomi & Lunturnya Nilai Budaya Lokal.</div>
+          </div>
+          <div class="tips-box">
+            <strong>💡 Sikap Bijak (Glokalisasi):</strong><br>
+            Berpikir global namun tetap bertindak lokal: memanfaatkan teknologi digital untuk mempromosikan budaya, batik, dan produk UMKM Indonesia ke pasar dunia.
+          </div>
+        </div>
+      `,
+      contohSoal: [
+        {
+          no: 1,
+          judul: "Membedakan Modernisasi dan Westernisasi",
+          soal: "Seorang pelajar menggunakan aplikasi belajar daring untuk berdiskusi materi sekolah dengan temannya, sementara pelajar lain meniru gaya berpakaian dan pergaulan bebas budaya asing yang bertentangan dengan norma. Manakah yang termasuk modernisasi dan westernisasi?",
+          diketahui: "Perilaku 1: Memanfaatkan teknologi belajar. Perilaku 2: Meniru gaya hidup asing tanpa filter norma.",
+          ditanya: "Identifikasi modernisasi dan westernisasi",
+          pembahasan: `
+            • Memanfaatkan teknologi digital untuk efisiensi belajar adalah <strong>Modernisasi</strong> (berorientasi pada kemajuan IPTEK dan rasionalitas).<br>
+            • Meniru perilaku dan gaya hidup Barat secara mutlak tanpa menyaring nilai budayanya adalah <strong>Westernisasi</strong>.
+          `,
+          hasil: "Perilaku 1 = Modernisasi; Perilaku 2 = Westernisasi"
+        }
+      ],
+      cekPemahaman: [
+        {
+          id: "cp-ips-2",
+          pertanyaan: "Perubahan sosial budaya yang terjadi secara cepat dan menyangkut sendi-sendi pokok kehidupan masyarakat disebut ...",
+          opsi: [
+            { label: "A", teks: "Evolusi" },
+            { label: "B", teks: "Revolusi" },
+            { label: "C", teks: "Asimilasi" },
+            { label: "D", teks: "Akulturasi" }
+          ],
+          kunci: "B",
+          penjelasan: "Revolusi adalah perubahan sosial budaya yang berlangsung cepat dan mengubah dasar atau sendi-sendi pokok kehidupan masyarakat (contoh: Revolusi Industri)."
+        }
+      ]
+    },
+    {
+      id: "ips-bab-3",
+      no: 3,
+      judul: "Ketergantungan Antarruang & Pengaruhnya pada Ekonomi",
+      mapel: "IPS",
+      kelas: "Kelas IX SMP",
+      kurikulum: "Kurikulum Merdeka / Fase D",
+      waktuBaca: "18 Menit Baca",
+      totalHalaman: 3,
+      capaian: [
+        "Menjelaskan konsep perdagangan internasional beserta faktor pendorong dan hambatannya.",
+        "Memahami peran ekonomi kreatif dalam meningkatkan daya saing bangsa.",
+        "Mengidentifikasi pusat-pusat keunggulan ekonomi Indonesia (PT Freeport, Kilang Minyak, Batik) dan pasar bebas (MEA, AFTA, APEC)."
+      ],
+      petaKonsep: "Perdagangan Internasional (Ekspor-Impor) ➔ Ekonomi Kreatif ➔ Pusat Keunggulan Ekonomi ➔ Pasar Bebas",
+      materiHtml: `
+        <div class="module-section-card">
+          <div class="module-badge-topic">Bagian 1: Perdagangan Internasional</div>
+          <p class="module-lead-text">
+            Tidak ada negara yang dapat memenuhi seluruh kebutuhannya sendiri karena perbedaan sumber daya alam, iklim, dan penguasaan teknologi.
+          </p>
+          <div class="formula-box">
+            <div class="formula-title">Kebijakan & Hambatan Perdagangan:</div>
+            <div class="formula-item">• Ekspor: Menjual barang/jasa ke luar negeri (menghasilkan devisa).</div>
+            <div class="formula-item">• Impor: Membeli barang/jasa dari luar negeri.</div>
+            <div class="formula-item">• Proteksi (Tarif/Bea Masuk, Kuota, Larangan Impor): Kebijakan melindungi produsen dalam negeri.</div>
+            <div class="formula-item">• Dumping: Menjual barang di luar negeri lebih murah daripada di dalam negeri.</div>
+          </div>
+        </div>
+
+        <div class="module-section-card">
+          <div class="module-badge-topic">Bagian 2: Ekonomi Kreatif & Pasar Bebas</div>
+          <div class="formula-box">
+            <div class="formula-title">Ekonomi Kreatif & Organisasi Pasar Bebas:</div>
+            <div class="formula-item">• Ekonomi Kreatif: Mengandalkan ide, kreativitas, dan inovasi SDM (kuliner, fesyen, kriya, aplikasi/game, desain).</div>
+            <div class="formula-item">• MEA / AFTA: Kawasan perdagangan bebas di tingkat Asia Tenggara (ASEAN).</div>
+            <div class="formula-item">• APEC: Kerja sama ekonomi negara-negara lingkar Asia-Pasifik.</div>
+            <div class="formula-item">• WTO: Organisasi perdagangan dunia.</div>
+          </div>
+        </div>
+      `,
+      contohSoal: [
+        {
+          no: 1,
+          judul: "Tujuan Kebijakan Kuota Impor",
+          soal: "Pemerintah membatasi jumlah maksimal beras impor yang boleh masuk ke Indonesia pada musim panen raya. Kebijakan perdagangan apakah yang diterapkan pemerintah dan apa tujuannya?",
+          diketahui: "Pembatasan jumlah fisik barang impor pada waktu tertentu.",
+          ditanya: "Jenis kebijakan dan tujuannya",
+          pembahasan: `
+            Kebijakan pembatasan jumlah barang impor disebut <strong>Kuota Impor</strong>.<br>
+            Tujuannya adalah untuk menjaga kestabilan harga beras lokal agar <strong>petani dalam negeri tetap terlindungi</strong> dan tidak merugi saat panen raya.
+          `,
+          hasil: "Kuota Impor untuk melindungi produsen/petani dalam negeri"
+        }
+      ],
+      cekPemahaman: [
+        {
+          id: "cp-ips-3",
+          pertanyaan: "Kebijakan perdagangan internasional dengan cara menjual barang di luar negeri lebih murah dibandingkan harga di dalam negeri disebut ...",
+          opsi: [
+            { label: "A", teks: "Tarif" },
+            { label: "B", teks: "Kuota" },
+            { label: "C", teks: "Subsidi" },
+            { label: "D", teks: "Dumping" }
+          ],
+          kunci: "D",
+          penjelasan: "Dumping adalah politik harga menjual barang di pasar luar negeri lebih murah daripada harga di pasar dalam negeri untuk menguasai pasar ekspor."
+        }
+      ]
+    },
+    {
+      id: "ips-bab-4",
+      no: 4,
+      judul: "Masa Kemerdekaan hingga Masa Reformasi",
+      mapel: "IPS",
+      kelas: "Kelas IX SMP",
+      kurikulum: "Kurikulum Merdeka / Fase D",
+      waktuBaca: "20 Menit Baca",
+      totalHalaman: 3,
+      capaian: [
+        "Menjelaskan peristiwa sekitar Proklamasi 17 Agustus 1945 dan perjuangan mempertahankan kemerdekaan (diplomasi & fisik).",
+        "Membandingkan dinamika politik dan ekonomi pada masa Demokrasi Parlementer, Demokrasi Terpimpin, dan Orde Baru.",
+        "Menganalisis latar belakang lahirnya Era Reformasi 1998 dan perubahan ketatanegaraan Indonesia."
+      ],
+      petaKonsep: "Proklamasi 1945 ➔ Perjuangan Diplomasi (Linggarjati–KMB) ➔ Orde Lama & Orde Baru ➔ Reformasi 1998",
+      materiHtml: `
+        <div class="module-section-card">
+          <div class="module-badge-topic">Bagian 1: Proklamasi & Perjuangan Diplomasi</div>
+          <div class="formula-box">
+            <div class="formula-title">Urutan Peristiwa & Perundingan Penting:</div>
+            <div class="formula-item">• Rengasdengklok (16 Agustus 1945): Golongan muda mengamankan Soekarno-Hatta agar segera memproklamasikan kemerdekaan.</div>
+            <div class="formula-item">• Perundingan Linggarjati (1946) & Renville (1948): Perjuangan diplomasi mempertahankan kedaulatan RI.</div>
+            <div class="formula-item">• Konferensi Meja Bundar / KMB (1949): Belanda mengakui kedaulatan Indonesia (RIS).</div>
+          </div>
+        </div>
+
+        <div class="module-section-card">
+          <div class="module-badge-topic">Bagian 2: Orde Lama, Orde Baru, & Reformasi</div>
+          <div class="formula-box">
+            <div class="formula-title">Tonggak Sejarah Indonesia:</div>
+            <div class="formula-item">• Dekrit Presiden 5 Juli 1959: Menandai berakhirnya Demokrasi Parlementer dan dimulainya Demokrasi Terpimpin (kembali ke UUD 1945).</div>
+            <div class="formula-item">• Masa Orde Baru (1966–1998): Fokus pada stabilitas politik dan pembangunan ekonomi melalui Pelita (Pembangunan Lima Tahun).</div>
+            <div class="formula-item">• Era Reformasi (1998–sekarang): Dipicu krisis moneter 1997–1998 dan tuntutan pemberantasan KKN; lahirnya otonomi daerah, kebebasan pers, dan pemilu langsung.</div>
+          </div>
+        </div>
+      `,
+      contohSoal: [
+        {
+          no: 1,
+          judul: "Latar Belakang Peristiwa Rengasdengklok",
+          soal: "Mengapa golongan muda membawa Ir. Soekarno dan Drs. Moh. Hatta ke Rengasdengklok pada 16 Agustus 1945?",
+          diketahui: "Perbedaan pendapat antara golongan tua dan golongan muda setelah Jepang menyerah kepada Sekutu.",
+          ditanya: "Tujuan peristiwa Rengasdengklok",
+          pembahasan: `
+            Golongan muda ingin menjauhkan Soekarno-Hatta dari pengaruh dan tekanan militer Jepang di Jakarta, serta mendesak agar <strong>Proklamasi Kemerdekaan segera diumumkan atas kekuatan bangsa sendiri</strong> tanpa menunggu janji PPKI buatan Jepang.
+          `,
+          hasil: "Menjauhkan Soekarno-Hatta dari pengaruh Jepang dan mempercepat Proklamasi"
+        }
+      ],
+      cekPemahaman: [
+        {
+          id: "cp-ips-4",
+          pertanyaan: "Peristiwa bersejarah yang menandai pengakuan kedaulatan Indonesia oleh Kerajaan Belanda secara resmi pada akhir tahun 1949 adalah ...",
+          opsi: [
+            { label: "A", teks: "Perjanjian Linggarjati" },
+            { label: "B", teks: "Perjanjian Renville" },
+            { label: "C", teks: "Konferensi Meja Bundar (KMB)" },
+            { label: "D", teks: "Dekrit Presiden 5 Juli" }
+          ],
+          kunci: "C",
+          penjelasan: "Konferensi Meja Bundar (KMB) di Den Haag menghasilkan pengakuan kedaulatan Indonesia oleh Belanda pada 27 Desember 1949."
+        }
+      ]
+    },
+    {
+      id: "ips-bab-5",
+      no: 5,
+      judul: "Lembaga Sosial & Pelestarian Sumber Daya Alam",
+      mapel: "IPS",
+      kelas: "Kelas IX SMP",
+      kurikulum: "Kurikulum Merdeka / Fase D",
+      waktuBaca: "15 Menit Baca",
+      totalHalaman: 3,
+      capaian: [
+        "Mengidentifikasi jenis dan fungsi lembaga sosial (keluarga, agama, ekonomi, pendidikan, politik).",
+        "Memahami prinsip pengelolaan sumber daya alam berkelanjutan (pembangunan berwawasan lingkungan).",
+        "Merancang langkah pelestarian SDA dan mitigasi kerusakan lingkungan di sekitar sekolah dan masyarakat."
+      ],
+      petaKonsep: "5 Jenis Lembaga Sosial ➔ Pengendalian Sosial ➔ Pembangunan Berkelanjutan ➔ Pelestarian SDA",
+      materiHtml: `
+        <div class="module-section-card">
+          <div class="module-badge-topic">Bagian 1: Peran Lembaga Sosial</div>
+          <div class="formula-box">
+            <div class="formula-title">5 Lembaga Sosial Utama:</div>
+            <div class="formula-item">1. Lembaga Keluarga: Unit terkecil tempat sosialisasi awal, kasih sayang, dan perlindungan.</div>
+            <div class="formula-item">2. Lembaga Pendidikan: Mewariskan ilmu pengetahuan, keterampilan, dan nilai moral.</div>
+            <div class="formula-item">3. Lembaga Ekonomi: Mengatur produksi, distribusi, dan konsumsi kebutuhan hidup.</div>
+            <div class="formula-item">4. Lembaga Agama: Memberi pedoman moral, ketenangan batin, dan hubungan dengan Tuhan.</div>
+            <div class="formula-item">5. Lembaga Politik: Mengatur kekuasaan, ketertiban hukum, dan pelayanan publik.</div>
+          </div>
+        </div>
+
+        <div class="module-section-card">
+          <div class="module-badge-topic">Bagian 2: Pelestarian SDA Berkelanjutan</div>
+          <p class="module-lead-text">
+            Pembangunan berkelanjutan memenuhi kebutuhan generasi sekarang tanpa mengorbankan hak generasi mendatang.
+          </p>
+          <div class="formula-box">
+            <div class="formula-title">Prinsip 4R & Konservasi:</div>
+            <div class="formula-item">• Reduce (Mengurangi), Reuse (Menggunakan ulang), Recycle (Mendaur ulang), Replace (Mengganti dengan ramah lingkungan).</div>
+            <div class="formula-item">• Reboisasi hutan gundul, sistem tebang pilih, serta penggunaan energi terbarukan (surya, angin, air).</div>
+          </div>
+        </div>
+      `,
+      contohSoal: [
+        {
+          no: 1,
+          judul: "Penerapan Prinsip 4R di Sekolah",
+          soal: "Siswa Kelas 9B membawa botol minum (tumbler) sendiri dari rumah sehingga mengurangi pembelian air minum kemasan plastik sekali pakai. Prinsip pelestarian lingkungan apakah yang diterapkan?",
+          diketahui: "Menggunakan tumbler untuk menekan jumlah sampah plastik sekali pakai.",
+          ditanya: "Jenis prinsip 4R",
+          pembahasan: `
+            Membawa botol minum pribadi yang dapat dipakai berulang kali bertujuan <strong>mengurangi (Reduce)</strong> timbulan sampah plastik sekali pakai sekaligus menerapkan <strong>Reuse</strong>.
+          `,
+          hasil: "Reduce (mengurangi sampah plastik) dan Reuse"
+        }
+      ],
+      cekPemahaman: [
+        {
+          id: "cp-ips-5",
+          pertanyaan: "Lembaga sosial yang berfungsi sebagai wadah sosialisasi pertama dan utama bagi seorang anak sebelum mengenal masyarakat luas adalah ...",
+          opsi: [
+            { label: "A", teks: "Lembaga Pendidikan" },
+            { label: "B", teks: "Lembaga Keluarga" },
+            { label: "C", teks: "Lembaga Ekonomi" },
+            { label: "D", teks: "Lembaga Politik" }
+          ],
+          kunci: "B",
+          penjelasan: "Keluarga adalah agen sosialisasi primer (pertama dan utama) yang membentuk kepribadian, bahasa, dan nilai dasar seorang anak."
         }
       ]
     }
