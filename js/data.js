@@ -2550,3 +2550,164 @@ initialData.jadwal = {
     { id: "j-jum-8", jam: "14.15 - 14.45", mapel: "Doa Penutup & Pulang", ruang: "Ruang Kelas {kelas}", guru: "Wali Kelas", icon: "🏫" }
   ]
 };
+// ==========================================================================
+// BANK SOAL KHUSUS KELAS 9: TENTANG EDUSMART, PEMBUAT PRODUK, & PENGETAHUAN UMUM
+// ==========================================================================
+initialData.kuisEduSmartUmumKelas9 = [
+  {
+    no: 1,
+    topik: "Tentang EduSmart",
+    pertanyaan: "Apa nama aplikasi belajar siswa SMP yang menggabungkan materi, kuis, AI Tutor Sokratik, dan Mini-Games?",
+    opsi: [
+      { label: "A", teks: "EduSmart" },
+      { label: "B", teks: "SmartPlay" },
+      { label: "C", teks: "BelajarNet" },
+      { label: "D", teks: "KelasOnline" }
+    ],
+    kunci: "A",
+    pembahasan: "EduSmart adalah aplikasi belajar interaktif siswa SMP yang dilengkapi modul, kuis, jadwal real-time, AI Tutor, dan Mini-Games."
+  },
+  {
+    no: 2,
+    topik: "Tentang EduSmart",
+    pertanyaan: "Metode apa yang digunakan oleh fitur AI Tutor di EduSmart untuk membimbing siswa langkah demi langkah tanpa langsung memberi contekan?",
+    opsi: [
+      { label: "A", teks: "Metode Hafalan Cepat" },
+      { label: "B", teks: "Metode Sokratik" },
+      { label: "C", teks: "Metode Ceramah" },
+      { label: "D", teks: "Metode Acak" }
+    ],
+    kunci: "B",
+    pembahasan: "AI Tutor EduSmart memakai Metode Sokratik yang memandu pemahaman soal dan rumus secara bertahap."
+  },
+  {
+    no: 3,
+    topik: "Tentang EduSmart",
+    pertanyaan: "Mode Mini-Game 'Cepat Tepat' di EduSmart dengan 4 tombol warna dan timer 15 detik terinspirasi dari platform apa?",
+    opsi: [
+      { label: "A", teks: "Canva" },
+      { label: "B", teks: "Notion" },
+      { label: "C", teks: "Kahoot!" },
+      { label: "D", teks: "Trello" }
+    ],
+    kunci: "C",
+    pembahasan: "Mode Cepat Tepat di Mini-Games EduSmart terinspirasi dari Kahoot! dengan bonus kecepatan dan combo streak."
+  },
+  {
+    no: 4,
+    topik: "Tentang EduSmart",
+    pertanyaan: "Fitur di EduSmart yang membantu memantau konsistensi belajar siswa setiap hari disebut ...",
+    opsi: [
+      { label: "A", teks: "Daily Streak (Runtunan Belajar)" },
+      { label: "B", teks: "Dark Mode" },
+      { label: "C", teks: "File Manager" },
+      { label: "D", teks: "Screen Recorder" }
+    ],
+    kunci: "A",
+    pembahasan: "Daily Streak (Runtunan Belajar) mencatat hari belajar berturut-turut dan memberi bonus poin agar siswa makin rajin."
+  },
+  {
+    no: 5,
+    topik: "Tim Pembuat EduSmart",
+    pertanyaan: "Siapa saja nama-nama pembuat produk aplikasi EduSmart?",
+    opsi: [
+      { label: "A", teks: "Gabriel, Ahmad, Faris, dan Alvarez" },
+      { label: "B", teks: "Budi, Andi, Citra, dan Doni" },
+      { label: "C", teks: "Rizky, Fajar, Nabila, dan Dimas" },
+      { label: "D", teks: "Kevin, Aldo, Rafi, dan Bagas" }
+    ],
+    kunci: "A",
+    pembahasan: "Aplikasi EduSmart dibuat oleh tim yang beranggotakan Gabriel, Ahmad, Faris, dan Alvarez."
+  },
+  {
+    no: 6,
+    topik: "Tim Pembuat EduSmart",
+    pertanyaan: "Berapakah jumlah anggota tim pembuat produk EduSmart (Gabriel, Ahmad, Faris, Alvarez)?",
+    opsi: [
+      { label: "A", teks: "2 orang" },
+      { label: "B", teks: "3 orang" },
+      { label: "C", teks: "4 orang" },
+      { label: "D", teks: "5 orang" }
+    ],
+    kunci: "C",
+    pembahasan: "Tim pembuat produk EduSmart terdiri dari 4 orang: Gabriel, Ahmad, Faris, dan Alvarez."
+  },
+  {
+    no: 7,
+    topik: "Tim Pembuat EduSmart",
+    pertanyaan: "Manakah pasangan nama berikut yang termasuk pembuat produk EduSmart?",
+    opsi: [
+      { label: "A", teks: "Gabriel dan Alvarez" },
+      { label: "B", teks: "Raka dan Bima" },
+      { label: "C", teks: "Hendra dan Yoga" },
+      { label: "D", teks: "Daffa dan Ilham" }
+    ],
+    kunci: "A",
+    pembahasan: "Gabriel dan Alvarez adalah bagian dari tim pembuat EduSmart bersama Ahmad dan Faris."
+  },
+  {
+    no: 8,
+    topik: "Tim Pembuat EduSmart",
+    pertanyaan: "Selain Gabriel dan Alvarez, dua anggota lain dari tim pembuat produk EduSmart adalah ...",
+    opsi: [
+      { label: "A", teks: "Surya dan Galih" },
+      { label: "B", teks: "Ahmad dan Faris" },
+      { label: "C", teks: "Reno dan Malik" },
+      { label: "D", teks: "Zaki dan Fikri" }
+    ],
+    kunci: "B",
+    pembahasan: "Keempat pembuat produk EduSmart adalah Gabriel, Ahmad, Faris, dan Alvarez."
+  },
+  {
+    no: 9,
+    topik: "Pengetahuan Umum",
+    pertanyaan: "Planet terbesar dalam sistem tata surya kita adalah ...",
+    opsi: [
+      { label: "A", teks: "Saturnus" },
+      { label: "B", teks: "Mars" },
+      { label: "C", teks: "Jupiter" },
+      { label: "D", teks: "Neptunus" }
+    ],
+    kunci: "C",
+    pembahasan: "Jupiter adalah planet terbesar di tata surya, dengan diameter sekitar 11 kali diameter Bumi."
+  },
+  {
+    no: 10,
+    topik: "Pengetahuan Umum",
+    pertanyaan: "Gas yang paling banyak terdapat di atmosfer Bumi (sekitar 78%) adalah ...",
+    opsi: [
+      { label: "A", teks: "Oksigen" },
+      { label: "B", teks: "Karbon Dioksida" },
+      { label: "C", teks: "Nitrogen" },
+      { label: "D", teks: "Hidrogen" }
+    ],
+    kunci: "C",
+    pembahasan: "Atmosfer Bumi tersusun atas sekitar 78% Nitrogen, 21% Oksigen, dan 1% gas lainnya."
+  },
+  {
+    no: 11,
+    topik: "Pengetahuan Umum",
+    pertanyaan: "Ibu kota negara Jepang adalah ...",
+    opsi: [
+      { label: "A", teks: "Osaka" },
+      { label: "B", teks: "Kyoto" },
+      { label: "C", teks: "Seoul" },
+      { label: "D", teks: "Tokyo" }
+    ],
+    kunci: "D",
+    pembahasan: "Tokyo merupakan ibu kota negara Jepang sejak tahun 1868."
+  },
+  {
+    no: 12,
+    topik: "Pengetahuan Umum",
+    pertanyaan: "Proklamasi Kemerdekaan Republik Indonesia dibacakan pada tanggal ...",
+    opsi: [
+      { label: "A", teks: "17 Agustus 1945" },
+      { label: "B", teks: "28 Oktober 1928" },
+      { label: "C", teks: "10 November 1945" },
+      { label: "D", teks: "1 Juni 1945" }
+    ],
+    kunci: "A",
+    pembahasan: "Proklamasi Kemerdekaan RI dibacakan oleh Ir. Soekarno didampingi Drs. Moh. Hatta pada 17 Agustus 1945."
+  }
+];

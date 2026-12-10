@@ -2078,11 +2078,29 @@ document.addEventListener("DOMContentLoaded", () => {
           <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 18px;">
             Luar biasa! Kamu sudah menyelesaikan seluruh tugas kuis kilat jenjang SMP. Semua tugas telah dikumpulkan dengan nilai optimal.
           </p>
-          <button class="continue-btn" id="btn-practice-free" style="width: 100%;">
-            Latihan Bebas (Kuis Matematika 10 Soal) 🔄
+          ${getUserLevel(appState.user) === "9" ? `
+            <button class="continue-btn" id="btn-practice-edusmart-k9" style="width: 100%; margin-bottom: 10px;">
+              🌟 Kuis Spesial Kelas 9: EduSmart, Pembuat &amp; Umum (12 Soal)
+            </button>
+          ` : ""}
+          <button class="continue-btn" id="btn-practice-free" style="width: 100%; background: var(--bg-card-subtle); color: var(--text-main);">
+            Latihan Bebas (Kuis Matematika) 🔄
           </button>
         </div>
       `);
+      const eduK9Btn = document.getElementById("btn-practice-edusmart-k9");
+      if (eduK9Btn) {
+        eduK9Btn.addEventListener("click", () => {
+          document.getElementById("modal-interactive").classList.remove("active");
+          startQuiz({
+            id: "kuis-spesial-edusmart-k9",
+            mapel: "EduSmart & Umum",
+            judul: "Kuis Kelas 9: EduSmart, Pembuat & Umum",
+            poin: 120,
+            soalKey: "kuisEduSmartUmumKelas9"
+          });
+        });
+      }
       const freeBtn = document.getElementById("btn-practice-free");
       if (freeBtn) {
         freeBtn.addEventListener("click", () => {
@@ -4038,7 +4056,13 @@ document.addEventListener("DOMContentLoaded", () => {
       { mapel: "ipa", left: "Rumus Hukum Ohm", right: "V = I × R" },
       { mapel: "bahasa_inggris", left: "Tujuan Procedure Text", right: "Langkah membuat sesuatu" },
       { mapel: "ips", left: "Integrasi ekonomi dunia", right: "Globalisasi" },
-      { mapel: "pai", left: "Berserah diri setelah usaha", right: "Tawakal" }
+      { mapel: "pai", left: "Berserah diri setelah usaha", right: "Tawakal" },
+      { mapel: "edusmart_umum", left: "Tim pembuat EduSmart", right: "Gabriel, Ahmad, Faris, Alvarez" },
+      { mapel: "edusmart_umum", left: "Metode AI Tutor EduSmart", right: "Metode Sokratik" },
+      { mapel: "edusmart_umum", left: "Planet terbesar Tata Surya", right: "Jupiter" },
+      { mapel: "edusmart_umum", left: "Gas terbanyak di atmosfer (78%)", right: "Nitrogen" },
+      { mapel: "edusmart_umum", left: "Ibu kota Jepang", right: "Tokyo" },
+      { mapel: "edusmart_umum", left: "Tanggal Proklamasi RI", right: "17 Agustus 1945" }
     ]
   };
 
@@ -4071,7 +4095,8 @@ document.addEventListener("DOMContentLoaded", () => {
         bahasa_arab: "kuisArabKelas9",
         bahasa_inggris: "kuisBingKelas9",
         bahasa_indonesia: "kuisBindoKelas9",
-        bahasa_sunda: "kuisSundaKelas9"
+        bahasa_sunda: "kuisSundaKelas9",
+        edusmart_umum: "kuisEduSmartUmumKelas9"
       };
       Object.keys(k9Keys).forEach(mId => {
         if (mapelFilter === "all" || mId === mapelFilter) {
@@ -4464,6 +4489,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <label for="mg-subject-select">Filter Mata Pelajaran</label>
           <select id="mg-subject-select" class="auth-input">
             <option value="all" ${mgSelectedSubject === "all" ? "selected" : ""}>✨ Campuran Semua Mapel</option>
+            ${level === "9" ? `<option value="edusmart_umum" ${mgSelectedSubject === "edusmart_umum" ? "selected" : ""}>🌟 EduSmart, Pembuat &amp; Pengetahuan Umum (Kls 9)</option>` : ""}
             <option value="matematika" ${mgSelectedSubject === "matematika" ? "selected" : ""}>📐 Matematika</option>
             <option value="ipa" ${mgSelectedSubject === "ipa" ? "selected" : ""}>🔬 IPA</option>
             <option value="bahasa_inggris" ${mgSelectedSubject === "bahasa_inggris" ? "selected" : ""}>🌏 Bahasa Inggris</option>
