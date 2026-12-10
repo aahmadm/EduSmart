@@ -9,6 +9,16 @@ document.addEventListener("DOMContentLoaded", () => {
   const ACCOUNTS_STORAGE_KEY = "edusmart_accounts";
   const ACTIVE_ACCOUNT_KEY = "edusmart_active_account_id";
   const CUSTOM_CONTENT_KEY = "edusmart_custom_content";
+  const STORE_VERSION_KEY = "edusmart_store_version";
+  const CURRENT_STORE_VERSION = "v3_guru_murid_zero";
+
+  if (localStorage.getItem(STORE_VERSION_KEY) !== CURRENT_STORE_VERSION) {
+    localStorage.removeItem(ACCOUNTS_STORAGE_KEY);
+    localStorage.removeItem(ACTIVE_ACCOUNT_KEY);
+    localStorage.removeItem("edusmart_tasks");
+    localStorage.removeItem("edusmart_streak");
+    localStorage.setItem(STORE_VERSION_KEY, CURRENT_STORE_VERSION);
+  }
 
   const todayDateStr = new Date().toISOString().split("T")[0];
   const indonesianDays = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
@@ -29,15 +39,10 @@ document.addEventListener("DOMContentLoaded", () => {
     return "IX";
   };
 
-  const makeLocalAvatarSvg = (name = "S", bgColor = "#16A34A") => {
+  const makeLocalAvatarSvg = (name = "S") => {
     const initials = String(name).trim().split(/\s+/).slice(0, 2).map(w => w.charAt(0).toUpperCase()).join("") || "S";
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 150 150"><rect width="150" height="150" rx="75" fill="${bgColor}"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="56" font-weight="700">${initials}</text></svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 150 150"><rect width="150" height="150" rx="75" fill="#16A34A"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="56" font-weight="700">${initials}</text></svg>`;
     return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
-  };
-
-  const isAdminAccount = (acc) => {
-    const target = acc || (typeof appState !== "undefined" ? appState.user : null);
-    return Boolean(target && target.role === "admin");
   };
 
   const getDefaultTasksForLevel = (level, isDemoDefault = false) => {
@@ -119,42 +124,42 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const normalizeAccount = (acc) => {
-    const isDemo = acc.id === "default_ahmad";
+    const role = acc.role === "guru" ? "guru" : "murid";
     const level = getUserLevel(acc);
-    const streak = validateStreakDates(acc.streak ? { ...acc.streak } : createDefaultStreak(isDemo));
-    const role = (acc.role === "admin" || acc.id === "admin_edusmart") ? "admin" : "student";
-    const avatarBg = role === "admin" ? "#1D4ED8" : "#16A34A";
-    const safeAvatar = (!acc.avatar || String(acc.avatar).includes("unsplash.com"))
-      ? makeLocalAvatarSvg(acc.nama || "S", avatarBg)
-      : acc.avatar;
+    const streak = validateStreakDates(acc.streak ? { ...acc.streak } : createDefaultStreak(false));
     return {
       ...acc,
       role,
-      avatar: safeAvatar,
       level,
-      kelas: acc.kelas || `${level}B`,
-      detailLain: acc.detailLain || initialData.user.detailLain || "Semester Ganjil 2024/2025",
+      kelas: role === "guru" ? (acc.kelas || "Guru") : (acc.kelas || `${level}B`),
+      mapelGuru: acc.mapelGuru || "Semua Mapel",
+      detailLain: acc.detailLain || (role === "guru" ? "Pengajar / Admin EduSmart" : "Tahun Ajaran 2025/2026 • Semester Ganjil"),
       sekolah: acc.sekolah || initialData.user.sekolah,
-      poin: typeof acc.poin === "number" ? acc.poin : (isDemo ? initialData.user.poin : 0),
-      peringkatKelas: acc.peringkatKelas || (isDemo ? initialData.user.peringkatKelas : 1),
-      targetHarianPersen: typeof acc.targetHarianPersen === "number" ? acc.targetHarianPersen : (isDemo ? initialData.user.targetHarianPersen : 0),
-      waktuBelajarHariIni: acc.waktuBelajarHariIni || (isDemo ? initialData.user.waktuBelajarHariIni : "0j 0m"),
+      nisn: acc.nisn || (role === "guru" ? "GURU-001" : "-"),
+      noHp: acc.noHp || "-",
+      poin: typeof acc.poin === "number" ? acc.poin : 0,
+      peringkatKelas: acc.peringkatKelas || 1,
+      targetHarianPersen: typeof acc.targetHarianPersen === "number" ? acc.targetHarianPersen : 0,
+      waktuBelajarHariIni: acc.waktuBelajarHariIni || "0j 0m",
       streakHari: streak.count,
       streak,
-      tasks: Array.isArray(acc.tasks) ? acc.tasks : getDefaultTasksForLevel(level, isDemo),
-      completedModules: Array.isArray(acc.completedModules) ? acc.completedModules : getDefaultCompletedModules(level, isDemo),
+      taskProgress: (acc.taskProgress && typeof acc.taskProgress === "object") ? acc.taskProgress : {},
+      tasks: Array.isArray(acc.tasks) ? acc.tasks : [],
+      completedModules: Array.isArray(acc.completedModules) ? acc.completedModules : [],
       quizScores: (acc.quizScores && typeof acc.quizScores === "object") ? acc.quizScores : {},
       badges: Array.isArray(acc.badges) ? acc.badges : [],
       notifications: Array.isArray(acc.notifications)
         ? acc.notifications
-        : (isDemo ? JSON.parse(JSON.stringify(initialData.notifikasiList)) : [{
+        : [{
             id: `welcome-${Date.now()}`,
             tipe: "info",
-            judul: "Selamat Datang di EduSmart! 🎓",
-            pesan: `Akun ${acc.nama} (Kelas ${acc.kelas || level}) siap digunakan. Semua nilai, tugas ADL, dan streak tersimpan khusus untuk akun ini.`,
+            judul: role === "guru" ? "Selamat Datang di Mode Guru! 👩‍🏫" : "Selamat Datang di EduSmart! 🎓",
+            pesan: role === "guru"
+              ? `Akun Guru ${acc.nama} siap digunakan. Buka Panel Guru untuk menambah modul, soal, tugas ADL, jadwal, dan mengelola profil murid.`
+              : `Akun Murid ${acc.nama} (Kelas ${acc.kelas || level}) dimulai dari 0. Modul dan tugas akan muncul setelah ditambahkan oleh Guru.`,
             waktu: "Baru saja",
             belumDibaca: true
-          }])
+          }]
     };
   };
 
@@ -174,42 +179,38 @@ document.addEventListener("DOMContentLoaded", () => {
       accounts = null;
     }
     if (!Array.isArray(accounts) || accounts.length === 0) {
-      // Migrasi progres lama (jika ada) ke akun default agar tidak hilang
-      let legacyTasks = null;
-      let legacyStreak = null;
-      try { legacyTasks = JSON.parse(localStorage.getItem("edusmart_tasks")); } catch (e) {}
-      try { legacyStreak = JSON.parse(localStorage.getItem("edusmart_streak")); } catch (e) {}
-      accounts = [normalizeAccount({
-        id: "default_ahmad",
-        ...initialData.user,
-        level: "9",
-        password: initialData.user.password || "edusmart123",
-        tasks: Array.isArray(legacyTasks) && legacyTasks.length > 0 ? legacyTasks : undefined,
-        streak: legacyStreak || undefined
-      })];
+      accounts = [
+        normalizeAccount({
+          id: "default_murid",
+          ...initialData.user,
+          role: "murid",
+          level: "9",
+          kelas: "9B",
+          email: "murid@edusmart.sch.id",
+          password: "edusmart123",
+          avatar: makeLocalAvatarSvg(initialData.user.nama)
+        }),
+        normalizeAccount({
+          id: "default_guru",
+          nama: "Guru EduSmart",
+          role: "guru",
+          level: "9",
+          kelas: "Guru",
+          mapelGuru: "Semua Mapel",
+          detailLain: "Pengajar / Admin EduSmart",
+          sekolah: initialData.user.sekolah,
+          nisn: "NIP-19850101",
+          email: "guru@edusmart.sch.id",
+          noHp: "0812-0000-0001",
+          password: "guru123",
+          avatar: makeLocalAvatarSvg("Guru")
+        })
+      ];
       saveAccounts(accounts);
     } else {
       accounts = accounts.map(normalizeAccount);
+      saveAccounts(accounts);
     }
-    if (!accounts.some(a => a.role === "admin" || a.id === "admin_edusmart")) {
-      accounts.push(normalizeAccount({
-        id: "admin_edusmart",
-        nama: "Admin EduSmart",
-        role: "admin",
-        level: "9",
-        kelas: "9B",
-        detailLain: "Administrator & Guru Pengelola",
-        nisn: "ADMIN-001",
-        sekolah: initialData.user.sekolah,
-        email: "admin@edusmart.sch.id",
-        noHp: "0811-0000-0001",
-        password: "admin123",
-        avatar: makeLocalAvatarSvg("Admin EduSmart", "#1D4ED8"),
-        poin: 0,
-        peringkatKelas: 1
-      }));
-    }
-    saveAccounts(accounts);
     return accounts;
   };
 
@@ -221,10 +222,12 @@ document.addEventListener("DOMContentLoaded", () => {
       data = null;
     }
     if (!data || typeof data !== "object") {
-      data = { materi: [], soal: [] };
+      data = { materi: [], soal: [], tugas: [], jadwal: {} };
     }
     if (!Array.isArray(data.materi)) data.materi = [];
     if (!Array.isArray(data.soal)) data.soal = [];
+    if (!Array.isArray(data.tugas)) data.tugas = [];
+    if (!data.jadwal || typeof data.jadwal !== "object") data.jadwal = {};
     return data;
   };
 
@@ -243,15 +246,19 @@ document.addEventListener("DOMContentLoaded", () => {
   let activeAccount = accountsList.find(a => a.id === activeAccountId) || accountsList[0];
   localStorage.setItem(ACTIVE_ACCOUNT_KEY, activeAccount.id);
 
+  const validSchoolDays = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat"];
+  const defaultSelectedDay = validSchoolDays.includes(currentDayName) ? currentDayName : "Senin";
+
   // 1. Inisialisasi State Aplikasi (Sesuai Akun Aktif)
   let appState = {
     user: { ...activeAccount },
     quotes: [...initialData.quotes],
     quoteIndex: 0,
     currentTab: "view-home",
-    selectedDay: ["Senin", "Selasa", "Rabu", "Kamis", "Jumat"][new Date().getDay() - 1] || "Senin",
+    selectedDay: defaultSelectedDay,
     taskFilter: "semua",
-    tasks: activeAccount.tasks,
+    taskProgress: activeAccount.taskProgress || {},
+    tasks: [],
     streak: activeAccount.streak,
     completedModules: activeAccount.completedModules,
     quizScores: activeAccount.quizScores,
@@ -260,15 +267,35 @@ document.addEventListener("DOMContentLoaded", () => {
     isDarkMode: localStorage.getItem("edusmart_theme") === "dark"
   };
 
+  const refreshTasksForActiveUser = () => {
+    const custom = loadCustomContent();
+    const isGuru = appState.user.role === "guru";
+    const lvl = getUserLevel(appState.user);
+    const relevant = custom.tugas.filter(t => isGuru || String(t.level) === lvl);
+    appState.tasks = relevant.map(t => {
+      const prog = (appState.taskProgress && appState.taskProgress[t.id]) || {};
+      const mapelObj = initialData.mapelUtama.find(m => m.id === t.mapelId);
+      return {
+        ...t,
+        mapel: t.mapel || (mapelObj ? mapelObj.nama : "Matematika"),
+        status: prog.status || "belum",
+        nilai: typeof prog.nilai === "number" ? prog.nilai : null,
+        feedback: prog.feedback || ""
+      };
+    });
+  };
+  refreshTasksForActiveUser();
+
   const syncActiveAccountProgress = () => {
     accountsList = loadAccounts();
     const idx = accountsList.findIndex(a => a.id === activeAccount.id);
     const updatedAcc = {
       ...activeAccount,
       ...appState.user,
+      role: appState.user.role === "guru" ? "guru" : "murid",
       level: getUserLevel(appState.user),
       streakHari: appState.streak.count,
-      tasks: appState.tasks,
+      taskProgress: appState.taskProgress,
       streak: appState.streak,
       completedModules: appState.completedModules,
       quizScores: appState.quizScores,
@@ -290,23 +317,20 @@ document.addEventListener("DOMContentLoaded", () => {
     const levelCfg = initialData.levelData && initialData.levelData[lvl];
     const customContent = loadCustomContent();
 
+    const isGuru = appState.user.role === "guru";
     return initialData.mapelUtama.map(baseMapel => {
-      const baseBabList = (levelCfg && levelCfg.babByMapel && levelCfg.babByMapel[baseMapel.id])
-        ? levelCfg.babByMapel[baseMapel.id]
-        : baseMapel.babList;
-
       const customMateriList = customContent.materi
-        .filter(m => String(m.level) === lvl && m.mapelId === baseMapel.id)
+        .filter(m => (isGuru || String(m.level) === lvl) && m.mapelId === baseMapel.id)
         .map((m, i) => ({
-          no: baseBabList.length + i + 1,
-          judul: m.judul,
+          no: i + 1,
+          judul: isGuru ? `[Kls ${m.level}] ${m.judul}` : m.judul,
           durasi: m.durasi || "15 Menit Baca",
           modulId: m.id,
           isCustom: true,
           customData: m
         }));
 
-      const mergedBabList = [...baseBabList, ...customMateriList].map(bab => {
+      const mergedBabList = customMateriList.map(bab => {
         const moduleKey = `${lvl}:${baseMapel.id}:${bab.isCustom ? bab.modulId : bab.no}`;
         const isDone = appState.completedModules.includes(moduleKey);
         return {
@@ -629,9 +653,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const minutes = String(now.getMinutes()).padStart(2, "0");
     const clockEl = document.getElementById("current-time");
     if (clockEl) clockEl.textContent = `${hours}:${minutes}`;
-    if (appState.currentTab === "view-jadwal" && typeof renderSchedule === "function") {
-      renderSchedule();
-    }
   };
   updateClock();
   setInterval(updateClock, 30000);
@@ -647,19 +668,25 @@ document.addEventListener("DOMContentLoaded", () => {
       imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = fallbackAvatar; };
       imgEl.src = user.avatar || fallbackAvatar;
     });
+    const isGuru = user.role === "guru";
     const sidebarName = document.getElementById("sidebar-user-name");
     if (sidebarName) sidebarName.textContent = user.nama;
-    const adminMode = isAdminAccount(user);
     const sidebarSub = document.getElementById("sidebar-user-sub");
     if (sidebarSub) {
-      sidebarSub.textContent = adminMode ? "Admin / Guru • Akses Kelola Soal & Materi" : `Siswa Aktif • Kelas ${user.kelas} SMP`;
+      sidebarSub.textContent = isGuru
+        ? `Akun Guru • ${user.mapelGuru || "Pengajar"}`
+        : `Siswa Aktif • Kelas ${user.kelas} SMP`;
     }
-    const btnSidebarAdmin = document.getElementById("btn-open-admin");
-    if (btnSidebarAdmin) btnSidebarAdmin.style.display = adminMode ? "flex" : "none";
-    const btnProfileAdmin = document.getElementById("btn-profile-admin");
-    if (btnProfileAdmin) btnProfileAdmin.style.display = adminMode ? "" : "none";
-    document.getElementById("greeting-kelas").textContent = user.kelas;
+    document.getElementById("greeting-kelas").textContent = isGuru ? "Guru" : user.kelas;
     document.getElementById("greeting-detail-lain").textContent = user.detailLain;
+
+    // Pisahkan tampilan menu Guru vs Murid
+    const btnOpenAdminEl = document.getElementById("btn-open-admin");
+    const btnProfileAdminEl = document.getElementById("btn-profile-admin");
+    const guruBannerEl = document.getElementById("guru-home-banner");
+    if (btnOpenAdminEl) btnOpenAdminEl.style.display = isGuru ? "flex" : "none";
+    if (btnProfileAdminEl) btnProfileAdminEl.style.display = isGuru ? "flex" : "none";
+    if (guruBannerEl) guruBannerEl.style.display = isGuru ? "flex" : "none";
 
     // Greeting berdasarkan jam
     const hour = new Date().getHours();
@@ -701,12 +728,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const renderContinueLearningCard = () => {
     const level = getUserLevel(appState.user);
     const subjects = getSubjectsForLevel(level);
-    const mathSubject = subjects.find(m => m.id === "matematika") || subjects[0];
-    if (!mathSubject) return;
-
-    const nextBab = mathSubject.babList.find(b => !b.selesai) || mathSubject.babList[0];
-    const doneCount = mathSubject.babList.filter(b => b.selesai).length;
-    const totalCount = mathSubject.babList.length;
+    const activeSubject = subjects.find(m => m.babList.length > 0) || subjects[0];
 
     const durEl = document.getElementById("continue-duration-text");
     const titleEl = document.getElementById("continue-title-text");
@@ -714,11 +736,26 @@ document.addEventListener("DOMContentLoaded", () => {
     const fillEl = document.getElementById("continue-progress-fill");
     const progTextEl = document.getElementById("continue-progress-text");
 
+    if (!activeSubject || activeSubject.babList.length === 0) {
+      if (durEl) durEl.textContent = "0 Modul";
+      if (titleEl) titleEl.textContent = appState.user.role === "guru" ? "Belum Ada Modul" : `Materi Kelas ${getLevelRoman(level)}`;
+      if (subEl) subEl.textContent = appState.user.role === "guru"
+        ? "Ketuk untuk mulai menambahkan modul pelajaran di Panel Guru"
+        : "Belum ada modul tersedia. Menunggu guru menambahkan materi.";
+      if (fillEl) fillEl.style.width = "0%";
+      if (progTextEl) progTextEl.textContent = "0% (0/0 Bab)";
+      return;
+    }
+
+    const nextBab = activeSubject.babList.find(b => !b.selesai) || activeSubject.babList[0];
+    const doneCount = activeSubject.babList.filter(b => b.selesai).length;
+    const totalCount = activeSubject.babList.length;
+
     if (durEl) durEl.textContent = nextBab ? (nextBab.durasi || "15 Menit Baca") : "15 Menit Baca";
-    if (titleEl) titleEl.textContent = `${mathSubject.nama} Kelas ${getLevelRoman(level)}`;
+    if (titleEl) titleEl.textContent = `${activeSubject.nama} Kelas ${getLevelRoman(level)}`;
     if (subEl) subEl.textContent = nextBab ? `Bab ${nextBab.no}: ${nextBab.judul}` : "Semua bab selesai";
-    if (fillEl) fillEl.style.width = `${mathSubject.progress}%`;
-    if (progTextEl) progTextEl.textContent = `${mathSubject.progress}% (${doneCount}/${totalCount} Bab)`;
+    if (fillEl) fillEl.style.width = `${activeSubject.progress}%`;
+    if (progTextEl) progTextEl.textContent = `${activeSubject.progress}% (${doneCount}/${totalCount} Bab)`;
   };
 
   // 3. Quotes Card Logic (Sesuai Wireframe Albert Einstein)
@@ -991,10 +1028,6 @@ document.addEventListener("DOMContentLoaded", () => {
       moduleData = initialData.levelData[level].modules[bab.modulId] || null;
     } else if (level === "9" && mapel.id === "matematika" && initialData.modulMatematikaKelas9) {
       moduleData = initialData.modulMatematikaKelas9.find(m => m.id === bab.modulId || m.no === bab.no);
-    } else if (level === "9" && mapel.id === "ipa" && initialData.modulIpaKelas9) {
-      moduleData = initialData.modulIpaKelas9.find(m => m.id === bab.modulId || m.no === bab.no);
-    } else if (level === "9" && mapel.id === "ips" && initialData.modulIpsKelas9) {
-      moduleData = initialData.modulIpsKelas9.find(m => m.id === bab.modulId || m.no === bab.no);
     }
 
     if (!moduleData) {
@@ -1116,6 +1149,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const chapterList = document.getElementById("modal-chapter-list");
     chapterList.innerHTML = "";
+
+    if (mapel.babList.length === 0) {
+      chapterList.innerHTML = `
+        <div style="text-align: center; padding: 24px 14px; color: var(--text-muted); background: var(--bg-app); border: 1.5px dashed var(--border-color); border-radius: var(--radius-md);">
+          <div style="font-size: 32px; margin-bottom: 6px;">📚</div>
+          <div style="font-weight: 700; font-size: 13.5px; color: var(--text-main); margin-bottom: 4px;">Belum Ada Modul Materi</div>
+          <p style="font-size: 12px; line-height: 1.45;">Modul untuk ${mapel.nama} Kelas ${getLevelRoman(mapel.level || getUserLevel(appState.user))} masih kosong. Guru dapat menambahkan modul melalui Akun Guru.</p>
+        </div>
+      `;
+    }
 
     mapel.babList.forEach((bab) => {
       const item = document.createElement("div");
@@ -1325,108 +1368,90 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Helper: Parse rentang jam pelajaran (misal "12.30 - 13.50") ke menit dari tengah malam
-  const parseScheduleRange = (jamStr) => {
-    const match = String(jamStr || "").match(/(\d{1,2})[.:](\d{2})\s*-\s*(\d{1,2})[.:](\d{2})/);
-    if (!match) return null;
-    return {
-      start: parseInt(match[1], 10) * 60 + parseInt(match[2], 10),
-      end: parseInt(match[3], 10) * 60 + parseInt(match[4], 10)
+  const parseTimeRangeMinutes = (jamStr = "") => {
+    const matches = String(jamStr).match(/(\d{1,2})[.:](\d{2})/g);
+    if (!matches || matches.length < 2) return null;
+    const toMin = (s) => {
+      const parts = s.split(/[.:]/).map(Number);
+      return parts[0] * 60 + parts[1];
     };
+    return { start: toMin(matches[0]), end: toMin(matches[1]) };
   };
 
-  // 8. Render Tab 3: Jadwal Mapel (Otomatis menandai pelajaran yang sedang berlangsung)
+  const getScheduleForLevelDay = (level, day) => {
+    const custom = loadCustomContent();
+    const key = `${level}:${day}`;
+    if (custom.jadwal && Array.isArray(custom.jadwal[key])) {
+      return custom.jadwal[key];
+    }
+    const kelasLabel = appState.user.role === "guru" ? `Kelas ${level}` : appState.user.kelas;
+    return (initialData.jadwal[day] || []).map(item => ({
+      ...item,
+      ruang: String(item.ruang || "").replace(/\{kelas\}/g, kelasLabel)
+    }));
+  };
+
+  // 8. Render Tab 3: Jadwal Mapel Fungsional (Sesuai Jam Real-Time)
   const renderSchedule = () => {
     const container = document.getElementById("schedule-items-container");
     if (!container) return;
     container.innerHTML = "";
 
-    // Sinkronkan pill hari aktif
+    // Sinkronkan highlight tombol hari aktif
     document.querySelectorAll(".day-pill").forEach(p => {
       p.classList.toggle("active", p.dataset.day === appState.selectedDay);
     });
 
-    const now = new Date();
-    const dayNames = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
-    const todayName = dayNames[now.getDay()];
-    const nowMinutes = now.getHours() * 60 + now.getMinutes();
-    const hh = String(now.getHours()).padStart(2, "0");
-    const mm = String(now.getMinutes()).padStart(2, "0");
-    const isToday = appState.selectedDay === todayName;
-
-    const items = initialData.jadwal[appState.selectedDay] || [];
+    const level = getUserLevel(appState.user);
+    const items = getScheduleForLevelDay(level, appState.selectedDay);
     if (items.length === 0) {
       container.innerHTML = `
         <div style="text-align: center; padding: 45px 20px; color: var(--text-muted); background: var(--bg-card); border-radius: var(--radius-xl); border: 1.5px dashed var(--border-color);">
           <div style="font-size: 42px; margin-bottom: 10px;">📅</div>
           <h4 style="font-weight: 700; font-size: 15px; color: var(--text-main); margin-bottom: 4px;">Jadwal Pelajaran Kosong</h4>
-          <p style="font-size: 12.5px; line-height: 1.5;">Tidak ada jadwal kelas untuk hari <strong>${appState.selectedDay}</strong>.</p>
+          <p style="font-size: 12.5px; line-height: 1.5;">Belum ada jadwal untuk hari <strong>${appState.selectedDay}</strong>.</p>
         </div>
       `;
       return;
     }
 
-    let ongoingItem = null;
-    let nextItem = null;
+    const now = new Date();
+    const nowDay = indonesianDays[now.getDay()];
+    const nowMinutes = now.getHours() * 60 + now.getMinutes();
+    const isToday = appState.selectedDay === nowDay;
+    let foundUpcoming = false;
 
-    const evaluatedItems = items.map(sch => {
-      const range = parseScheduleRange(sch.jam);
-      let isOngoing = false;
-      let isPast = false;
+    items.forEach(sch => {
+      const range = parseTimeRangeMinutes(sch.jam);
+      let isLive = false;
+      let statusBadge = "";
+
       if (isToday && range) {
         if (nowMinutes >= range.start && nowMinutes < range.end) {
-          isOngoing = true;
-          ongoingItem = { ...sch, remaining: range.end - nowMinutes };
+          isLive = true;
+          statusBadge = `<span class="schedule-status-pill live">🟢 Berlangsung</span>`;
         } else if (nowMinutes >= range.end) {
-          isPast = true;
-        } else if (!nextItem && nowMinutes < range.start) {
-          nextItem = sch;
+          statusBadge = `<span class="schedule-status-pill done">✓ Selesai</span>`;
+        } else if (!foundUpcoming) {
+          foundUpcoming = true;
+          statusBadge = `<span class="schedule-status-pill upcoming">⏳ Berikutnya</span>`;
         }
       }
-      return { sch, isOngoing, isPast };
-    });
 
-    // Banner status pelajaran saat ini
-    const statusBanner = document.createElement("div");
-    statusBanner.style.cssText = "grid-column: 1 / -1; padding: 10px 14px; border-radius: var(--radius-md); font-size: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; border: 1px solid var(--border-color);";
-    if (isToday && ongoingItem) {
-      statusBanner.style.background = "var(--primary-bg)";
-      statusBanner.style.borderColor = "var(--primary)";
-      statusBanner.style.color = "var(--primary-dark)";
-      statusBanner.innerHTML = `
-        <div><strong>🟢 Sedang Berlangsung (${hh}:${mm}):</strong> ${ongoingItem.mapel}</div>
-        <span style="font-weight: 800; white-space: nowrap;">Sisa ${ongoingItem.remaining} mnt</span>
-      `;
-    } else if (isToday) {
-      statusBanner.style.background = "var(--bg-card-subtle)";
-      statusBanner.style.color = "var(--text-secondary)";
-      statusBanner.innerHTML = nextItem
-        ? `<div>🕒 <strong>Sekarang (${hh}:${mm}):</strong> Belum jam pelajaran</div><span style="font-weight: 700; color: var(--primary);">Berikutnya: ${nextItem.mapel} (${nextItem.jam.split("-")[0].trim()})</span>`
-        : `<div>🕒 <strong>Sekarang (${hh}:${mm}):</strong> Jam pelajaran hari ini telah selesai</div>`;
-    } else {
-      statusBanner.style.background = "var(--bg-card-subtle)";
-      statusBanner.style.color = "var(--text-secondary)";
-      statusBanner.innerHTML = `<div>📅 Menampilkan jadwal hari <strong>${appState.selectedDay}</strong></div><span>Hari ini: <strong>${todayName}</strong></span>`;
-    }
-    container.appendChild(statusBanner);
-
-    evaluatedItems.forEach(({ sch, isOngoing, isPast }) => {
       const card = document.createElement("div");
-      card.className = `schedule-card ${isOngoing ? "active-class" : ""}`;
-      if (isPast) {
-        card.style.opacity = "0.62";
-      }
+      card.className = `schedule-card ${isLive ? "active-class" : ""}`;
       card.innerHTML = `
-        <div class="schedule-icon-wrap">${sch.icon}</div>
+        <div class="schedule-icon-wrap">${sch.icon || "📘"}</div>
         <div class="schedule-details">
-          <div class="schedule-time">${sch.jam} ${isPast ? "• Selesai ✓" : ""}</div>
+          <div class="schedule-time">${sch.jam}${statusBadge}</div>
           <div class="schedule-subject">${sch.mapel}</div>
-          <div class="schedule-room">📍 ${sch.ruang} • ${sch.guru}</div>
+          <div class="schedule-room">📍 ${sch.ruang || "-"} • ${sch.guru || "-"}</div>
         </div>
       `;
       container.appendChild(card);
     });
   };
+  setInterval(renderSchedule, 60000);
 
   document.querySelectorAll(".day-pill").forEach(pill => {
     pill.addEventListener("click", () => {
@@ -1711,12 +1736,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const normalized = normalizeAccount(account);
     activeAccount = normalized;
     appState.user = { ...normalized };
-    appState.tasks = normalized.tasks;
+    appState.taskProgress = normalized.taskProgress || {};
     appState.streak = normalized.streak;
     appState.completedModules = normalized.completedModules;
     appState.quizScores = normalized.quizScores;
     appState.badges = normalized.badges;
     appState.notifications = normalized.notifications;
+    refreshTasksForActiveUser();
     localStorage.setItem(ACTIVE_ACCOUNT_KEY, normalized.id);
     syncActiveAccountProgress();
 
@@ -1742,8 +1768,8 @@ document.addEventListener("DOMContentLoaded", () => {
           <div class="auth-account-info">
             <img src="${acc.avatar}" alt="Avatar" class="auth-account-avatar">
             <div class="auth-account-meta">
-              <div class="auth-account-name">${acc.nama} ${acc.role === "admin" ? '<span style="background:#DBEAFE;color:#1D4ED8;font-size:10px;font-weight:800;padding:2px 6px;border-radius:99px;margin-left:4px;">Admin</span>' : ""} ${isCurrent ? "(Aktif)" : ""}</div>
-              <div class="auth-account-sub">Kelas ${acc.kelas} (Level ${getUserLevel(acc)}) • ${acc.poin || 0} Poin • 🔥 ${acc.streak ? acc.streak.count : 0}</div>
+              <div class="auth-account-name">${acc.nama} <span class="role-pill ${acc.role === "guru" ? "guru" : "murid"}">${acc.role === "guru" ? "GURU" : "MURID"}</span> ${isCurrent ? "(Aktif)" : ""}</div>
+              <div class="auth-account-sub">${acc.role === "guru" ? `${acc.mapelGuru || "Pengajar"} • ${acc.email}` : `Kelas ${acc.kelas} (Lvl ${getUserLevel(acc)}) • ${acc.poin || 0} Poin • 🔥 ${acc.streak ? acc.streak.count : 0}`}</div>
             </div>
           </div>
           <div class="auth-account-actions">
@@ -1806,8 +1832,22 @@ document.addEventListener("DOMContentLoaded", () => {
     btnProfileAuth.addEventListener("click", () => openAuthModal("register"));
   }
 
+  const regRoleSelect = document.getElementById("reg-role");
+  const regStudentFields = document.getElementById("reg-student-fields");
+  const regGuruFields = document.getElementById("reg-guru-fields");
   const regLevelSelect = document.getElementById("reg-level");
   const regKelasInput = document.getElementById("reg-kelas");
+
+  const syncRegisterRoleFields = () => {
+    const isGuru = regRoleSelect && regRoleSelect.value === "guru";
+    if (regStudentFields) regStudentFields.style.display = isGuru ? "none" : "flex";
+    if (regGuruFields) regGuruFields.style.display = isGuru ? "block" : "none";
+  };
+  if (regRoleSelect) {
+    regRoleSelect.addEventListener("change", syncRegisterRoleFields);
+    syncRegisterRoleFields();
+  }
+
   if (regLevelSelect && regKelasInput) {
     regLevelSelect.addEventListener("change", () => {
       const lvl = regLevelSelect.value;
@@ -1819,9 +1859,14 @@ document.addEventListener("DOMContentLoaded", () => {
   if (formRegister) {
     formRegister.addEventListener("submit", (e) => {
       e.preventDefault();
+      const role = (regRoleSelect ? regRoleSelect.value : "murid") === "guru" ? "guru" : "murid";
       const nama = document.getElementById("reg-nama").value.trim();
-      const level = (document.getElementById("reg-level") ? document.getElementById("reg-level").value : "9") || "9";
-      const kelas = (document.getElementById("reg-kelas").value.trim() || `${level}A`).toUpperCase();
+      const level = (regLevelSelect ? regLevelSelect.value : "9") || "9";
+      const kelas = role === "guru"
+        ? "Guru"
+        : (regKelasInput.value.trim() || `${level}A`).toUpperCase();
+      const tahunAjaran = (document.getElementById("reg-tahun-ajaran")?.value.trim()) || "Tahun Ajaran 2025/2026";
+      const mapelGuru = (document.getElementById("reg-mapel-guru")?.value.trim()) || "Semua Mapel";
       const nisnInput = document.getElementById("reg-nisn").value.trim();
       const email = document.getElementById("reg-email").value.trim().toLowerCase();
       const noHp = document.getElementById("reg-hp").value.trim() || "-";
@@ -1839,12 +1884,14 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       const newAccount = normalizeAccount({
-        id: "acc_" + Date.now(),
+        id: `${role}_${Date.now()}`,
+        role,
         nama,
         level,
         kelas,
-        detailLain: initialData.user.detailLain || "Semester Ganjil 2024/2025",
-        nisn: nisnInput || String(Math.floor(1000000000 + Math.random() * 9000000000)),
+        mapelGuru,
+        detailLain: role === "guru" ? `Pengajar • ${mapelGuru}` : tahunAjaran,
+        nisn: nisnInput || (role === "guru" ? `NIP-${Date.now().toString().slice(-6)}` : String(Math.floor(1000000000 + Math.random() * 9000000000))),
         sekolah: initialData.user.sekolah,
         email,
         noHp,
@@ -1854,15 +1901,17 @@ document.addEventListener("DOMContentLoaded", () => {
         targetHarianPersen: 0,
         waktuBelajarHariIni: "0j 0m",
         poin: 0,
-        peringkatKelas: accountsList.length + 1
+        peringkatKelas: accountsList.filter(a => a.role !== "guru").length + 1
       });
 
       accountsList.push(newAccount);
       saveAccounts(accountsList);
       applyActiveAccount(newAccount);
       formRegister.reset();
+      if (regRoleSelect) regRoleSelect.value = "murid";
       if (regLevelSelect) regLevelSelect.value = "9";
       if (regKelasInput) regKelasInput.value = "9B";
+      syncRegisterRoleFields();
       authModal.classList.remove("active");
     });
   }
@@ -1902,13 +1951,17 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("modal-mapel-lain").classList.add("active");
   });
 
-  // Card "Lanjutkan Belajar" di Beranda (Membuka Modul sesuai Level Akun)
+  // Card "Lanjutkan Belajar" di Beranda
   document.getElementById("btn-continue-learning").addEventListener("click", () => {
     const subjects = getSubjectsForLevel(getUserLevel(appState.user));
-    const mathSubject = subjects.find(m => m.id === "matematika") || subjects[0];
-    if (mathSubject) {
-      const activeBab = mathSubject.babList.find(b => !b.selesai) || mathSubject.babList[0];
-      openModuleReader(mathSubject, activeBab);
+    const subjectWithMod = subjects.find(m => m.babList.length > 0);
+    if (subjectWithMod) {
+      const activeBab = subjectWithMod.babList.find(b => !b.selesai) || subjectWithMod.babList[0];
+      openModuleReader(subjectWithMod, activeBab);
+    } else if (appState.user.role === "guru") {
+      openAdminScreen("materi");
+    } else {
+      alert("Belum ada modul materi yang ditambahkan oleh guru untuk kelasmu.");
     }
   });
 
@@ -2974,13 +3027,14 @@ document.addEventListener("DOMContentLoaded", () => {
         updatedAt: new Date().toISOString()
       };
 
-      // Simpan status selesai & nilai tugas jika berasal dari ADL
+      // Simpan status selesai & nilai tugas jika berasal dari ADL (per akun)
       if (quizState.activeTask) {
-        const taskIndex = appState.tasks.findIndex(t => t.id === quizState.activeTask.id);
-        if (taskIndex !== -1) {
-          appState.tasks[taskIndex].status = "selesai";
-          appState.tasks[taskIndex].nilai = finalScore;
-        }
+        appState.taskProgress[quizState.activeTask.id] = {
+          status: "selesai",
+          nilai: finalScore,
+          feedback: ""
+        };
+        refreshTasksForActiveUser();
 
         appState.notifications.unshift({
           id: `notif-${Date.now()}`,
@@ -3401,9 +3455,213 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   };
 
+  const adminPanelTugas = document.getElementById("admin-panel-tugas");
+  const adminPanelMurid = document.getElementById("admin-panel-murid");
+  const adminPanelJadwal = document.getElementById("admin-panel-jadwal");
+
+  const resetTugasForm = () => {
+    document.getElementById("form-admin-tugas")?.reset();
+    const editEl = document.getElementById("admin-tugas-edit-id");
+    if (editEl) editEl.value = "";
+    const titleEl = document.getElementById("admin-tugas-form-title");
+    if (titleEl) titleEl.textContent = "➕ Tambah Tugas (ADL)";
+    const saveEl = document.getElementById("btn-save-admin-tugas");
+    if (saveEl) saveEl.textContent = "Simpan Tugas untuk Murid";
+    const cancelEl = document.getElementById("btn-cancel-edit-tugas");
+    if (cancelEl) cancelEl.style.display = "none";
+    const poinEl = document.getElementById("admin-tugas-poin");
+    if (poinEl) poinEl.value = "100";
+  };
+
+  const renderAdminTugasList = () => {
+    const container = document.getElementById("admin-tugas-list");
+    if (!container) return;
+    const filterVal = document.getElementById("admin-filter-tugas-level")?.value || "all";
+    const data = loadCustomContent();
+    const list = data.tugas.filter(t => filterVal === "all" || String(t.level) === filterVal);
+
+    if (list.length === 0) {
+      container.innerHTML = `<p style="font-size: 12.5px; color: var(--text-muted); text-align: center; padding: 14px 0;">Belum ada tugas yang dibuat untuk filter ini.</p>`;
+      return;
+    }
+
+    container.innerHTML = list.map(t => `
+      <div class="admin-item-row">
+        <div class="admin-item-badges">
+          <span class="admin-pill">Kelas ${t.level}</span>
+          <span class="admin-pill">${getMapelNameById(t.mapelId)}</span>
+          <span class="admin-pill">+${t.poin || 100} Poin</span>
+        </div>
+        <div style="font-weight: 800; font-size: 13.5px; color: var(--text-main);">${t.judul}</div>
+        <div style="font-size: 12px; color: var(--text-secondary);">${t.deskripsi}</div>
+        <div style="font-size: 11px; color: var(--text-muted);">⏰ Tenggat: ${t.tenggatTeks || "-"}</div>
+        <div class="admin-item-actions">
+          <button type="button" class="auth-use-btn" data-edit-tugas="${t.id}">Edit</button>
+          <button type="button" class="auth-del-btn" data-del-tugas="${t.id}">Hapus</button>
+        </div>
+      </div>
+    `).join("");
+
+    container.querySelectorAll("[data-edit-tugas]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = loadCustomContent().tugas.find(t => t.id === btn.dataset.editTugas);
+        if (!target) return;
+        document.getElementById("admin-tugas-edit-id").value = target.id;
+        document.getElementById("admin-tugas-level").value = String(target.level);
+        document.getElementById("admin-tugas-mapel").value = target.mapelId;
+        document.getElementById("admin-tugas-judul").value = target.judul;
+        document.getElementById("admin-tugas-deskripsi").value = target.deskripsi || "";
+        document.getElementById("admin-tugas-tenggat").value = target.tenggatTeks || "";
+        document.getElementById("admin-tugas-poin").value = target.poin || 100;
+        document.getElementById("admin-tugas-form-title").textContent = "✏️ Edit Tugas (ADL)";
+        document.getElementById("btn-save-admin-tugas").textContent = "Perbarui Tugas";
+        document.getElementById("btn-cancel-edit-tugas").style.display = "inline-block";
+        document.querySelector(".admin-screen-content")?.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    container.querySelectorAll("[data-del-tugas]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (!confirm("Hapus tugas ini dari daftar ADL murid?")) return;
+        const current = loadCustomContent();
+        current.tugas = current.tugas.filter(t => t.id !== btn.dataset.delTugas);
+        saveCustomContent(current);
+        refreshTasksForActiveUser();
+        renderAdminTugasList();
+        renderTasks();
+        renderDeadlineReminder();
+      });
+    });
+  };
+
+  const renderAdminMuridList = () => {
+    const container = document.getElementById("admin-murid-list");
+    const countEl = document.getElementById("admin-murid-count");
+    if (!container) return;
+    const students = loadAccounts().filter(a => a.role !== "guru");
+    if (countEl) countEl.textContent = `${students.length} Murid`;
+
+    if (students.length === 0) {
+      container.innerHTML = `<p style="font-size: 12.5px; color: var(--text-muted); text-align: center; padding: 14px 0;">Belum ada akun murid terdaftar.</p>`;
+      return;
+    }
+
+    container.innerHTML = students.map(s => `
+      <div class="admin-item-row">
+        <div class="admin-item-badges">
+          <span class="admin-pill">Kelas ${s.kelas}</span>
+          <span class="admin-pill">Level ${getUserLevel(s)}</span>
+          <span class="admin-pill">${s.poin || 0} Poin</span>
+        </div>
+        <div style="font-weight: 800; font-size: 13.5px; color: var(--text-main);">${s.nama}</div>
+        <div style="font-size: 12px; color: var(--text-secondary);">${s.detailLain || "-"} • ${s.sekolah || "-"}</div>
+        <div style="font-size: 11px; color: var(--text-muted);">NISN: ${s.nisn || "-"} • ${s.email}</div>
+        <div class="admin-item-actions">
+          <button type="button" class="auth-use-btn" data-edit-murid="${s.id}">Edit Profil</button>
+          <button type="button" class="admin-cancel-edit-btn" data-reset-murid="${s.id}">Reset Progres</button>
+          <button type="button" class="auth-del-btn" data-del-murid="${s.id}">Hapus</button>
+        </div>
+      </div>
+    `).join("");
+
+    container.querySelectorAll("[data-edit-murid]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = loadAccounts().find(a => a.id === btn.dataset.editMurid);
+        if (!target) return;
+        document.getElementById("admin-murid-edit-id").value = target.id;
+        document.getElementById("admin-murid-nama").value = target.nama || "";
+        document.getElementById("admin-murid-level").value = getUserLevel(target);
+        document.getElementById("admin-murid-kelas").value = target.kelas || "";
+        document.getElementById("admin-murid-tahun").value = target.detailLain || "";
+        document.getElementById("admin-murid-sekolah").value = target.sekolah || "";
+        document.getElementById("admin-murid-nisn").value = target.nisn || "";
+        document.getElementById("admin-murid-hp").value = target.noHp || "";
+        document.getElementById("admin-murid-email").value = target.email || "";
+        const card = document.getElementById("admin-edit-murid-card");
+        if (card) card.style.display = "block";
+        document.querySelector(".admin-screen-content")?.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    container.querySelectorAll("[data-reset-murid]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (!confirm("Reset semua progres (poin, streak, modul selesai, nilai tugas/kuis) murid ini kembali ke 0?")) return;
+        const all = loadAccounts();
+        const idx = all.findIndex(a => a.id === btn.dataset.resetMurid);
+        if (idx !== -1) {
+          all[idx].poin = 0;
+          all[idx].targetHarianPersen = 0;
+          all[idx].waktuBelajarHariIni = "0j 0m";
+          all[idx].streak = createDefaultStreak(false);
+          all[idx].streakHari = 0;
+          all[idx].completedModules = [];
+          all[idx].taskProgress = {};
+          all[idx].quizScores = {};
+          all[idx].badges = [];
+          saveAccounts(all);
+          renderAdminMuridList();
+          renderAccountsList();
+          showAdminFeedback(`Progres ${all[idx].nama} berhasil di-reset ke 0.`, "success");
+        }
+      });
+    });
+
+    container.querySelectorAll("[data-del-murid]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (!confirm("Hapus akun murid ini secara permanen?")) return;
+        const all = loadAccounts().filter(a => a.id !== btn.dataset.delMurid);
+        saveAccounts(all);
+        renderAdminMuridList();
+        renderAccountsList();
+      });
+    });
+  };
+
+  const renderAdminJadwalList = () => {
+    const container = document.getElementById("admin-jadwal-list");
+    const titleEl = document.getElementById("admin-jadwal-list-title");
+    if (!container) return;
+    const lvl = document.getElementById("admin-jadwal-level")?.value || "9";
+    const hari = document.getElementById("admin-jadwal-hari")?.value || "Senin";
+    if (titleEl) titleEl.textContent = `Jadwal Kelas ${lvl} • Hari ${hari}`;
+
+    const list = getScheduleForLevelDay(lvl, hari);
+    if (list.length === 0) {
+      container.innerHTML = `<p style="font-size: 12.5px; color: var(--text-muted); text-align: center; padding: 14px 0;">Jadwal kosong untuk Kelas ${lvl} hari ${hari}.</p>`;
+      return;
+    }
+
+    container.innerHTML = list.map((item, idx) => `
+      <div class="admin-item-row">
+        <div class="admin-item-top">
+          <div>
+            <span class="admin-pill">${item.jam}</span>
+            <div style="font-weight: 800; font-size: 13.5px; color: var(--text-main); margin-top: 4px;">${item.mapel}</div>
+            <div style="font-size: 11.5px; color: var(--text-secondary);">📍 ${item.ruang || "-"} • ${item.guru || "-"}</div>
+          </div>
+          <button type="button" class="auth-del-btn" data-del-jadwal-idx="${idx}">Hapus</button>
+        </div>
+      </div>
+    `).join("");
+
+    container.querySelectorAll("[data-del-jadwal-idx]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.delJadwalIdx);
+        const data = loadCustomContent();
+        const key = `${lvl}:${hari}`;
+        const currentList = [...getScheduleForLevelDay(lvl, hari)];
+        currentList.splice(idx, 1);
+        data.jadwal[key] = currentList;
+        saveCustomContent(data);
+        renderAdminJadwalList();
+        renderSchedule();
+      });
+    });
+  };
+
   const openAdminScreen = (defaultTab = "materi") => {
-    if (!isAdminAccount()) {
-      alert("Akses ditolak! Hanya akun Admin yang dapat membuat atau mengubah materi dan soal.");
+    if (appState.user.role !== "guru") {
+      alert("Akses ditolak: Panel ini khusus untuk Akun Guru. Silakan masuk atau daftar sebagai Guru.");
       return;
     }
     document.querySelectorAll("[data-admintab]").forEach(b => {
@@ -3411,8 +3669,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     if (adminPanelMateri) adminPanelMateri.style.display = defaultTab === "materi" ? "flex" : "none";
     if (adminPanelSoal) adminPanelSoal.style.display = defaultTab === "soal" ? "flex" : "none";
+    if (adminPanelTugas) adminPanelTugas.style.display = defaultTab === "tugas" ? "flex" : "none";
+    if (adminPanelMurid) adminPanelMurid.style.display = defaultTab === "murid" ? "flex" : "none";
+    if (adminPanelJadwal) adminPanelJadwal.style.display = defaultTab === "jadwal" ? "flex" : "none";
+
     renderAdminMateriList();
     renderAdminSoalList();
+    renderAdminTugasList();
+    renderAdminMuridList();
+    renderAdminJadwalList();
     if (adminScreen) adminScreen.classList.add("active");
   };
 
@@ -3425,10 +3690,131 @@ document.addEventListener("DOMContentLoaded", () => {
     openAdminScreen("materi");
   });
   document.getElementById("btn-profile-admin")?.addEventListener("click", () => openAdminScreen("materi"));
+  document.getElementById("btn-home-open-admin")?.addEventListener("click", () => openAdminScreen("materi"));
   document.getElementById("btn-admin-back")?.addEventListener("click", () => {
     if (adminScreen) adminScreen.classList.remove("active");
+    refreshTasksForActiveUser();
     renderSubjectsGrid();
     renderContinueLearningCard();
+    renderTasks();
+    renderDeadlineReminder();
+    renderSchedule();
+  });
+
+  // Form Tugas Guru
+  document.getElementById("btn-cancel-edit-tugas")?.addEventListener("click", resetTugasForm);
+  document.getElementById("admin-filter-tugas-level")?.addEventListener("change", renderAdminTugasList);
+  document.getElementById("form-admin-tugas")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const editId = document.getElementById("admin-tugas-edit-id").value;
+    const mapelId = document.getElementById("admin-tugas-mapel").value;
+    const item = {
+      id: editId || `ctugas-${Date.now()}`,
+      level: document.getElementById("admin-tugas-level").value,
+      mapelId,
+      mapel: getMapelNameById(mapelId),
+      judul: document.getElementById("admin-tugas-judul").value.trim(),
+      deskripsi: document.getElementById("admin-tugas-deskripsi").value.trim(),
+      tenggatTeks: document.getElementById("admin-tugas-tenggat").value.trim(),
+      deadline: new Date(Date.now() + 7 * 86400000).toISOString(),
+      poin: Number(document.getElementById("admin-tugas-poin").value) || 100,
+      guru: appState.user.nama
+    };
+    const data = loadCustomContent();
+    if (editId) {
+      const idx = data.tugas.findIndex(t => t.id === editId);
+      if (idx !== -1) data.tugas[idx] = item;
+    } else {
+      data.tugas.push(item);
+    }
+    if (saveCustomContent(data)) {
+      resetTugasForm();
+      refreshTasksForActiveUser();
+      renderAdminTugasList();
+      renderTasks();
+      renderDeadlineReminder();
+      showAdminFeedback(`Tugas "${item.judul}" untuk Kelas ${item.level} berhasil disimpan!`, "success");
+    }
+  });
+
+  // Form Edit Profil Murid oleh Guru
+  document.getElementById("btn-cancel-edit-murid")?.addEventListener("click", () => {
+    const card = document.getElementById("admin-edit-murid-card");
+    if (card) card.style.display = "none";
+  });
+  document.getElementById("form-admin-murid")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const editId = document.getElementById("admin-murid-edit-id").value;
+    const all = loadAccounts();
+    const idx = all.findIndex(a => a.id === editId);
+    if (idx === -1) return;
+    const newLevel = document.getElementById("admin-murid-level").value;
+    const newNama = document.getElementById("admin-murid-nama").value.trim();
+    all[idx] = {
+      ...all[idx],
+      nama: newNama,
+      level: newLevel,
+      kelas: document.getElementById("admin-murid-kelas").value.trim().toUpperCase(),
+      detailLain: document.getElementById("admin-murid-tahun").value.trim(),
+      sekolah: document.getElementById("admin-murid-sekolah").value.trim(),
+      nisn: document.getElementById("admin-murid-nisn").value.trim(),
+      noHp: document.getElementById("admin-murid-hp").value.trim(),
+      email: document.getElementById("admin-murid-email").value.trim().toLowerCase()
+    };
+    saveAccounts(all);
+    document.getElementById("admin-edit-murid-card").style.display = "none";
+    renderAdminMuridList();
+    renderAccountsList();
+    showAdminFeedback(`Profil murid "${newNama}" berhasil diperbarui!`, "success");
+  });
+
+  // Form Jadwal Pelajaran Guru
+  document.getElementById("admin-jadwal-level")?.addEventListener("change", renderAdminJadwalList);
+  document.getElementById("admin-jadwal-hari")?.addEventListener("change", renderAdminJadwalList);
+  document.getElementById("btn-reset-admin-jadwal")?.addEventListener("click", () => {
+    const lvl = document.getElementById("admin-jadwal-level").value;
+    const hari = document.getElementById("admin-jadwal-hari").value;
+    if (!confirm(`Reset jadwal Kelas ${lvl} hari ${hari} ke jadwal default?`)) return;
+    const data = loadCustomContent();
+    delete data.jadwal[`${lvl}:${hari}`];
+    saveCustomContent(data);
+    renderAdminJadwalList();
+    renderSchedule();
+    showAdminFeedback(`Jadwal Kelas ${lvl} hari ${hari} dikembalikan ke default.`, "success");
+  });
+  document.getElementById("form-admin-jadwal")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const lvl = document.getElementById("admin-jadwal-level").value;
+    const hari = document.getElementById("admin-jadwal-hari").value;
+    const mulai = document.getElementById("admin-jadwal-mulai").value.replace(":", ".");
+    const selesai = document.getElementById("admin-jadwal-selesai").value.replace(":", ".");
+    const mapel = document.getElementById("admin-jadwal-mapel").value.trim();
+    const guru = document.getElementById("admin-jadwal-guru").value.trim() || appState.user.nama;
+    const ruang = document.getElementById("admin-jadwal-ruang").value.trim() || `Ruang Kelas ${lvl}`;
+
+    const data = loadCustomContent();
+    const key = `${lvl}:${hari}`;
+    const list = [...getScheduleForLevelDay(lvl, hari)];
+    list.push({
+      id: `cjadwal-${Date.now()}`,
+      jam: `${mulai} - ${selesai}`,
+      mapel,
+      guru,
+      ruang,
+      icon: "📘"
+    });
+    list.sort((a, b) => {
+      const ra = parseTimeRangeMinutes(a.jam);
+      const rb = parseTimeRangeMinutes(b.jam);
+      return (ra ? ra.start : 0) - (rb ? rb.start : 0);
+    });
+    data.jadwal[key] = list;
+    if (saveCustomContent(data)) {
+      document.getElementById("admin-jadwal-mapel").value = "";
+      renderAdminJadwalList();
+      renderSchedule();
+      showAdminFeedback(`Jadwal "${mapel}" (${mulai} - ${selesai}) ditambahkan!`, "success");
+    }
   });
 
   document.getElementById("admin-materi-image")?.addEventListener("change", (e) => {
@@ -3458,10 +3844,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("form-admin-materi")?.addEventListener("submit", (e) => {
     e.preventDefault();
-    if (!isAdminAccount()) {
-      alert("Akses ditolak! Hanya akun Admin yang dapat menambahkan materi.");
-      return;
-    }
     const editId = document.getElementById("admin-materi-edit-id").value;
     const item = {
       id: editId || `cmat-${Date.now()}`,
@@ -3491,10 +3873,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("form-admin-soal")?.addEventListener("submit", (e) => {
     e.preventDefault();
-    if (!isAdminAccount()) {
-      alert("Akses ditolak! Hanya akun Admin yang dapat membuat soal.");
-      return;
-    }
     const editId = document.getElementById("admin-soal-edit-id").value;
     const item = {
       id: editId || `csoal-${Date.now()}`,
@@ -3525,6 +3903,632 @@ document.addEventListener("DOMContentLoaded", () => {
       showAdminFeedback(`Soal "${item.topik}" untuk Kelas ${item.level} berhasil disimpan!`, "success");
     }
   });
+
+  // ==========================================================================
+  // APPLE-STYLE FLOATING TOAST & UBAH FOTO PROFIL (SQUARE CROP + PERSISTENT)
+  // ==========================================================================
+  let toastTimer = null;
+  const showAppleToast = (message) => {
+    const toastEl = document.getElementById("edusmart-toast");
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.classList.remove("show");
+    }, 2400);
+  };
+
+  const cropSquareAvatarFile = (file, callback) => {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const rawDataUrl = ev.target.result;
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const size = 256;
+          const minSide = Math.min(img.width, img.height);
+          const sx = Math.round((img.width - minSide) / 2);
+          const sy = Math.round((img.height - minSide) / 2);
+          const canvas = document.createElement("canvas");
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          callback(canvas.toDataURL("image/jpeg", 0.84));
+        } catch (err) {
+          callback(rawDataUrl);
+        }
+      };
+      img.onerror = () => callback(rawDataUrl);
+      img.src = rawDataUrl;
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const avatarFileInput = document.getElementById("profile-avatar-input");
+  const triggerAvatarPicker = () => {
+    if (avatarFileInput) avatarFileInput.click();
+  };
+
+  document.getElementById("btn-change-avatar")?.addEventListener("click", triggerAvatarPicker);
+  document.getElementById("btn-change-avatar-text")?.addEventListener("click", triggerAvatarPicker);
+  document.getElementById("profile-avatar-img")?.addEventListener("click", triggerAvatarPicker);
+
+  if (avatarFileInput) {
+    avatarFileInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      cropSquareAvatarFile(file, (croppedDataUrl) => {
+        appState.user.avatar = croppedDataUrl;
+        syncActiveAccountProgress();
+        renderHeader();
+        renderAccountsList();
+        showAppleToast("✓ Foto profil berhasil diperbarui");
+        avatarFileInput.value = "";
+      });
+    });
+  }
+
+  document.getElementById("btn-reset-avatar")?.addEventListener("click", () => {
+    appState.user.avatar = makeLocalAvatarSvg(appState.user.nama);
+    syncActiveAccountProgress();
+    renderHeader();
+    renderAccountsList();
+    showAppleToast("✓ Foto profil dikembalikan ke default");
+  });
+
+  // ==========================================================================
+  // MINI-GAMES EDUKASI: KAHOOT SPEED QUIZ + WORDWALL MATCH-UP & 3D MEMORY
+  // ==========================================================================
+  const mgScreen = document.getElementById("minigames-standalone-screen");
+  const mgStage = document.getElementById("minigames-stage");
+  const mgHeaderTitle = document.getElementById("minigames-header-title");
+  const mgHeaderBadge = document.getElementById("minigames-header-badge");
+
+  let mgTimerInterval = null;
+  let mgSelectedSubject = "all";
+
+  const clearMgTimer = () => {
+    if (mgTimerInterval) {
+      clearInterval(mgTimerInterval);
+      mgTimerInterval = null;
+    }
+  };
+
+  const shuffleArray = (arr) => {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+
+  const MINI_GAME_PAIRS = {
+    "7": [
+      { mapel: "matematika", left: "(-12) + 8 × (-3)", right: "-36" },
+      { mapel: "matematika", left: "3x - 5 = 16", right: "x = 7" },
+      { mapel: "matematika", left: "3/4 + 2/5", right: "23/20" },
+      { mapel: "ipa", left: "Satuan SI Massa", right: "Kilogram (kg)" },
+      { mapel: "ipa", left: "Kertas dibakar jadi abu", right: "Perubahan Kimia" },
+      { mapel: "ipa", left: "Ilmu klasifikasi makhluk hidup", right: "Taksonomi" },
+      { mapel: "bahasa_inggris", left: "To be untuk 'We / They'", right: "are" },
+      { mapel: "ips", left: "Letak Astronomis Indonesia", right: "6°LU–11°LS, 95°–141°BT" },
+      { mapel: "pai", left: "Arti Asmaul Husna Al-'Alim", right: "Maha Mengetahui" }
+    ],
+    "8": [
+      { mapel: "matematika", left: "Rumus Pythagoras", right: "c² = a² + b²" },
+      { mapel: "matematika", left: "Tripel Pythagoras", right: "5, 12, 13" },
+      { mapel: "matematika", left: "Gradien y = 3x - 7", right: "m = 3" },
+      { mapel: "ipa", left: "Penghasil energi (ATP) sel", right: "Mitokondria" },
+      { mapel: "ipa", left: "Rumus Usaha (W)", right: "W = F × s" },
+      { mapel: "ipa", left: "Rumus Frekuensi (f)", right: "f = n / t" },
+      { mapel: "bahasa_inggris", left: "Verb 2 dari 'go'", right: "went" },
+      { mapel: "bahasa_inggris", left: "Superlative dari 'high'", right: "highest" },
+      { mapel: "bahasa_indonesia", left: "Bagian awal Teks LHO", right: "Pernyataan Umum" }
+    ],
+    "9": [
+      { mapel: "matematika", left: "2³ × 2⁴ ÷ 2²", right: "2⁵ = 32" },
+      { mapel: "matematika", left: "√72 + √50 - √18", right: "8√2" },
+      { mapel: "matematika", left: "Akar x² - 5x + 6 = 0", right: "x = 2 atau x = 3" },
+      { mapel: "matematika", left: "Volume Tabung", right: "π × r² × t" },
+      { mapel: "ipa", left: "Pembelahan sel kelamin", right: "Meiosis" },
+      { mapel: "ipa", left: "Rumus Hukum Ohm", right: "V = I × R" },
+      { mapel: "bahasa_inggris", left: "Tujuan Procedure Text", right: "Langkah membuat sesuatu" },
+      { mapel: "ips", left: "Integrasi ekonomi dunia", right: "Globalisasi" },
+      { mapel: "pai", left: "Berserah diri setelah usaha", right: "Tawakal" }
+    ]
+  };
+
+  const getMiniGameQuestions = (level, mapelFilter) => {
+    const custom = loadCustomContent();
+    let pool = [];
+
+    // 1. Soal buatan guru untuk level ini
+    custom.soal.forEach(s => {
+      if (String(s.level) === level && (mapelFilter === "all" || s.mapelId === mapelFilter)) {
+        pool.push(s);
+      }
+    });
+
+    // 2. Soal bawaan level
+    if (level !== "9" && initialData.levelData && initialData.levelData[level] && initialData.levelData[level].quizzes) {
+      const qMap = initialData.levelData[level].quizzes;
+      Object.keys(qMap).forEach(mId => {
+        if (mapelFilter === "all" || mId === mapelFilter) {
+          pool = pool.concat(qMap[mId]);
+        }
+      });
+    } else {
+      const k9Keys = {
+        matematika: "kuisMatematikaKelas9",
+        ipa: "kuisIpaKelas9",
+        ips: "kuisIpsKelas9",
+        pai: "kuisPaiKelas9",
+        seni_budaya: "kuisSeniBudayaKelas9",
+        bahasa_arab: "kuisArabKelas9",
+        bahasa_inggris: "kuisBingKelas9",
+        bahasa_indonesia: "kuisBindoKelas9",
+        bahasa_sunda: "kuisSundaKelas9"
+      };
+      Object.keys(k9Keys).forEach(mId => {
+        if (mapelFilter === "all" || mId === mapelFilter) {
+          pool = pool.concat(initialData[k9Keys[mId]] || []);
+        }
+      });
+    }
+
+    if (pool.length === 0) {
+      pool = initialData.kuisMatematikaKelas9 || [];
+    }
+    return shuffleArray(pool).slice(0, 6);
+  };
+
+  const getMiniGamePairs = (level, mapelFilter, count = 5) => {
+    const custom = loadCustomContent();
+    let pairs = [];
+
+    // Ambil pasangan dari soal guru juga!
+    custom.soal.forEach(s => {
+      if (String(s.level) === level && (mapelFilter === "all" || s.mapelId === mapelFilter)) {
+        const correctOpt = (s.opsi || []).find(o => o.label === s.kunci);
+        if (correctOpt) {
+          pairs.push({
+            mapel: s.mapelId,
+            left: s.pertanyaan.length > 52 ? s.pertanyaan.slice(0, 49) + "..." : s.pertanyaan,
+            right: correctOpt.teks
+          });
+        }
+      }
+    });
+
+    const base = (MINI_GAME_PAIRS[level] || MINI_GAME_PAIRS["9"]).filter(
+      p => mapelFilter === "all" || p.mapel === mapelFilter
+    );
+    pairs = pairs.concat(base);
+
+    if (pairs.length < count) {
+      pairs = pairs.concat(MINI_GAME_PAIRS[level] || MINI_GAME_PAIRS["9"]);
+    }
+    // Deduplicate by left text
+    const seen = new Set();
+    const unique = pairs.filter(p => {
+      if (seen.has(p.left)) return false;
+      seen.add(p.left);
+      return true;
+    });
+    return shuffleArray(unique).slice(0, count);
+  };
+
+  const finishMiniGame = (gameTitle, score, detailText) => {
+    clearMgTimer();
+    const rewardPoints = Math.max(20, Math.round(score / 10));
+    appState.user.poin += rewardPoints;
+    appState.user.miniGameBest = Math.max(appState.user.miniGameBest || 0, score);
+    syncActiveAccountProgress();
+    renderHeader();
+    triggerStreakActivity(`Mini-Game: ${gameTitle}`);
+    showAppleToast(`🎮 +${rewardPoints} Poin dari ${gameTitle}!`);
+
+    mgStage.innerHTML = `
+      <div class="quiz-result-card" style="animation: appleFadeUp 0.35s var(--ease-apple);">
+        <div class="quiz-result-score-circle" style="background: linear-gradient(135deg, #16A34A, #22C55E); color: #fff;">
+          <span class="quiz-result-score-number" style="color: #fff;">${score}</span>
+          <span class="quiz-result-score-label" style="color: rgba(255,255,255,0.9);">SKOR GAME</span>
+        </div>
+        <h3 style="font-size: 19px; font-weight: 800; color: var(--text-main); margin-bottom: 6px;">${gameTitle} Selesai! 🎉</h3>
+        <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 16px; line-height: 1.5;">${detailText}</p>
+        <div style="background: var(--primary-bg); border-radius: 16px; padding: 12px 16px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;">
+          <span style="font-size: 13px; font-weight: 700; color: var(--primary-dark);">Bonus Poin Akun</span>
+          <span style="font-size: 16px; font-weight: 900; color: var(--primary);">+${rewardPoints} Poin ⭐</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <button type="button" class="auth-submit-btn" id="btn-mg-back-lobby">🎮 Pilih Mini-Game Lain</button>
+          <button type="button" class="filter-chip" id="btn-mg-exit-all" style="padding: 12px; font-weight: 700;">🏠 Kembali ke Beranda</button>
+        </div>
+      </div>
+    `;
+    document.getElementById("btn-mg-back-lobby")?.addEventListener("click", renderMiniGamesLobby);
+    document.getElementById("btn-mg-exit-all")?.addEventListener("click", closeMiniGamesScreen);
+  };
+
+  // --- GAME 1: KAHOOT-STYLE SPEED QUIZ ("CEPAT TEPAT") ---
+  const startKahootGame = () => {
+    clearMgTimer();
+    const level = getUserLevel(appState.user);
+    const questions = getMiniGameQuestions(level, mgSelectedSubject);
+    let idx = 0;
+    let score = 0;
+    let combo = 0;
+    let correctCount = 0;
+    const shapes = ["▲", "◆", "●", "■"];
+    const colors = ["c-red", "c-blue", "c-amber", "c-green"];
+
+    if (mgHeaderTitle) mgHeaderTitle.textContent = "⚡ Cepat Tepat (Ala Kahoot)";
+
+    const renderStep = () => {
+      clearMgTimer();
+      if (idx >= questions.length) {
+        finishMiniGame(
+          "Cepat Tepat",
+          score,
+          `Kamu menjawab benar ${correctCount} dari ${questions.length} soal Kelas ${getLevelRoman(level)} dengan cepat dan tepat!`
+        );
+        return;
+      }
+
+      const q = questions[idx];
+      let timeLeft = 15.0;
+      let locked = false;
+
+      mgStage.innerHTML = `
+        <div class="mg-hud">
+          <span class="mg-hud-pill">📝 ${idx + 1}/${questions.length}</span>
+          <span class="mg-hud-pill" style="color: #EA580C;">🔥 Combo x${combo}</span>
+          <span class="mg-hud-pill" style="color: var(--primary);">⭐ ${score}</span>
+        </div>
+        <div class="mg-timer-track"><div class="mg-timer-fill" id="mg-k-timer-fill" style="width: 100%;"></div></div>
+        <div class="quiz-question-card" style="animation: appleFadeUp 0.28s var(--ease-apple);">
+          <div class="quiz-topic-tag">${q.topik || "Tantangan Cepat"} • <span id="mg-k-sec">15</span>d</div>
+          ${q.gambar ? `<img src="${q.gambar}" alt="Gambar Soal" class="quiz-question-image">` : ""}
+          <div class="quiz-question-text">${q.pertanyaan}</div>
+        </div>
+        <div class="mg-kahoot-grid">
+          ${q.opsi.map((op, i) => `
+            <button type="button" class="mg-kahoot-btn ${colors[i % 4]}" data-label="${op.label}">
+              <span class="mg-kahoot-shape">${shapes[i % 4]}</span>
+              <span>${op.teks}</span>
+            </button>
+          `).join("")}
+        </div>
+        <div id="mg-k-feedback"></div>
+      `;
+
+      const fillEl = document.getElementById("mg-k-timer-fill");
+      const secEl = document.getElementById("mg-k-sec");
+      const fbEl = document.getElementById("mg-k-feedback");
+
+      const handleAnswer = (selectedLabel) => {
+        if (locked) return;
+        locked = true;
+        clearMgTimer();
+        const isCorrect = selectedLabel === q.kunci;
+
+        mgStage.querySelectorAll(".mg-kahoot-btn").forEach(btn => {
+          btn.disabled = true;
+          if (btn.dataset.label === q.kunci) {
+            btn.classList.add("correct-pop");
+          } else {
+            btn.classList.add("dimmed");
+          }
+        });
+
+        if (isCorrect) {
+          correctCount++;
+          combo++;
+          const speedBonus = Math.round(timeLeft * 10);
+          const mult = combo >= 3 ? 2 : combo === 2 ? 1.5 : 1;
+          const gained = Math.round((100 + speedBonus) * mult);
+          score += gained;
+          fbEl.innerHTML = `<div class="auth-feedback success" style="margin: 0;">🎉 Benar! +${gained} Skor (Bonus Kecepatan &amp; Combo x${combo})</div>`;
+        } else {
+          combo = 0;
+          fbEl.innerHTML = `<div class="auth-feedback error" style="margin: 0;">${selectedLabel ? "✕ Kurang tepat!" : "⏰ Waktu habis!"} Jawaban benar: <strong>${q.kunci}</strong>. ${q.pembahasan || ""}</div>`;
+        }
+
+        setTimeout(() => {
+          idx++;
+          renderStep();
+        }, 1650);
+      };
+
+      mgStage.querySelectorAll(".mg-kahoot-btn").forEach(btn => {
+        btn.addEventListener("click", () => handleAnswer(btn.dataset.label));
+      });
+
+      mgTimerInterval = setInterval(() => {
+        timeLeft = Math.max(0, timeLeft - 0.2);
+        const pct = (timeLeft / 15) * 100;
+        if (fillEl) {
+          fillEl.style.width = `${pct}%`;
+          fillEl.style.backgroundColor = timeLeft <= 5 ? "#EF4444" : timeLeft <= 9 ? "#F59E0B" : "#16A34A";
+        }
+        if (secEl) secEl.textContent = Math.ceil(timeLeft);
+        if (timeLeft <= 0) handleAnswer(null);
+      }, 200);
+    };
+
+    renderStep();
+  };
+
+  // --- GAME 2: WORDWALL-STYLE MATCH-UP ("COCOKKAN KARTU") ---
+  const startMatchUpGame = () => {
+    clearMgTimer();
+    const level = getUserLevel(appState.user);
+    const pairs = getMiniGamePairs(level, mgSelectedSubject, 5);
+    const leftCards = shuffleArray(pairs.map((p, i) => ({ id: i, text: p.left })));
+    const rightCards = shuffleArray(pairs.map((p, i) => ({ id: i, text: p.right })));
+
+    let selectedLeft = null;
+    let selectedRight = null;
+    let matchedIds = new Set();
+    let score = 0;
+    let mistakes = 0;
+    let elapsedSec = 0;
+
+    if (mgHeaderTitle) mgHeaderTitle.textContent = "🧩 Cocokkan Kartu (Ala Wordwall)";
+
+    mgStage.innerHTML = `
+      <div class="mg-hud">
+        <span class="mg-hud-pill" id="mg-m-progress">🧩 0/${pairs.length}</span>
+        <span class="mg-hud-pill" id="mg-m-time">⏱️ 0d</span>
+        <span class="mg-hud-pill" style="color: var(--primary);" id="mg-m-score">⭐ 0</span>
+      </div>
+      <div style="font-size: 12.5px; color: var(--text-secondary); text-align: center;">
+        Ketuk 1 kartu di <strong>kiri</strong> lalu ketuk pasangannya di <strong>kanan</strong>!
+      </div>
+      <div class="mg-match-board">
+        <div class="mg-match-col" id="mg-col-left">
+          ${leftCards.map(c => `<button type="button" class="mg-match-card" data-side="left" data-id="${c.id}">${c.text}</button>`).join("")}
+        </div>
+        <div class="mg-match-col" id="mg-col-right">
+          ${rightCards.map(c => `<button type="button" class="mg-match-card" data-side="right" data-id="${c.id}">${c.text}</button>`).join("")}
+        </div>
+      </div>
+    `;
+
+    mgTimerInterval = setInterval(() => {
+      elapsedSec++;
+      const tEl = document.getElementById("mg-m-time");
+      if (tEl) tEl.textContent = `⏱️ ${elapsedSec}d`;
+    }, 1000);
+
+    const checkMatch = () => {
+      if (selectedLeft === null || selectedRight === null) return;
+      const lBtn = mgStage.querySelector(`[data-side="left"][data-id="${selectedLeft}"]`);
+      const rBtn = mgStage.querySelector(`[data-side="right"][data-id="${selectedRight}"]`);
+
+      if (selectedLeft === selectedRight) {
+        matchedIds.add(selectedLeft);
+        lBtn.classList.remove("selected");
+        rBtn.classList.remove("selected");
+        lBtn.classList.add("matched");
+        rBtn.classList.add("matched");
+        score += 120;
+        document.getElementById("mg-m-progress").textContent = `🧩 ${matchedIds.size}/${pairs.length}`;
+        document.getElementById("mg-m-score").textContent = `⭐ ${score}`;
+        selectedLeft = null;
+        selectedRight = null;
+
+        if (matchedIds.size === pairs.length) {
+          const timeBonus = Math.max(0, 150 - elapsedSec * 2);
+          setTimeout(() => {
+            finishMiniGame(
+              "Cocokkan Kartu",
+              score + timeBonus,
+              `Semua ${pairs.length} pasangan cocok dalam ${elapsedSec} detik (${mistakes} kesalahan)!`
+            );
+          }, 420);
+        }
+      } else {
+        mistakes++;
+        score = Math.max(0, score - 20);
+        document.getElementById("mg-m-score").textContent = `⭐ ${score}`;
+        lBtn.classList.add("wrong");
+        rBtn.classList.add("wrong");
+        setTimeout(() => {
+          lBtn.classList.remove("selected", "wrong");
+          rBtn.classList.remove("selected", "wrong");
+          selectedLeft = null;
+          selectedRight = null;
+        }, 420);
+      }
+    };
+
+    mgStage.querySelectorAll(".mg-match-card").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const side = btn.dataset.side;
+        const id = Number(btn.dataset.id);
+        if (matchedIds.has(id)) return;
+
+        mgStage.querySelectorAll(`[data-side="${side}"]`).forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        if (side === "left") selectedLeft = id;
+        else selectedRight = id;
+        checkMatch();
+      });
+    });
+  };
+
+  // --- GAME 3: WORDWALL-STYLE 3D FLIP MEMORY CARDS ("MEMORI KARTU") ---
+  const startMemoryGame = () => {
+    clearMgTimer();
+    const level = getUserLevel(appState.user);
+    const pairs = getMiniGamePairs(level, mgSelectedSubject, 6);
+    const deck = shuffleArray([
+      ...pairs.map((p, i) => ({ pairId: i, text: p.left, uid: `l-${i}` })),
+      ...pairs.map((p, i) => ({ pairId: i, text: p.right, uid: `r-${i}` }))
+    ]);
+
+    let flipped = [];
+    let matchedCount = 0;
+    let moves = 0;
+    let lockBoard = false;
+
+    if (mgHeaderTitle) mgHeaderTitle.textContent = "🃏 Memori Kartu 3D (Ala Wordwall)";
+
+    mgStage.innerHTML = `
+      <div class="mg-hud">
+        <span class="mg-hud-pill" id="mg-mem-pairs">🃏 0/${pairs.length}</span>
+        <span class="mg-hud-pill" id="mg-mem-moves">👆 0 Langkah</span>
+      </div>
+      <div style="font-size: 12.5px; color: var(--text-secondary); text-align: center;">
+        Balik 2 kartu untuk menemukan pasangan <strong>konsep &amp; jawabannya</strong>!
+      </div>
+      <div class="mg-memory-grid">
+        ${deck.map(card => `
+          <div class="mg-mem-card" data-uid="${card.uid}" data-pair="${card.pairId}">
+            <div class="mg-mem-inner">
+              <div class="mg-mem-face mg-mem-front">?</div>
+              <div class="mg-mem-face mg-mem-back">${card.text}</div>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+
+    mgStage.querySelectorAll(".mg-mem-card").forEach(cardEl => {
+      cardEl.addEventListener("click", () => {
+        if (lockBoard || cardEl.classList.contains("flipped") || cardEl.classList.contains("matched")) return;
+        cardEl.classList.add("flipped");
+        flipped.push(cardEl);
+
+        if (flipped.length === 2) {
+          moves++;
+          document.getElementById("mg-mem-moves").textContent = `👆 ${moves} Langkah`;
+          const [first, second] = flipped;
+          if (first.dataset.pair === second.dataset.pair) {
+            first.classList.add("matched");
+            second.classList.add("matched");
+            matchedCount++;
+            document.getElementById("mg-mem-pairs").textContent = `🃏 ${matchedCount}/${pairs.length}`;
+            flipped = [];
+            if (matchedCount === pairs.length) {
+              const finalScore = Math.max(200, 900 - moves * 25);
+              setTimeout(() => {
+                finishMiniGame(
+                  "Memori Kartu 3D",
+                  finalScore,
+                  `Berhasil mencocokkan semua ${pairs.length} pasangan materi dalam ${moves} langkah!`
+                );
+              }, 500);
+            }
+          } else {
+            lockBoard = true;
+            setTimeout(() => {
+              first.classList.remove("flipped");
+              second.classList.remove("flipped");
+              flipped = [];
+              lockBoard = false;
+            }, 850);
+          }
+        }
+      });
+    });
+  };
+
+  // --- LOBBY MINI-GAMES ---
+  const renderMiniGamesLobby = () => {
+    clearMgTimer();
+    const level = getUserLevel(appState.user);
+    if (mgHeaderTitle) mgHeaderTitle.textContent = "Arena Mini-Games Belajar";
+    if (mgHeaderBadge) mgHeaderBadge.textContent = `Mini-Games • Kelas ${getLevelRoman(level)}`;
+
+    mgStage.innerHTML = `
+      <div class="mg-hero-card">
+        <div>
+          <div style="font-size: 11px; font-weight: 800; opacity: 0.9; text-transform: uppercase; letter-spacing: 0.5px;">Belajar Sambil Bermain</div>
+          <h3 style="font-size: 18px; font-weight: 800; margin: 4px 0;">Pilih Mini-Game Favoritmu!</h3>
+          <p style="font-size: 12px; opacity: 0.92; line-height: 1.4;">Materi otomatis menyesuaikan Kelas ${getLevelRoman(level)} &amp; soal dari gurumu.</p>
+        </div>
+        <div class="mg-hero-score">
+          <div style="font-size: 10px; font-weight: 700; opacity: 0.85;">SKOR TERBAIK</div>
+          <div style="font-size: 20px; font-weight: 900;">${appState.user.miniGameBest || 0}</div>
+        </div>
+      </div>
+
+      <div class="admin-card" style="padding: 12px 14px;">
+        <div class="auth-field">
+          <label for="mg-subject-select">Filter Mata Pelajaran</label>
+          <select id="mg-subject-select" class="auth-input">
+            <option value="all" ${mgSelectedSubject === "all" ? "selected" : ""}>✨ Campuran Semua Mapel</option>
+            <option value="matematika" ${mgSelectedSubject === "matematika" ? "selected" : ""}>📐 Matematika</option>
+            <option value="ipa" ${mgSelectedSubject === "ipa" ? "selected" : ""}>🔬 IPA</option>
+            <option value="bahasa_inggris" ${mgSelectedSubject === "bahasa_inggris" ? "selected" : ""}>🌏 Bahasa Inggris</option>
+            <option value="ips" ${mgSelectedSubject === "ips" ? "selected" : ""}>🌍 IPS</option>
+            <option value="pai" ${mgSelectedSubject === "pai" ? "selected" : ""}>🕌 PAI</option>
+            <option value="bahasa_indonesia" ${mgSelectedSubject === "bahasa_indonesia" ? "selected" : ""}>📚 Bahasa Indonesia</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mg-mode-grid">
+        <div class="mg-mode-card" id="btn-play-kahoot">
+          <div class="mg-mode-icon" style="background: linear-gradient(135deg, #EF4444, #F59E0B);">⚡</div>
+          <div>
+            <span class="mg-mode-tag" style="background: #FEF3C7; color: #B45309;">Ala Kahoot!</span>
+            <div style="font-weight: 800; font-size: 15px; color: var(--text-main);">Cepat Tepat</div>
+            <p style="font-size: 12px; color: var(--text-secondary); margin-top: 2px; line-height: 1.4;">Jawab soal dalam 15 detik dengan 4 tombol warna &amp; kumpulkan bonus combo!</p>
+          </div>
+        </div>
+
+        <div class="mg-mode-card" id="btn-play-matchup">
+          <div class="mg-mode-icon" style="background: linear-gradient(135deg, #16A34A, #0D9488);">🧩</div>
+          <div>
+            <span class="mg-mode-tag" style="background: var(--primary-bg); color: var(--primary);">Ala Wordwall</span>
+            <div style="font-weight: 800; font-size: 15px; color: var(--text-main);">Cocokkan Kartu</div>
+            <p style="font-size: 12px; color: var(--text-secondary); margin-top: 2px; line-height: 1.4;">Hubungkan konsep, rumus, dan jawaban yang saling berpasangan secepat mungkin.</p>
+          </div>
+        </div>
+
+        <div class="mg-mode-card" id="btn-play-memory">
+          <div class="mg-mode-icon" style="background: linear-gradient(135deg, #2563EB, #7C3AED);">🃏</div>
+          <div>
+            <span class="mg-mode-tag" style="background: #EEF2FF; color: #4338CA;">Ala Wordwall</span>
+            <div style="font-weight: 800; font-size: 15px; color: var(--text-main);">Memori Kartu 3D</div>
+            <p style="font-size: 12px; color: var(--text-secondary); margin-top: 2px; line-height: 1.4;">Balik kartu 3D dan temukan pasangan materi &amp; jawaban dengan langkah minimal.</p>
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("mg-subject-select")?.addEventListener("change", (e) => {
+      mgSelectedSubject = e.target.value;
+    });
+    document.getElementById("btn-play-kahoot")?.addEventListener("click", startKahootGame);
+    document.getElementById("btn-play-matchup")?.addEventListener("click", startMatchUpGame);
+    document.getElementById("btn-play-memory")?.addEventListener("click", startMemoryGame);
+  };
+
+  const openMiniGamesScreen = () => {
+    renderMiniGamesLobby();
+    if (mgScreen) mgScreen.classList.add("active");
+  };
+
+  const closeMiniGamesScreen = () => {
+    clearMgTimer();
+    if (mgScreen) mgScreen.classList.remove("active");
+  };
+
+  document.getElementById("quick-action-games")?.addEventListener("click", openMiniGamesScreen);
+  document.getElementById("btn-open-games")?.addEventListener("click", () => {
+    sidebar.classList.remove("active");
+    openMiniGamesScreen();
+  });
+  document.getElementById("btn-minigames-back")?.addEventListener("click", closeMiniGamesScreen);
+  document.getElementById("btn-minigames-home")?.addEventListener("click", renderMiniGamesLobby);
 
   // Initial Boot
   renderHeader();

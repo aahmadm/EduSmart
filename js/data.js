@@ -1,15 +1,14 @@
-// Data dummy dan state awal untuk Aplikasi Belajar - Jenjang SMP (Sekolah Menengah Pertama)
+﻿// Data dummy dan state awal untuk Aplikasi Belajar - Jenjang SMP (Sekolah Menengah Pertama)
 const initialData = {
   user: {
     nama: "Ahmad Mubarak",
-    role: "student",
     kelas: "9B",
     detailLain: "Semester Ganjil 2024/2025",
     nisn: "0098943211",
     sekolah: "SMPIT Al-Irsyad Al-Islamiyyah Bandung",
     email: "rayhan.ahmad@smp.belajar.sch.id",
     noHp: "0812-3456-7890",
-    avatar: "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22150%22%20height%3D%22150%22%20viewBox%3D%220%200%20150%20150%22%3E%3Crect%20width%3D%22150%22%20height%3D%22150%22%20rx%3D%2275%22%20fill%3D%22%2316A34A%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2254%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2256%22%20font-weight%3D%22700%22%3EAM%3C%2Ftext%3E%3C%2Fsvg%3E",
+    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
     streakHari: 5,
     targetHarianPersen: 75,
     targetHarianTeks: "3 dari 4 materi selesai",
@@ -96,12 +95,12 @@ const initialData = {
       progress: 68,
       soalKey: "kuisIpaKelas9",
       babList: [
-        { no: 1, judul: "Sistem Reproduksi & Pewarisan Sifat", durasi: "16 Menit Baca", selesai: true, modulId: "ipa-bab-1" },
-        { no: 2, judul: "Sistem Peredaran Darah & Ekskresi", durasi: "18 Menit Baca", selesai: false, aktif: true, modulId: "ipa-bab-2" },
-        { no: 3, judul: "Listrik Dinamis dalam Kehidupan Sehari-hari", durasi: "20 Menit Baca", selesai: false, modulId: "ipa-bab-3" },
-        { no: 4, judul: "Kemagnetan & Pemanfaatannya dalam Teknologi", durasi: "16 Menit Baca", selesai: false, modulId: "ipa-bab-4" },
-        { no: 5, judul: "Partikel Materi: Atom, Ion, & Molekul", durasi: "15 Menit Baca", selesai: false, modulId: "ipa-bab-5" },
-        { no: 6, judul: "Bioteknologi Pangan Ramah Lingkungan", durasi: "15 Menit Baca", selesai: false, modulId: "ipa-bab-6" }
+        { no: 1, judul: "Sistem Reproduksi & Pewarisan Sifat", durasi: "45m", selesai: true },
+        { no: 2, judul: "Sistem Peredaran Darah & Ekskresi", durasi: "50m", selesai: false, aktif: true },
+        { no: 3, judul: "Listrik Dinamis dalam Kehidupan Sehari-hari", durasi: "55m", selesai: false },
+        { no: 4, judul: "Kemagnetan & Pemanfaatannya dalam Teknologi", durasi: "50m", selesai: false },
+        { no: 5, judul: "Partikel Materi: Atom, Ion, & Molekul", durasi: "40m", selesai: false },
+        { no: 6, judul: "Bioteknologi Pangan Ramah Lingkungan", durasi: "45m", selesai: false }
       ]
     },
     {
@@ -115,11 +114,11 @@ const initialData = {
       progress: 60,
       soalKey: "kuisIpsKelas9",
       babList: [
-        { no: 1, judul: "Interaksi Antarruang Benua Asia & Benua Lain", durasi: "16 Menit Baca", selesai: true, modulId: "ips-bab-1" },
-        { no: 2, judul: "Perubahan Sosial Budaya & Globalisasi", durasi: "16 Menit Baca", selesai: true, modulId: "ips-bab-2" },
-        { no: 3, judul: "Ketergantungan Antarruang & Pengaruhnya pada Ekonomi", durasi: "18 Menit Baca", selesai: false, aktif: true, modulId: "ips-bab-3" },
-        { no: 4, judul: "Masa Kemerdekaan hingga Masa Reformasi", durasi: "20 Menit Baca", selesai: false, modulId: "ips-bab-4" },
-        { no: 5, judul: "Lembaga Sosial & Pelestarian Sumber Daya Alam", durasi: "15 Menit Baca", selesai: false, modulId: "ips-bab-5" }
+        { no: 1, judul: "Interaksi Antarruang Benua Asia & Benua Lain", durasi: "40m", selesai: true },
+        { no: 2, judul: "Perubahan Sosial Budaya & Globalisasi", durasi: "45m", selesai: true },
+        { no: 3, judul: "Ketergantungan Antarruang & Pengaruhnya pada Ekonomi", durasi: "50m", selesai: false, aktif: true },
+        { no: 4, judul: "Masa Kemerdekaan hingga Masa Reformasi", durasi: "55m", selesai: false },
+        { no: 5, judul: "Lembaga Sosial & Pelestarian Sumber Daya Alam", durasi: "40m", selesai: false }
       ]
     },
     {
@@ -228,74 +227,6 @@ const initialData = {
         { no: 3, judul: "Carita Pondok (Carpon) Pangalaman", durasi: "45m", selesai: false, aktif: true },
         { no: 4, judul: "Pakeman Basa: Babasan & Paribasa", durasi: "40m", selesai: false },
         { no: 5, judul: "Paguneman & Naskah Drama Basa Sunda", durasi: "45m", selesai: false }
-      ]
-    },
-    {
-      id: "ppkn",
-      nama: "P. Pancasila",
-      subnama: "Pendidikan Pancasila & Kewarganegaraan",
-      icon: "🇮🇩",
-      warna: "#DC2626",
-      warnaBg: "#FEF2F2",
-      totalBab: 4,
-      progress: 75,
-      soalKey: "kuisIpsKelas9",
-      babList: [
-        { no: 1, judul: "Dinamika Perwujudan Pancasila sebagai Dasar Negara", durasi: "15 Menit Baca", selesai: true },
-        { no: 2, judul: "Pembukaan UUD Negara Republik Indonesia Tahun 1945", durasi: "15 Menit Baca", selesai: true },
-        { no: 3, judul: "Kedaulatan Negara Kesatuan Republik Indonesia", durasi: "16 Menit Baca", selesai: true },
-        { no: 4, judul: "Keberagaman Masyarakat Indonesia dalam Bingkai Bhinneka", durasi: "15 Menit Baca", selesai: false, aktif: true }
-      ]
-    },
-    {
-      id: "pjok",
-      nama: "PJOK",
-      subnama: "Pendidikan Jasmani, Olahraga, & Kesehatan",
-      icon: "🏃",
-      warna: "#EA580C",
-      warnaBg: "#FFF7ED",
-      totalBab: 4,
-      progress: 75,
-      soalKey: "kuisIpaKelas9",
-      babList: [
-        { no: 1, judul: "Permainan Bola Besar & Bola Kecil", durasi: "15 Menit Baca", selesai: true },
-        { no: 2, judul: "Atletik: Lari Jarak Pendek & Lompat Jauh", durasi: "15 Menit Baca", selesai: true },
-        { no: 3, judul: "Kebugaran Jasmani & Latihan Daya Tahan", durasi: "15 Menit Baca", selesai: true },
-        { no: 4, judul: "Pencegahan Pergaulan Bebas & P3K", durasi: "15 Menit Baca", selesai: false, aktif: true }
-      ]
-    },
-    {
-      id: "informatika",
-      nama: "Informatika",
-      subnama: "Berpikir Komputasional & Algoritma",
-      icon: "💻",
-      warna: "#0284C7",
-      warnaBg: "#F0F9FF",
-      totalBab: 4,
-      progress: 75,
-      soalKey: "kuisMatematikaKelas9",
-      babList: [
-        { no: 1, judul: "Berpikir Komputasional & Struktur Data", durasi: "15 Menit Baca", selesai: true },
-        { no: 2, judul: "Teknologi Informasi & Integrasi Aplikasi Perkantoran", durasi: "15 Menit Baca", selesai: true },
-        { no: 3, judul: "Algoritma & Pemrograman Blok Sederhana", durasi: "18 Menit Baca", selesai: true },
-        { no: 4, judul: "Dampak Sosial Informatika & Keamanan Digital", durasi: "15 Menit Baca", selesai: false, aktif: true }
-      ]
-    },
-    {
-      id: "alquran",
-      nama: "Al-Qur'an",
-      subnama: "Tahsin, Tahfidz, & Ilmu Tajwid",
-      icon: "📖",
-      warna: "#15803D",
-      warnaBg: "#F0FDF4",
-      totalBab: 4,
-      progress: 75,
-      soalKey: "kuisPaiKelas9",
-      babList: [
-        { no: 1, judul: "Hukum Bacaan Mad & Waqaf", durasi: "15 Menit Baca", selesai: true },
-        { no: 2, judul: "Tahfidz Juz 30 & Surat Pilihan", durasi: "20 Menit Baca", selesai: true },
-        { no: 3, judul: "Makharijul Huruf & Sifatul Huruf", durasi: "15 Menit Baca", selesai: true },
-        { no: 4, judul: "Tadabbur Ayat-Ayat Pilihan Kelas IX", durasi: "15 Menit Baca", selesai: false, aktif: true }
       ]
     }
   ],
@@ -435,67 +366,48 @@ const initialData = {
     }
   ],
 
-  // Jadwal Mapel Mingguan Kelas 9B (Triwulan I - TP 2026-2027)
+  // Jadwal Mapel Mingguan Kelas 9B Sesuai Tabel Resmi
   jadwal: {
     Senin: [
-      { id: "j-sen-1", jam: "07.00 - 07.20", mapel: "Fresh Morning & Shalat Duha", ruang: "Masjid / Kelas 9B", guru: "Pembiasaan Pagi", icon: "🌅" },
-      { id: "j-sen-2", jam: "07.20 - 08.00", mapel: "Upacara", ruang: "Lapangan Upacara", guru: "Pembina Upacara", icon: "🇮🇩" },
-      { id: "j-sen-3", jam: "08.00 - 08.40", mapel: "MM / Wali Kelas", ruang: "Ruang Kelas 9B", guru: "Wali Kelas 9B", icon: "📋" },
-      { id: "j-sen-4", jam: "08.40 - 10.00", mapel: "Al-Qur'an", ruang: "Ruang Kelas 9B", guru: "Ustadz H. Ahmad, Lc", icon: "📖" },
-      { id: "j-sen-5", jam: "10.00 - 10.15", mapel: "Istirahat", ruang: "Area Sekolah", guru: "Istirahat Pagi", icon: "🥪" },
-      { id: "j-sen-6", jam: "10.15 - 11.35", mapel: "Matematika", ruang: "Ruang Kelas 9B", guru: "Budi Santoso, S.Pd", icon: "📐" },
-      { id: "j-sen-7", jam: "11.35 - 12.30", mapel: "Istirahat / Shalat Dzuhur", ruang: "Masjid Sekolah", guru: "Pembiasaan Ibadah", icon: "🕌" },
-      { id: "j-sen-8", jam: "12.30 - 13.50", mapel: "IPA", ruang: "Laboratorium IPA / Kelas 9B", guru: "Dra. Siti Rahmah, M.Pd", icon: "🔬" },
-      { id: "j-sen-9", jam: "13.50 - 15.10", mapel: "Al-Qur'an", ruang: "Ruang Kelas 9B", guru: "Ustadz H. Ahmad, Lc", icon: "📖" },
-      { id: "j-sen-10", jam: "15.10 - 15.30", mapel: "Shalat Ashar", ruang: "Masjid Sekolah", guru: "Pembiasaan Ibadah", icon: "🕌" }
+      { id: "j-sen-1", jam: "11.00 - 11.35", mapel: "Al-Qur'an", ruang: "Ruang Kelas 9B", guru: "Ustadz H. Ahmad, Lc", icon: "📖", aktif: false },
+      { id: "j-sen-2", jam: "11.35 - 12.30", mapel: "Istirahat & Sholat Dzuhur", ruang: "Masjid Sekolah", guru: "Pembiasaan Ibadah", icon: "🕌", aktif: false },
+      { id: "j-sen-3", jam: "12.30 - 13.50", mapel: "IPA", ruang: "Laboratorium IPA / Kelas 9B", guru: "Dra. Siti Rahmah, M.Pd", icon: "🔬", aktif: true },
+      { id: "j-sen-4", jam: "13.50 - 14.30", mapel: "P. Pancasila", ruang: "Ruang Kelas 9B", guru: "Drs. Hendro Wibowo", icon: "🇮🇩", aktif: false },
+      { id: "j-sen-5", jam: "14.30 - 15.10", mapel: "B Sunda", ruang: "Ruang Kelas 9B", guru: "Dra. Yuyun Rohanah", icon: "🎭", aktif: false },
+      { id: "j-sen-6", jam: "15.10 - 15.30", mapel: "Sholat Ashar & Persiapan Pulang", ruang: "Masjid Sekolah", guru: "Pembiasaan Ibadah", icon: "🕌", aktif: false }
     ],
     Selasa: [
-      { id: "j-sel-1", jam: "07.00 - 07.20", mapel: "Fresh Morning & Shalat Duha", ruang: "Masjid / Kelas 9B", guru: "Pembiasaan Pagi", icon: "🌅" },
-      { id: "j-sel-2", jam: "07.20 - 08.40", mapel: "PAIBP", ruang: "Ruang Kelas 9B", guru: "H. Abdul Somad, M.Pd.I", icon: "🕌" },
-      { id: "j-sel-3", jam: "08.40 - 10.00", mapel: "Al-Qur'an", ruang: "Ruang Kelas 9B", guru: "Ustadz H. Ahmad, Lc", icon: "📖" },
-      { id: "j-sel-4", jam: "10.00 - 10.15", mapel: "Istirahat", ruang: "Area Sekolah", guru: "Istirahat Pagi", icon: "🥪" },
-      { id: "j-sel-5", jam: "10.15 - 11.35", mapel: "B Inggris", ruang: "Ruang Kelas 9B", guru: "Sarah Wijaya, M.Hum", icon: "🌏" },
-      { id: "j-sel-6", jam: "11.35 - 12.30", mapel: "Istirahat / Shalat Dzuhur", ruang: "Masjid Sekolah", guru: "Pembiasaan Ibadah", icon: "🕌" },
-      { id: "j-sel-7", jam: "12.30 - 13.10", mapel: "BK", ruang: "Ruang BK / Kelas 9B", guru: "Rina Kusuma, S.Psi", icon: "🤝" },
-      { id: "j-sel-8", jam: "13.10 - 13.50", mapel: "CIB", ruang: "Ruang Kelas 9B", guru: "Tim Pembina Karakter 9B", icon: "🌱" },
-      { id: "j-sel-9", jam: "13.50 - 15.10", mapel: "PANAHAN", ruang: "Lapangan Panahan", guru: "Pelatih Panahan", icon: "🏹" },
-      { id: "j-sel-10", jam: "15.10 - 15.30", mapel: "Shalat Ashar", ruang: "Masjid Sekolah", guru: "Pembiasaan Ibadah", icon: "🕌" }
+      { id: "j-sel-1", jam: "11.00 - 11.35", mapel: "Al-Qur'an", ruang: "Ruang Kelas 9B", guru: "Ustadz H. Ahmad, Lc", icon: "📖", aktif: false },
+      { id: "j-sel-2", jam: "11.35 - 12.30", mapel: "Istirahat & Sholat Dzuhur", ruang: "Masjid Sekolah", guru: "Pembiasaan Ibadah", icon: "🕌", aktif: false },
+      { id: "j-sel-3", jam: "12.30 - 13.50", mapel: "PAIBP", ruang: "Ruang Kelas 9B", guru: "H. Abdul Somad, M.Pd.I", icon: "🕌", aktif: false },
+      { id: "j-sel-4", jam: "13.50 - 14.30", mapel: "BK (Bimbingan Konseling)", ruang: "Ruang BK / Kelas 9B", guru: "Rina Kusuma, S.Psi", icon: "🤝", aktif: false },
+      { id: "j-sel-5", jam: "14.30 - 15.10", mapel: "CIB", ruang: "Ruang Kelas 9B", guru: "Tim Pembina Karakter 9B", icon: "🌱", aktif: false },
+      { id: "j-sel-6", jam: "15.10 - 15.30", mapel: "Sholat Ashar & Persiapan Pulang", ruang: "Masjid Sekolah", guru: "Pembiasaan Ibadah", icon: "🕌", aktif: false }
     ],
     Rabu: [
-      { id: "j-rab-1", jam: "07.00 - 07.20", mapel: "Fresh Morning & Shalat Duha", ruang: "Masjid / Kelas 9B", guru: "Pembiasaan Pagi", icon: "🌅" },
-      { id: "j-rab-2", jam: "07.20 - 08.40", mapel: "B. Indonesia", ruang: "Ruang Kelas 9B", guru: "Ratna Sari, M.Pd", icon: "📚" },
-      { id: "j-rab-3", jam: "08.40 - 10.00", mapel: "Al-Qur'an", ruang: "Ruang Kelas 9B", guru: "Ustadz H. Ahmad, Lc", icon: "📖" },
-      { id: "j-rab-4", jam: "10.00 - 10.15", mapel: "Istirahat", ruang: "Area Sekolah", guru: "Istirahat Pagi", icon: "🥪" },
-      { id: "j-rab-5", jam: "10.15 - 11.35", mapel: "B Inggris", ruang: "Ruang Kelas 9B", guru: "Sarah Wijaya, M.Hum", icon: "🌏" },
-      { id: "j-rab-6", jam: "11.35 - 12.30", mapel: "Istirahat / Shalat Dzuhur", ruang: "Masjid Sekolah", guru: "Pembiasaan Ibadah", icon: "🕌" },
-      { id: "j-rab-7", jam: "12.30 - 13.50", mapel: "IPA", ruang: "Laboratorium IPA / Kelas 9B", guru: "Dra. Siti Rahmah, M.Pd", icon: "🔬" },
-      { id: "j-rab-8", jam: "13.50 - 15.10", mapel: "Al-Qur'an", ruang: "Ruang Kelas 9B", guru: "Ustadz H. Ahmad, Lc", icon: "📖" },
-      { id: "j-rab-9", jam: "15.10 - 15.30", mapel: "Shalat Ashar", ruang: "Masjid Sekolah", guru: "Pembiasaan Ibadah", icon: "🕌" }
+      { id: "j-rab-1", jam: "11.00 - 11.35", mapel: "Al-Qur'an", ruang: "Ruang Kelas 9B", guru: "Ustadz H. Ahmad, Lc", icon: "📖", aktif: false },
+      { id: "j-rab-2", jam: "11.35 - 12.30", mapel: "Istirahat & Sholat Dzuhur", ruang: "Masjid Sekolah", guru: "Pembiasaan Ibadah", icon: "🕌", aktif: false },
+      { id: "j-rab-3", jam: "12.30 - 13.50", mapel: "B Inggris", ruang: "Ruang Kelas 9B", guru: "Sarah Wijaya, M.Hum", icon: "🌏", aktif: false },
+      { id: "j-rab-4", jam: "13.50 - 15.10", mapel: "IPS", ruang: "Ruang Kelas 9B", guru: "Drs. M. Ridwan", icon: "🌍", aktif: false },
+      { id: "j-rab-5", jam: "15.10 - 15.30", mapel: "Sholat Ashar & Persiapan Pulang", ruang: "Masjid Sekolah", guru: "Pembiasaan Ibadah", icon: "🕌", aktif: false }
     ],
     Kamis: [
-      { id: "j-kam-1", jam: "07.00 - 07.20", mapel: "Fresh Morning & Shalat Duha", ruang: "Masjid / Kelas 9B", guru: "Pembiasaan Pagi", icon: "🌅" },
-      { id: "j-kam-2", jam: "07.20 - 08.40", mapel: "B. Arab", ruang: "Ruang Kelas 9B", guru: "Ustadz Faisal, Lc, M.Ag", icon: "📜" },
-      { id: "j-kam-3", jam: "08.40 - 10.00", mapel: "Al-Qur'an", ruang: "Ruang Kelas 9B", guru: "Ustadz H. Ahmad, Lc", icon: "📖" },
-      { id: "j-kam-4", jam: "10.00 - 10.15", mapel: "Istirahat", ruang: "Area Sekolah", guru: "Istirahat Pagi", icon: "🥪" },
-      { id: "j-kam-5", jam: "10.15 - 11.35", mapel: "B. Indonesia", ruang: "Ruang Kelas 9B", guru: "Ratna Sari, M.Pd", icon: "📚" },
-      { id: "j-kam-6", jam: "11.35 - 12.30", mapel: "Istirahat / Shalat Dzuhur", ruang: "Masjid Sekolah", guru: "Pembiasaan Ibadah", icon: "🕌" },
-      { id: "j-kam-7", jam: "12.30 - 13.50", mapel: "Matematika", ruang: "Ruang Kelas 9B", guru: "Budi Santoso, S.Pd", icon: "📐" },
-      { id: "j-kam-8", jam: "13.50 - 14.30", mapel: "PAIBP", ruang: "Ruang Kelas 9B", guru: "H. Abdul Somad, M.Pd.I", icon: "🕌" },
-      { id: "j-kam-9", jam: "14.30 - 15.10", mapel: "Pramuka", ruang: "Lapangan Sekolah", guru: "Pembina Pramuka", icon: "⚜️" },
-      { id: "j-kam-10", jam: "15.10 - 15.30", mapel: "Shalat Ashar", ruang: "Masjid Sekolah", guru: "Pembiasaan Ibadah", icon: "🕌" },
-      { id: "j-kam-11", jam: "15.30 - 16.10", mapel: "Pramuka", ruang: "Lapangan Sekolah", guru: "Pembina Pramuka", icon: "⚜️" }
+      { id: "j-kam-1", jam: "11.00 - 11.35", mapel: "Al-Qur'an", ruang: "Ruang Kelas 9B", guru: "Ustadz H. Ahmad, Lc", icon: "📖", aktif: false },
+      { id: "j-kam-2", jam: "11.35 - 12.30", mapel: "Istirahat & Sholat Dzuhur", ruang: "Masjid Sekolah", guru: "Pembiasaan Ibadah", icon: "🕌", aktif: false },
+      { id: "j-kam-3", jam: "12.30 - 13.50", mapel: "Matematika", ruang: "Ruang Kelas 9B", guru: "Budi Santoso, S.Pd", icon: "📐", aktif: false },
+      { id: "j-kam-4", jam: "13.50 - 15.10", mapel: "B. Indonesia", ruang: "Ruang Kelas 9B", guru: "Ratna Sari, M.Pd", icon: "📚", aktif: false },
+      { id: "j-kam-5", jam: "15.10 - 15.30", mapel: "Sholat Ashar & Persiapan Pulang", ruang: "Masjid Sekolah", guru: "Pembiasaan Ibadah", icon: "🕌", aktif: false }
     ],
     Jumat: [
-      { id: "j-jum-1", jam: "07.00 - 07.20", mapel: "Fresh Morning & Shalat Duha", ruang: "Masjid / Kelas 9B", guru: "Pembiasaan Pagi", icon: "🌅" },
-      { id: "j-jum-2", jam: "07.20 - 08.40", mapel: "PJOK", ruang: "Lapangan Olahraga", guru: "Bambang Pamungkas, S.Pd", icon: "🏃" },
-      { id: "j-jum-3", jam: "08.40 - 10.00", mapel: "Al-Qur'an", ruang: "Ruang Kelas 9B", guru: "Ustadz H. Ahmad, Lc", icon: "📖" },
-      { id: "j-jum-4", jam: "10.00 - 10.15", mapel: "Istirahat", ruang: "Area Sekolah", guru: "Istirahat Pagi", icon: "🥪" },
-      { id: "j-jum-5", jam: "10.15 - 11.35", mapel: "Informatika", ruang: "Laboratorium Komputer", guru: "Fajar Nugraha, S.Kom", icon: "💻" },
-      { id: "j-jum-6", jam: "11.35 - 12.30", mapel: "Istirahat / Shalat Jumat", ruang: "Masjid Sekolah", guru: "Pembiasaan Ibadah", icon: "🕌" },
-      { id: "j-jum-7", jam: "12.30 - 13.10", mapel: "Keputraan", ruang: "Masjid / Kelas 9B", guru: "Pembina Keputraan", icon: "🌙" },
-      { id: "j-jum-8", jam: "13.10 - 13.50", mapel: "MM / Wali Kelas", ruang: "Ruang Kelas 9B", guru: "Wali Kelas 9B", icon: "📋" },
-      { id: "j-jum-9", jam: "13.50 - 15.10", mapel: "Al-Qur'an", ruang: "Ruang Kelas 9B", guru: "Ustadz H. Ahmad, Lc", icon: "📖" },
-      { id: "j-jum-10", jam: "15.10 - 15.30", mapel: "Shalat Ashar", ruang: "Masjid Sekolah", guru: "Pembiasaan Ibadah", icon: "🕌" }
+      { id: "j-jum-1", jam: "07.00 - 07.20", mapel: "Pembiasaan Pagi / Apel", ruang: "Lapangan Upacara 9B", guru: "Wali Kelas 9B", icon: "🏫", aktif: false },
+      { id: "j-jum-2", jam: "07.20 - 08.40", mapel: "PJOK", ruang: "Lapangan Olahraga", guru: "Bambang Pamungkas, S.Pd", icon: "🏃", aktif: false },
+      { id: "j-jum-3", jam: "08.40 - 09.35", mapel: "Al-Qur'an", ruang: "Ruang Kelas 9B", guru: "Ustadz H. Ahmad, Lc", icon: "📖", aktif: false },
+      { id: "j-jum-4", jam: "09.35 - 10.15", mapel: "Istirahat Pagi & Dhuha", ruang: "Kantin / Masjid Sekolah", guru: "Istirahat", icon: "🥪", aktif: false },
+      { id: "j-jum-5", jam: "10.15 - 11.35", mapel: "Informatika", ruang: "Laboratorium Komputer", guru: "Fajar Nugraha, S.Kom", icon: "💻", aktif: false },
+      { id: "j-jum-6", jam: "11.35 - 12.30", mapel: "Sholat Jumat Berjamaah", ruang: "Masjid Utama Sekolah", guru: "Dewan Kemakmuran Masjid", icon: "🕌", aktif: false },
+      { id: "j-jum-7", jam: "12.30 - 13.50", mapel: "IPA", ruang: "Laboratorium IPA / Kelas 9B", guru: "Dra. Siti Rahmah, M.Pd", icon: "🔬", aktif: false },
+      { id: "j-jum-8", jam: "13.50 - 15.10", mapel: "B Arab", ruang: "Ruang Kelas 9B", guru: "Ustadz Faisal, Lc, M.Ag", icon: "📜", aktif: false },
+      { id: "j-jum-9", jam: "15.10 - 15.30", mapel: "Doa Penutup & Pulang", ruang: "Ruang Kelas 9B", guru: "Wali Kelas 9B", icon: "🏫", aktif: false }
     ]
   },
 
@@ -1837,817 +1749,6 @@ const initialData = {
         }
       ]
     }
-  ],
-
-  // ==========================================================================
-  // MODUL PEMBELAJARAN IPA KELAS 9 SMP (KURIKULUM MERDEKA / FASE D)
-  // Berisi 6 Bab Lengkap: Biologi, Fisika, & Kimia Terpadu
-  // ==========================================================================
-  modulIpaKelas9: [
-    {
-      id: "ipa-bab-1",
-      no: 1,
-      judul: "Sistem Reproduksi & Pewarisan Sifat",
-      mapel: "IPA",
-      kelas: "Kelas IX SMP",
-      kurikulum: "Kurikulum Merdeka / Fase D",
-      waktuBaca: "16 Menit Baca",
-      totalHalaman: 3,
-      capaian: [
-        "Membedakan pembelahan sel secara Mitosis dan Meiosis beserta fungsi biologisnya.",
-        "Memahami struktur organ reproduksi manusia serta proses fertilisasi.",
-        "Menganalisis Hukum Mendel I dan II dalam persilangan monohibrid dan dihibrid."
-      ],
-      petaKonsep: "Pembelahan Sel (Mitosis & Meiosis) ➔ Sistem Reproduksi Manusia ➔ DNA & Kromosom ➔ Hukum Mendel",
-      materiHtml: `
-        <div class="module-section-card">
-          <div class="module-badge-topic">Bagian 1: Pembelahan Sel</div>
-          <p class="module-lead-text">
-            Sel tubuh dan sel kelamin memperbanyak diri melalui dua jenis pembelahan utama:
-          </p>
-          <div class="formula-box">
-            <div class="formula-title">Perbandingan Mitosis vs Meiosis:</div>
-            <div class="formula-item">• Mitosis: Terjadi pada sel tubuh (somatis), menghasilkan 2 sel anakan identik (diploid / 2n), berfungsi untuk pertumbuhan dan perbaikan jaringan.</div>
-            <div class="formula-item">• Meiosis: Terjadi pada sel kelamin (gamet), menghasilkan 4 sel anakan berbeda (haploid / n), berfungsi menjaga jumlah kromosom keturunan tetap konstan.</div>
-          </div>
-          <div class="tips-box">
-            <strong>💡 Urutan Fase Pembelahan (PMAT):</strong><br>
-            <strong>P</strong>rofase ➔ <strong>M</strong>etafase (kromosom di bidang ekuator/tengah) ➔ <strong>A</strong>nafase (ditarik ke kutub) ➔ <strong>T</strong>elofase (terbentuk 2 inti sel baru).
-          </div>
-        </div>
-
-        <div class="module-section-card">
-          <div class="module-badge-topic">Bagian 2: Pewarisan Sifat (Hukum Mendel)</div>
-          <p class="module-lead-text">
-            Sifat makhluk hidup dikendalikan oleh gen di dalam DNA/kromosom. Gen dominan ditulis huruf kapital (misal <strong>M</strong> = merah), sedangkan gen resesif huruf kecil (<strong>m</strong> = putih).
-          </p>
-          <div class="formula-box">
-            <div class="formula-title">Rasio Fenotipe Persilangan F₂ (Sesama Heterozigot):</div>
-            <div class="formula-item">• Monohibrid Dominan Penuh (Mm × Mm): 3 : 1 (3 Dominan : 1 Resesif)</div>
-            <div class="formula-item">• Monohibrid Intermediet (Mm × Mm): 1 : 2 : 1 (Merah : Merah Muda : Putih)</div>
-            <div class="formula-item">• Dihibrid 2 Sifat Beda (BbKk × BbKk): 9 : 3 : 3 : 1</div>
-          </div>
-        </div>
-      `,
-      contohSoal: [
-        {
-          no: 1,
-          judul: "Persilangan Monohibrid Dominan Penuh",
-          soal: "Tanaman berbunga merah homozigot (MM) disilangkan dengan tanaman berbunga putih (mm). Jika F₁ disilangkan sesamanya dan menghasilkan 120 tanaman F₂, berapakah perkiraan jumlah tanaman berbunga merah?",
-          diketahui: "P₁: MM (merah) × mm (putih). Total keturunan F₂ = 120 tanaman.",
-          ditanya: "Jumlah tanaman F₂ berbunga merah",
-          pembahasan: `
-            1. P₁: MM × mm ➔ F₁ = 100% Mm (Merah, karena M dominan).<br>
-            2. P₂: Mm × Mm ➔ F₂ menghasilkan genotipe: MM, Mm, Mm, mm.<br>
-            3. Rasio fenotipe F₂ = 3 Merah (MM, 2Mm) : 1 Putih (mm).<br>
-            4. Jumlah bunga merah = (3 / 4) × 120 = <strong>90 tanaman</strong>.
-          `,
-          hasil: "90 tanaman berbunga merah"
-        }
-      ],
-      cekPemahaman: [
-        {
-          id: "cp-ipa-1",
-          pertanyaan: "Pembelahan sel yang menghasilkan 4 sel anakan dengan jumlah kromosom setengah dari sel induk (haploid/n) adalah ...",
-          opsi: [
-            { label: "A", teks: "Mitosis pada sel kulit" },
-            { label: "B", teks: "Meiosis pada pembentukan sel gamet" },
-            { label: "C", teks: "Amitosis pada bakteri" },
-            { label: "D", teks: "Regenerasi sel otot" }
-          ],
-          kunci: "B",
-          penjelasan: "Meiosis terjadi pada organ reproduksi untuk membentuk sel gamet (sperma/ovum) dengan jumlah kromosom haploid (n) dan menghasilkan 4 sel anakan."
-        }
-      ]
-    },
-    {
-      id: "ipa-bab-2",
-      no: 2,
-      judul: "Sistem Peredaran Darah & Ekskresi",
-      mapel: "IPA",
-      kelas: "Kelas IX SMP",
-      kurikulum: "Kurikulum Merdeka / Fase D",
-      waktuBaca: "18 Menit Baca",
-      totalHalaman: 3,
-      capaian: [
-        "Mengidentifikasi komponen darah (plasma, eritrosit, leukosit, trombosit) dan mekanisme transfusi golongan darah ABO.",
-        "Membedakan jalur peredaran darah kecil (pulmonalis) dan peredaran darah besar (sistemik).",
-        "Memahami fungsi 4 organ ekskresi manusia: Ginjal, Kulit, Paru-paru, dan Hati."
-      ],
-      petaKonsep: "Komponen & Golongan Darah ➔ Ruang Jantung & Pembuluh Darah ➔ Mekanisme Ekskresi (Ginjal/Nefron)",
-      materiHtml: `
-        <div class="module-section-card">
-          <div class="module-badge-topic">Bagian 1: Komponen & Golongan Darah</div>
-          <div class="formula-box">
-            <div class="formula-title">4 Komponen Utama Darah:</div>
-            <div class="formula-item">• Eritrosit (Sel Darah Merah): Mengikat O₂ menggunakan Hemoglobin (Hb).</div>
-            <div class="formula-item">• Leukosit (Sel Darah Putih): Melawan kuman/bakteri penyakit.</div>
-            <div class="formula-item">• Trombosit (Keping Darah): Membantu pembekuan darah saat luka.</div>
-            <div class="formula-item">• Plasma Darah: Cairan pengangkut sari makanan, hormon, dan sisa metabolisme.</div>
-          </div>
-          <div class="tips-box">
-            <strong>💡 Transfusi Darah ABO:</strong><br>
-            • Golongan <strong>O</strong> = <em>Donor Universal</em> (tidak punya aglutinogen A/B).<br>
-            • Golongan <strong>AB</strong> = <em>Resipien Universal</em> (tidak punya antibodi anti-A/anti-B).
-          </div>
-        </div>
-
-        <div class="module-section-card">
-          <div class="module-badge-topic">Bagian 2: Jantung & Pembuluh Darah</div>
-          <div class="formula-box">
-            <div class="formula-title">Aliran Peredaran Darah Ganda:</div>
-            <div class="formula-item">• Peredaran Darah Kecil: Bilik Kanan ➔ Paru-paru ➔ Serambi Kiri (tukar CO₂ menjadi O₂).</div>
-            <div class="formula-item">• Peredaran Darah Besar: Bilik Kiri ➔ Seluruh Tubuh ➔ Serambi Kanan (edarkan O₂).</div>
-          </div>
-        </div>
-
-        <div class="module-section-card">
-          <div class="module-badge-topic">Bagian 3: Sistem Ekskresi (Ginjal)</div>
-          <p class="module-lead-text">
-            Ginjal menyaring darah melalui jutaan unit fungsional bernama <strong>nefron</strong> dalam 3 tahap berurutan:
-          </p>
-          <div class="formula-box">
-            <div class="formula-title">3 Tahap Pembentukan Urine:</div>
-            <div class="formula-item">1. Filtrasi (Glomerulus): Menyaring darah ➔ menghasilkan Urine Primer.</div>
-            <div class="formula-item">2. Reabsorpsi (Tubulus Kontortus Proksimal): Menyerap kembali zat berguna (glukosa, asam amino) ➔ Urine Sekunder.</div>
-            <div class="formula-item">3. Augmentasi (Tubulus Kontortus Distal): Menambah zat sisa (urea, ion) ➔ Urine Sesungguhnya.</div>
-          </div>
-        </div>
-      `,
-      contohSoal: [
-        {
-          no: 1,
-          judul: "Analisis Gangguan pada Nefron Ginjal",
-          soal: "Hasil uji laboratorium urine seorang pasien menunjukkan adanya kandungan glukosa (uji Benedict berwarna merah bata). Bagian nefron manakah yang mengalami gangguan?",
-          diketahui: "Urine mengandung glukosa (positif uji Benedict).",
-          ditanya: "Bagian nefron yang terganggu",
-          pembahasan: `
-            Pada kondisi normal, glukosa masih lolos pada tahap Filtrasi di glomerulus, lalu harus <strong>diserap kembali 100%</strong> pada tahap <strong>Reabsorpsi</strong> di Tubulus Kontortus Proksimal (TKP).<br>
-            Jika masih ada glukosa di urine akhir, berarti terjadi gangguan reabsorpsi di <strong>Tubulus Kontortus Proksimal</strong>.
-          `,
-          hasil: "Tubulus Kontortus Proksimal (tahap Reabsorpsi)"
-        }
-      ],
-      cekPemahaman: [
-        {
-          id: "cp-ipa-2",
-          pertanyaan: "Ruang jantung manusia yang bertugas memompa darah kaya oksigen (O₂) ke seluruh tubuh adalah ...",
-          opsi: [
-            { label: "A", teks: "Serambi Kanan" },
-            { label: "B", teks: "Bilik Kanan" },
-            { label: "C", teks: "Serambi Kiri" },
-            { label: "D", teks: "Bilik Kiri" }
-          ],
-          kunci: "D",
-          penjelasan: "Bilik Kiri memiliki dinding otot paling tebal karena harus memompa darah beroksigen ke seluruh tubuh melalui aorta."
-        }
-      ]
-    },
-    {
-      id: "ipa-bab-3",
-      no: 3,
-      judul: "Listrik Dinamis dalam Kehidupan Sehari-hari",
-      mapel: "IPA",
-      kelas: "Kelas IX SMP",
-      kurikulum: "Kurikulum Merdeka / Fase D",
-      waktuBaca: "20 Menit Baca",
-      totalHalaman: 3,
-      capaian: [
-        "Menghitung kuat arus listrik, beda potensial, dan hambatan menggunakan Hukum Ohm.",
-        "Menghitung hambatan pengganti pada rangkaian seri dan paralel.",
-        "Menghitung besar energi listrik, daya listrik, serta perkiraan biaya rekening listrik bulanan."
-      ],
-      petaKonsep: "Arus & Hukum Ohm (V = I·R) ➔ Rangkaian Seri & Paralel ➔ Daya & Energi Listrik (kWh)",
-      materiHtml: `
-        <div class="module-section-card">
-          <div class="module-badge-topic">Bagian 1: Kuat Arus & Hukum Ohm</div>
-          <div class="formula-box">
-            <div class="formula-title">Rumus Dasar Listrik Dinamis:</div>
-            <div class="formula-item">• Kuat Arus: I = Q / t  (Ampere)</div>
-            <div class="formula-item">• Hukum Ohm: V = I × R  (V = Volt, I = Ampere, R = Ohm/Ω)</div>
-            <div class="formula-item">• Hambatan Kawat: R = ρ × (L / A)</div>
-          </div>
-        </div>
-
-        <div class="module-section-card">
-          <div class="module-badge-topic">Bagian 2: Rangkaian Seri & Paralel</div>
-          <div class="formula-box">
-            <div class="formula-title">Hambatan Pengganti:</div>
-            <div class="formula-item">• Rangkaian Seri (arus sama): R_total = R₁ + R₂ + R₃</div>
-            <div class="formula-item">• Rangkaian Paralel (tegangan sama): 1 / R_total = (1 / R₁) + (1 / R₂) + (1 / R₃)</div>
-          </div>
-        </div>
-
-        <div class="module-section-card">
-          <div class="module-badge-topic">Bagian 3: Daya & Biaya Energi Listrik</div>
-          <div class="formula-box">
-            <div class="formula-title">Energi & Daya Listrik:</div>
-            <div class="formula-item">• Daya Listrik: P = V × I = I² × R = V² / R  (Watt)</div>
-            <div class="formula-item">• Energi Listrik: W = P × t  (Joule atau kWh)</div>
-            <div class="formula-item">• Konversi kWh: 1 kWh = 1.000 Watt × 1 jam</div>
-          </div>
-        </div>
-      `,
-      contohSoal: [
-        {
-          no: 1,
-          judul: "Menghitung Biaya Rekening Listrik Rumah",
-          soal: "Sebuah rumah menggunakan 4 lampu masing-masing 25 Watt yang menyala selama 10 jam setiap hari. Jika tarif listrik Rp 1.500 per kWh, berapa biaya pemakaian lampu tersebut selama 30 hari?",
-          diketahui: "4 lampu × 25 W = 100 W; t = 10 jam/hari; waktu = 30 hari; tarif = Rp 1.500/kWh",
-          ditanya: "Total biaya listrik selama 30 hari",
-          pembahasan: `
-            1. Daya total: P = 4 × 25 W = 100 Watt.<br>
-            2. Energi harian: W_hari = 100 W × 10 jam = 1.000 Wh = 1 kWh.<br>
-            3. Energi 30 hari: W_bulan = 1 kWh × 30 = 30 kWh.<br>
-            4. Biaya total: 30 kWh × Rp 1.500 = <strong>Rp 45.000</strong>.
-          `,
-          hasil: "Rp 45.000"
-        }
-      ],
-      cekPemahaman: [
-        {
-          id: "cp-ipa-3",
-          pertanyaan: "Dua buah resistor masing-masing bernilai 6 Ω dan 3 Ω dirangkai secara paralel. Hambatan penggantinya adalah ...",
-          opsi: [
-            { label: "A", teks: "9 Ω" },
-            { label: "B", teks: "4,5 Ω" },
-            { label: "C", teks: "2 Ω" },
-            { label: "D", teks: "1,5 Ω" }
-          ],
-          kunci: "C",
-          penjelasan: "1/R_p = 1/6 + 1/3 = 1/6 + 2/6 = 3/6. Maka R_p = 6 / 3 = 2 Ω."
-        }
-      ]
-    },
-    {
-      id: "ipa-bab-4",
-      no: 4,
-      judul: "Kemagnetan & Pemanfaatannya dalam Teknologi",
-      mapel: "IPA",
-      kelas: "Kelas IX SMP",
-      kurikulum: "Kurikulum Merdeka / Fase D",
-      waktuBaca: "16 Menit Baca",
-      totalHalaman: 3,
-      capaian: [
-        "Mengklasifikasikan bahan feromagnetik, paramagnetik, dan diamagnetik serta 3 cara membuat magnet.",
-        "Menghitung besar Gaya Lorentz (F = B · I · L) dan menentukan arahnya.",
-        "Menghitung tegangan, arus, dan jumlah lilitan pada transformator (trafo step-up & step-down)."
-      ],
-      petaKonsep: "Sifat Magnet ➔ Gaya Lorentz ➔ Induksi Elektromagnetik ➔ Transformator (Trafo)",
-      materiHtml: `
-        <div class="module-section-card">
-          <div class="module-badge-topic">Bagian 1: Sifat Bahan & Gaya Lorentz</div>
-          <div class="formula-box">
-            <div class="formula-title">Klasifikasi Bahan Magnetik:</div>
-            <div class="formula-item">• Feromagnetik (ditarik kuat): Besi, Baja, Nikel, Kobalt.</div>
-            <div class="formula-item">• Paramagnetik (ditarik lemah): Aluminium, Platina.</div>
-            <div class="formula-item">• Diamagnetik (ditolak lemah): Emas, Bismut, Seng.</div>
-          </div>
-          <div class="formula-box">
-            <div class="formula-title">Rumus Gaya Lorentz:</div>
-            <div class="formula-item">F = B × I × L  (F = Newton, B = Tesla, I = Ampere, L = meter)</div>
-          </div>
-        </div>
-
-        <div class="module-section-card">
-          <div class="module-badge-topic">Bagian 2: Transformator (Trafo)</div>
-          <p class="module-lead-text">
-            Trafo berfungsi menaikkan (<em>Step-Up</em>: V_s &gt; V_p, N_s &gt; N_p) atau menurunkan (<em>Step-Down</em>: V_s &lt; V_p, N_s &lt; N_p) tegangan listrik AC.
-          </p>
-          <div class="formula-box">
-            <div class="formula-title">Persamaan Trafo Ideal:</div>
-            <div class="formula-item">V_p / V_s = N_p / N_s = I_s / I_p</div>
-          </div>
-        </div>
-      `,
-      contohSoal: [
-        {
-          no: 1,
-          judul: "Menghitung Tegangan Sekunder Transformator",
-          soal: "Sebuah trafo ideal memiliki jumlah lilitan primer 500 lilitan dan lilitan sekunder 100 lilitan. Jika tegangan primer sebesar 220 Volt, berapakah tegangan keluarannya (sekunder)?",
-          diketahui: "N_p = 500, N_s = 100, V_p = 220 V",
-          ditanya: "Tegangan sekunder (V_s)",
-          pembahasan: `
-            V_p / V_s = N_p / N_s<br>
-            220 / V_s = 500 / 100<br>
-            220 / V_s = 5<br>
-            V_s = 220 / 5 = <strong>44 Volt</strong> (Trafo Step-Down).
-          `,
-          hasil: "44 Volt"
-        }
-      ],
-      cekPemahaman: [
-        {
-          id: "cp-ipa-4",
-          pertanyaan: "Kawat berarus listrik 2 A sepanjang 50 cm berada tegak lurus dalam medan magnet 4 Tesla. Besar Gaya Lorentz yang dialami kawat adalah ...",
-          opsi: [
-            { label: "A", teks: "4 Newton" },
-            { label: "B", teks: "8 Newton" },
-            { label: "C", teks: "40 Newton" },
-            { label: "D", teks: "400 Newton" }
-          ],
-          kunci: "A",
-          penjelasan: "Ubah panjang L = 50 cm = 0,5 m. Gaya Lorentz F = B × I × L = 4 × 2 × 0,5 = 4 Newton."
-        }
-      ]
-    },
-    {
-      id: "ipa-bab-5",
-      no: 5,
-      judul: "Partikel Materi: Atom, Ion, & Molekul",
-      mapel: "IPA",
-      kelas: "Kelas IX SMP",
-      kurikulum: "Kurikulum Merdeka / Fase D",
-      waktuBaca: "15 Menit Baca",
-      totalHalaman: 3,
-      capaian: [
-        "Mengidentifikasi partikel subatomik: Proton (+), Neutron (netral), dan Elektron (-).",
-        "Menghitung jumlah proton, elektron, dan neutron dari notasi atom (Nomor Atom Z dan Nomor Massa A).",
-        "Membedakan molekul unsur, molekul senyawa, kation (+), dan anion (-)."
-      ],
-      petaKonsep: "Subatomik (p, n, e) ➔ Notasi Atom ➔ Pembentukan Ion ➔ Molekul Unsur & Senyawa",
-      materiHtml: `
-        <div class="module-section-card">
-          <div class="module-badge-topic">Bagian 1: Partikel Penyusun Atom</div>
-          <div class="formula-box">
-            <div class="formula-title">Notasi Atom (ᴬ_Z X):</div>
-            <div class="formula-item">• Nomor Atom (Z) = Jumlah Proton = Jumlah Elektron (pada atom netral)</div>
-            <div class="formula-item">• Nomor Massa (A) = Jumlah Proton + Jumlah Neutron</div>
-            <div class="formula-item">• Jumlah Neutron = A - Z</div>
-          </div>
-          <div class="tips-box">
-            <strong>💡 Pembentukan Ion:</strong><br>
-            • <strong>Kation (Ion Positif)</strong>: Atom melepas elektron (contoh: Na⁺).<br>
-            • <strong>Anion (Ion Negatif)</strong>: Atom menangkap elektron (contoh: Cl⁻).
-          </div>
-        </div>
-
-        <div class="module-section-card">
-          <div class="module-badge-topic">Bagian 2: Molekul Unsur vs Senyawa</div>
-          <div class="formula-box">
-            <div class="formula-title">Perbedaan Jenis Molekul:</div>
-            <div class="formula-item">• Molekul Unsur: Gabungan atom-atom sejenis (contoh: O₂, H₂, N₂, O₃).</div>
-            <div class="formula-item">• Molekul Senyawa: Gabungan atom-atom berbeda jenis (contoh: H₂O, CO₂, NaCl).</div>
-          </div>
-        </div>
-      `,
-      contohSoal: [
-        {
-          no: 1,
-          judul: "Menghitung Partikel Subatomik",
-          soal: "Atom Natrium memiliki lambang ²³₁₁Na. Tentukan jumlah proton, elektron, dan neutron pada atom netral tersebut.",
-          diketahui: "Nomor Massa A = 23, Nomor Atom Z = 11",
-          ditanya: "Jumlah proton, elektron, neutron",
-          pembahasan: `
-            • Proton = Z = <strong>11</strong><br>
-            • Elektron (atom netral) = Z = <strong>11</strong><br>
-            • Neutron = A - Z = 23 - 11 = <strong>12</strong>.
-          `,
-          hasil: "Proton = 11, Elektron = 11, Neutron = 12"
-        }
-      ],
-      cekPemahaman: [
-        {
-          id: "cp-ipa-5",
-          pertanyaan: "Manakah di bawah ini yang termasuk contoh Molekul Unsur?",
-          opsi: [
-            { label: "A", teks: "H₂O (Air)" },
-            { label: "B", teks: "CO₂ (Karbon dioksida)" },
-            { label: "C", teks: "O₂ (Gas Oksigen)" },
-            { label: "D", teks: "NaCl (Garam Dapur)" }
-          ],
-          kunci: "C",
-          penjelasan: "O₂ tersusun dari dua atom sejenis (sama-sama atom Oksigen), sehingga disebut molekul unsur."
-        }
-      ]
-    },
-    {
-      id: "ipa-bab-6",
-      no: 6,
-      judul: "Bioteknologi Pangan Ramah Lingkungan",
-      mapel: "IPA",
-      kelas: "Kelas IX SMP",
-      kurikulum: "Kurikulum Merdeka / Fase D",
-      waktuBaca: "15 Menit Baca",
-      totalHalaman: 3,
-      capaian: [
-        "Membedakan bioteknologi konvensional (fermentasi mikroorganisme) dan bioteknologi modern (rekayasa genetika).",
-        "Mengidentifikasi mikroorganisme yang berperan dalam pembuatan tempe, tape, roti, yoghurt, dan kecap.",
-        "Menganalisis dampak positif serta risiko produk bioteknologi bagi kesehatan dan lingkungan."
-      ],
-      petaKonsep: "Bioteknologi Konvensional ➔ Mikroorganisme Pangan ➔ Bioteknologi Modern (GMO/Kultur Jaringan)",
-      materiHtml: `
-        <div class="module-section-card">
-          <div class="module-badge-topic">Bagian 1: Bioteknologi Konvensional</div>
-          <p class="module-lead-text">
-            Bioteknologi konvensional memanfaatkan mikroorganisme secara langsung melalui proses <strong>fermentasi</strong> tanpa rekayasa DNA.
-          </p>
-          <div class="formula-box">
-            <div class="formula-title">Mikroorganisme & Produk Pangan:</div>
-            <div class="formula-item">• Tempe: Jamur <em>Rhizopus oryzae</em> (bahan: kedelai)</div>
-            <div class="formula-item">• Tape & Roti: Jamur/Ragi <em>Saccharomyces cerevisiae</em> (fermentasi alkohol & CO₂)</div>
-            <div class="formula-item">• Yoghurt: Bakteri <em>Lactobacillus bulgaricus</em> (bahan: susu)</div>
-            <div class="formula-item">• Kecap: Jamur <em>Aspergillus wentii</em> (bahan: kedelai hitam)</div>
-            <div class="formula-item">• Nata de Coco: Bakteri <em>Acetobacter xylinum</em> (bahan: air kelapa)</div>
-          </div>
-        </div>
-
-        <div class="module-section-card">
-          <div class="module-badge-topic">Bagian 2: Bioteknologi Modern</div>
-          <div class="formula-box">
-            <div class="formula-title">Teknik Bioteknologi Modern:</div>
-            <div class="formula-item">• Rekayasa Genetika (DNA Rekombinan): Produksi insulin manusia oleh bakteri <em>E. coli</em> & tanaman transgenik tahan hama.</div>
-            <div class="formula-item">• Kultur Jaringan: Perbanyakan tanaman unggul secara cepat dalam media steril dari potongan sel (eksplan).</div>
-          </div>
-        </div>
-      `,
-      contohSoal: [
-        {
-          no: 1,
-          judul: "Peran Ragi dalam Pembuatan Roti",
-          soal: "Mengapa adonan roti yang diberi ragi (Saccharomyces cerevisiae) dan didiamkan dapat mengembang sebelum dipanggang?",
-          diketahui: "Adonan tepung + ragi Saccharomyces cerevisiae",
-          ditanya: "Penyebab adonan mengembang",
-          pembahasan: `
-            Ragi melakukan fermentasi glukosa secara anaerob dan menghasilkan gas <strong>karbon dioksida (CO₂)</strong> serta sedikit alkohol.<br>
-            Gas CO₂ yang terperangkap di dalam jaringan gluten adonan membuat adonan <strong>mengembang dan berpori</strong>.
-          `,
-          hasil: "Terbentuknya gas CO₂ hasil fermentasi ragi"
-        }
-      ],
-      cekPemahaman: [
-        {
-          id: "cp-ipa-6",
-          pertanyaan: "Mikroorganisme yang berperan dalam proses fermentasi kedelai menjadi tempe adalah ...",
-          opsi: [
-            { label: "A", teks: "Lactobacillus bulgaricus" },
-            { label: "B", teks: "Rhizopus oryzae" },
-            { label: "C", teks: "Aspergillus wentii" },
-            { label: "D", teks: "Acetobacter xylinum" }
-          ],
-          kunci: "B",
-          penjelasan: "Jamur Rhizopus oryzae membentuk benang hifa putih yang mengikat biji-biji kedelai menjadi tempe."
-        }
-      ]
-    }
-  ],
-
-  // ==========================================================================
-  // MODUL PEMBELAJARAN IPS KELAS 9 SMP (KURIKULUM MERDEKA / FASE D)
-  // Berisi 5 Bab Lengkap: Geografi, Sosiologi, Ekonomi, & Sejarah Terpadu
-  // ==========================================================================
-  modulIpsKelas9: [
-    {
-      id: "ips-bab-1",
-      no: 1,
-      judul: "Interaksi Antarruang Benua Asia & Benua Lain",
-      mapel: "IPS",
-      kelas: "Kelas IX SMP",
-      kurikulum: "Kurikulum Merdeka / Fase D",
-      waktuBaca: "16 Menit Baca",
-      totalHalaman: 3,
-      capaian: [
-        "Mengidentifikasi letak astronomis, geografis, serta luas benua-benua di dunia (Asia, Amerika, Eropa, Afrika, Australia).",
-        "Menganalisis kondisi alam dan dinamika penduduk di masing-masing benua.",
-        "Menjelaskan pengaruh perubahan dan interaksi ruang antarnegara terhadap kehidupan ekonomi, sosial, dan pendidikan."
-      ],
-      petaKonsep: "Letak & Luas 5 Benua ➔ Kondisi Alam & Iklim ➔ Dinamika Penduduk (HDI) ➔ Dampak Interaksi Antarruang",
-      materiHtml: `
-        <div class="module-section-card">
-          <div class="module-badge-topic">Bagian 1: Urutan Luas & Karakteristik Benua</div>
-          <p class="module-lead-text">
-            Permukaan bumi terdiri atas daratan luas yang disebut benua. Berikut urutan 5 benua berpenghuni dari yang terluas hingga terkecil:
-          </p>
-          <div class="formula-box">
-            <div class="formula-title">5 Benua Utama Dunia:</div>
-            <div class="formula-item">1. Asia (±44 juta km²): Benua terluas dan berpenduduk terbanyak di dunia (Cina, India, Indonesia).</div>
-            <div class="formula-item">2. Amerika (±42 juta km²): Membentang dari Kutub Utara hingga Selatan, dijuluki Benua Merah.</div>
-            <div class="formula-item">3. Afrika (±30 juta km²): Memiliki gurun terluas (Sahara) dan sungai terpanjang (Nil), dijuluki Benua Hitam.</div>
-            <div class="formula-item">4. Eropa (±10,3 juta km²): Menyatu secara daratan dengan Asia (Eurasia), dijuluki Benua Biru.</div>
-            <div class="formula-item">5. Australia (±8,9 juta km²): Benua terkecil sekaligus negara benua dengan fauna khas berkantung.</div>
-          </div>
-        </div>
-
-        <div class="module-section-card">
-          <div class="module-badge-topic">Bagian 2: Dinamika Penduduk & Interaksi Ruang</div>
-          <p class="module-lead-text">
-            Kualitas penduduk diukur melalui <strong>Indeks Pembangunan Manusia (IPM / HDI)</strong> yang mencakup 3 indikator utama:
-          </p>
-          <div class="formula-box">
-            <div class="formula-title">3 Indikator IPM (HDI):</div>
-            <div class="formula-item">• Kesehatan (Angka Harapan Hidup)</div>
-            <div class="formula-item">• Pendidikan (Rata-rata Lama Sekolah)</div>
-            <div class="formula-item">• Ekonomi (Pendapatan Per Kapita)</div>
-          </div>
-          <div class="tips-box">
-            <strong>💡 Pengaruh Interaksi Antarruang:</strong><br>
-            Interaksi antara desa dan kota atau antarnegara mendorong alih teknologi, pertukaran budaya, dan peningkatan perdagangan, tetapi juga memicu urbanisasi serta persaingan tenaga kerja.
-          </div>
-        </div>
-      `,
-      contohSoal: [
-        {
-          no: 1,
-          judul: "Karakteristik Letak & Julukan Benua",
-          soal: "Benua Eropa memiliki sebagian besar penduduk bermata biru dan secara historis menjadi pusat kerajaan-kerajaan besar. Meskipun luasnya lebih kecil dari Afrika, mengapa Eropa dan Asia sering disebut sebagai satu daratan Eurasia?",
-          diketahui: "Benua Eropa dan Benua Asia berada pada satu lempeng daratan yang menyambung.",
-          ditanya: "Batas pemisah alami antara Benua Asia dan Eropa",
-          pembahasan: `
-            Secara fisik, Asia dan Eropa tidak dipisahkan oleh samudra luas melainkan menyatu membentuk daratan <strong>Eurasia</strong>.<br>
-            Keduanya dipisahkan oleh batas alami berupa <strong>Pegunungan Ural</strong>, Laut Kaspia, Pegunungan Kaukasus, dan Laut Hitam.
-          `,
-          hasil: "Dipisahkan oleh Pegunungan Ural dan Laut Kaspia"
-        }
-      ],
-      cekPemahaman: [
-        {
-          id: "cp-ips-1",
-          pertanyaan: "Urutan benua dari yang terluas hingga yang terkecil di dunia adalah ...",
-          opsi: [
-            { label: "A", teks: "Asia - Afrika - Amerika - Eropa - Australia" },
-            { label: "B", teks: "Asia - Amerika - Afrika - Eropa - Australia" },
-            { label: "C", teks: "Amerika - Asia - Afrika - Australia - Eropa" },
-            { label: "D", teks: "Asia - Amerika - Eropa - Afrika - Australia" }
-          ],
-          kunci: "B",
-          penjelasan: "Urutan luas benua berpenghuni: Asia (±44 juta km²), Amerika (±42 juta km²), Afrika (±30 juta km²), Eropa (±10,3 juta km²), dan Australia (±8,9 juta km²)."
-        }
-      ]
-    },
-    {
-      id: "ips-bab-2",
-      no: 2,
-      judul: "Perubahan Sosial Budaya & Globalisasi",
-      mapel: "IPS",
-      kelas: "Kelas IX SMP",
-      kurikulum: "Kurikulum Merdeka / Fase D",
-      waktuBaca: "16 Menit Baca",
-      totalHalaman: 3,
-      capaian: [
-        "Membedakan bentuk perubahan sosial budaya berdasarkan waktu (evolusi/revolusi), pengaruh (kecil/besar), dan perencanaan.",
-        "Mengidentifikasi faktor pendorong dan penghambat perubahan sosial budaya.",
-        "Menganalisis dampak positif dan negatif globalisasi di bidang IPTEK, ekonomi, komunikasi, dan budaya."
-      ],
-      petaKonsep: "Bentuk Perubahan Sosial ➔ Faktor Penyebab & Penghambat ➔ Globalisasi ➔ Sikap Kritis Menghadapi Globalisasi",
-      materiHtml: `
-        <div class="module-section-card">
-          <div class="module-badge-topic">Bagian 1: Bentuk Perubahan Sosial Budaya</div>
-          <div class="formula-box">
-            <div class="formula-title">Klasifikasi Perubahan Sosial:</div>
-            <div class="formula-item">• Evolusi vs Revolusi: Evolusi berlangsung lambat (perubahan mata pencaharian), Revolusi berlangsung cepat (Revolusi Industri).</div>
-            <div class="formula-item">• Pengaruh Kecil vs Besar: Pengaruh kecil tidak mengubah struktur (tren gaya rambut), Pengaruh besar mengubah sendi masyarakat (industrialisasi).</div>
-            <div class="formula-item">• Direncanakan vs Tidak Direncanakan: Direncanakan (pembangunan jalan tol), Tidak direncanakan (bencana alam).</div>
-          </div>
-        </div>
-
-        <div class="module-section-card">
-          <div class="module-badge-topic">Bagian 2: Globalisasi & Dampak Negatifnya</div>
-          <p class="module-lead-text">
-            Globalisasi menjadikan dunia seakan tanpa batas (<em>borderless</em>) akibat kemajuan transportasi dan teknologi informasi.
-          </p>
-          <div class="formula-box">
-            <div class="formula-title">Tantangan & Dampak Negatif Globalisasi:</div>
-            <div class="formula-item">• Westernisasi: Meniru gaya hidup Barat secara berlebihan tanpa seleksi.</div>
-            <div class="formula-item">• Konsumerisme: Pola hidup boros dan membeli barang karena gengsi, bukan kebutuhan.</div>
-            <div class="formula-item">• Kesenjangan Sosial Ekonomi & Lunturnya Nilai Budaya Lokal.</div>
-          </div>
-          <div class="tips-box">
-            <strong>💡 Sikap Bijak (Glokalisasi):</strong><br>
-            Berpikir global namun tetap bertindak lokal: memanfaatkan teknologi digital untuk mempromosikan budaya, batik, dan produk UMKM Indonesia ke pasar dunia.
-          </div>
-        </div>
-      `,
-      contohSoal: [
-        {
-          no: 1,
-          judul: "Membedakan Modernisasi dan Westernisasi",
-          soal: "Seorang pelajar menggunakan aplikasi belajar daring untuk berdiskusi materi sekolah dengan temannya, sementara pelajar lain meniru gaya berpakaian dan pergaulan bebas budaya asing yang bertentangan dengan norma. Manakah yang termasuk modernisasi dan westernisasi?",
-          diketahui: "Perilaku 1: Memanfaatkan teknologi belajar. Perilaku 2: Meniru gaya hidup asing tanpa filter norma.",
-          ditanya: "Identifikasi modernisasi dan westernisasi",
-          pembahasan: `
-            • Memanfaatkan teknologi digital untuk efisiensi belajar adalah <strong>Modernisasi</strong> (berorientasi pada kemajuan IPTEK dan rasionalitas).<br>
-            • Meniru perilaku dan gaya hidup Barat secara mutlak tanpa menyaring nilai budayanya adalah <strong>Westernisasi</strong>.
-          `,
-          hasil: "Perilaku 1 = Modernisasi; Perilaku 2 = Westernisasi"
-        }
-      ],
-      cekPemahaman: [
-        {
-          id: "cp-ips-2",
-          pertanyaan: "Perubahan sosial budaya yang terjadi secara cepat dan menyangkut sendi-sendi pokok kehidupan masyarakat disebut ...",
-          opsi: [
-            { label: "A", teks: "Evolusi" },
-            { label: "B", teks: "Revolusi" },
-            { label: "C", teks: "Asimilasi" },
-            { label: "D", teks: "Akulturasi" }
-          ],
-          kunci: "B",
-          penjelasan: "Revolusi adalah perubahan sosial budaya yang berlangsung cepat dan mengubah dasar atau sendi-sendi pokok kehidupan masyarakat (contoh: Revolusi Industri)."
-        }
-      ]
-    },
-    {
-      id: "ips-bab-3",
-      no: 3,
-      judul: "Ketergantungan Antarruang & Pengaruhnya pada Ekonomi",
-      mapel: "IPS",
-      kelas: "Kelas IX SMP",
-      kurikulum: "Kurikulum Merdeka / Fase D",
-      waktuBaca: "18 Menit Baca",
-      totalHalaman: 3,
-      capaian: [
-        "Menjelaskan konsep perdagangan internasional beserta faktor pendorong dan hambatannya.",
-        "Memahami peran ekonomi kreatif dalam meningkatkan daya saing bangsa.",
-        "Mengidentifikasi pusat-pusat keunggulan ekonomi Indonesia (PT Freeport, Kilang Minyak, Batik) dan pasar bebas (MEA, AFTA, APEC)."
-      ],
-      petaKonsep: "Perdagangan Internasional (Ekspor-Impor) ➔ Ekonomi Kreatif ➔ Pusat Keunggulan Ekonomi ➔ Pasar Bebas",
-      materiHtml: `
-        <div class="module-section-card">
-          <div class="module-badge-topic">Bagian 1: Perdagangan Internasional</div>
-          <p class="module-lead-text">
-            Tidak ada negara yang dapat memenuhi seluruh kebutuhannya sendiri karena perbedaan sumber daya alam, iklim, dan penguasaan teknologi.
-          </p>
-          <div class="formula-box">
-            <div class="formula-title">Kebijakan & Hambatan Perdagangan:</div>
-            <div class="formula-item">• Ekspor: Menjual barang/jasa ke luar negeri (menghasilkan devisa).</div>
-            <div class="formula-item">• Impor: Membeli barang/jasa dari luar negeri.</div>
-            <div class="formula-item">• Proteksi (Tarif/Bea Masuk, Kuota, Larangan Impor): Kebijakan melindungi produsen dalam negeri.</div>
-            <div class="formula-item">• Dumping: Menjual barang di luar negeri lebih murah daripada di dalam negeri.</div>
-          </div>
-        </div>
-
-        <div class="module-section-card">
-          <div class="module-badge-topic">Bagian 2: Ekonomi Kreatif & Pasar Bebas</div>
-          <div class="formula-box">
-            <div class="formula-title">Ekonomi Kreatif & Organisasi Pasar Bebas:</div>
-            <div class="formula-item">• Ekonomi Kreatif: Mengandalkan ide, kreativitas, dan inovasi SDM (kuliner, fesyen, kriya, aplikasi/game, desain).</div>
-            <div class="formula-item">• MEA / AFTA: Kawasan perdagangan bebas di tingkat Asia Tenggara (ASEAN).</div>
-            <div class="formula-item">• APEC: Kerja sama ekonomi negara-negara lingkar Asia-Pasifik.</div>
-            <div class="formula-item">• WTO: Organisasi perdagangan dunia.</div>
-          </div>
-        </div>
-      `,
-      contohSoal: [
-        {
-          no: 1,
-          judul: "Tujuan Kebijakan Kuota Impor",
-          soal: "Pemerintah membatasi jumlah maksimal beras impor yang boleh masuk ke Indonesia pada musim panen raya. Kebijakan perdagangan apakah yang diterapkan pemerintah dan apa tujuannya?",
-          diketahui: "Pembatasan jumlah fisik barang impor pada waktu tertentu.",
-          ditanya: "Jenis kebijakan dan tujuannya",
-          pembahasan: `
-            Kebijakan pembatasan jumlah barang impor disebut <strong>Kuota Impor</strong>.<br>
-            Tujuannya adalah untuk menjaga kestabilan harga beras lokal agar <strong>petani dalam negeri tetap terlindungi</strong> dan tidak merugi saat panen raya.
-          `,
-          hasil: "Kuota Impor untuk melindungi produsen/petani dalam negeri"
-        }
-      ],
-      cekPemahaman: [
-        {
-          id: "cp-ips-3",
-          pertanyaan: "Kebijakan perdagangan internasional dengan cara menjual barang di luar negeri lebih murah dibandingkan harga di dalam negeri disebut ...",
-          opsi: [
-            { label: "A", teks: "Tarif" },
-            { label: "B", teks: "Kuota" },
-            { label: "C", teks: "Subsidi" },
-            { label: "D", teks: "Dumping" }
-          ],
-          kunci: "D",
-          penjelasan: "Dumping adalah politik harga menjual barang di pasar luar negeri lebih murah daripada harga di pasar dalam negeri untuk menguasai pasar ekspor."
-        }
-      ]
-    },
-    {
-      id: "ips-bab-4",
-      no: 4,
-      judul: "Masa Kemerdekaan hingga Masa Reformasi",
-      mapel: "IPS",
-      kelas: "Kelas IX SMP",
-      kurikulum: "Kurikulum Merdeka / Fase D",
-      waktuBaca: "20 Menit Baca",
-      totalHalaman: 3,
-      capaian: [
-        "Menjelaskan peristiwa sekitar Proklamasi 17 Agustus 1945 dan perjuangan mempertahankan kemerdekaan (diplomasi & fisik).",
-        "Membandingkan dinamika politik dan ekonomi pada masa Demokrasi Parlementer, Demokrasi Terpimpin, dan Orde Baru.",
-        "Menganalisis latar belakang lahirnya Era Reformasi 1998 dan perubahan ketatanegaraan Indonesia."
-      ],
-      petaKonsep: "Proklamasi 1945 ➔ Perjuangan Diplomasi (Linggarjati–KMB) ➔ Orde Lama & Orde Baru ➔ Reformasi 1998",
-      materiHtml: `
-        <div class="module-section-card">
-          <div class="module-badge-topic">Bagian 1: Proklamasi & Perjuangan Diplomasi</div>
-          <div class="formula-box">
-            <div class="formula-title">Urutan Peristiwa & Perundingan Penting:</div>
-            <div class="formula-item">• Rengasdengklok (16 Agustus 1945): Golongan muda mengamankan Soekarno-Hatta agar segera memproklamasikan kemerdekaan.</div>
-            <div class="formula-item">• Perundingan Linggarjati (1946) & Renville (1948): Perjuangan diplomasi mempertahankan kedaulatan RI.</div>
-            <div class="formula-item">• Konferensi Meja Bundar / KMB (1949): Belanda mengakui kedaulatan Indonesia (RIS).</div>
-          </div>
-        </div>
-
-        <div class="module-section-card">
-          <div class="module-badge-topic">Bagian 2: Orde Lama, Orde Baru, & Reformasi</div>
-          <div class="formula-box">
-            <div class="formula-title">Tonggak Sejarah Indonesia:</div>
-            <div class="formula-item">• Dekrit Presiden 5 Juli 1959: Menandai berakhirnya Demokrasi Parlementer dan dimulainya Demokrasi Terpimpin (kembali ke UUD 1945).</div>
-            <div class="formula-item">• Masa Orde Baru (1966–1998): Fokus pada stabilitas politik dan pembangunan ekonomi melalui Pelita (Pembangunan Lima Tahun).</div>
-            <div class="formula-item">• Era Reformasi (1998–sekarang): Dipicu krisis moneter 1997–1998 dan tuntutan pemberantasan KKN; lahirnya otonomi daerah, kebebasan pers, dan pemilu langsung.</div>
-          </div>
-        </div>
-      `,
-      contohSoal: [
-        {
-          no: 1,
-          judul: "Latar Belakang Peristiwa Rengasdengklok",
-          soal: "Mengapa golongan muda membawa Ir. Soekarno dan Drs. Moh. Hatta ke Rengasdengklok pada 16 Agustus 1945?",
-          diketahui: "Perbedaan pendapat antara golongan tua dan golongan muda setelah Jepang menyerah kepada Sekutu.",
-          ditanya: "Tujuan peristiwa Rengasdengklok",
-          pembahasan: `
-            Golongan muda ingin menjauhkan Soekarno-Hatta dari pengaruh dan tekanan militer Jepang di Jakarta, serta mendesak agar <strong>Proklamasi Kemerdekaan segera diumumkan atas kekuatan bangsa sendiri</strong> tanpa menunggu janji PPKI buatan Jepang.
-          `,
-          hasil: "Menjauhkan Soekarno-Hatta dari pengaruh Jepang dan mempercepat Proklamasi"
-        }
-      ],
-      cekPemahaman: [
-        {
-          id: "cp-ips-4",
-          pertanyaan: "Peristiwa bersejarah yang menandai pengakuan kedaulatan Indonesia oleh Kerajaan Belanda secara resmi pada akhir tahun 1949 adalah ...",
-          opsi: [
-            { label: "A", teks: "Perjanjian Linggarjati" },
-            { label: "B", teks: "Perjanjian Renville" },
-            { label: "C", teks: "Konferensi Meja Bundar (KMB)" },
-            { label: "D", teks: "Dekrit Presiden 5 Juli" }
-          ],
-          kunci: "C",
-          penjelasan: "Konferensi Meja Bundar (KMB) di Den Haag menghasilkan pengakuan kedaulatan Indonesia oleh Belanda pada 27 Desember 1949."
-        }
-      ]
-    },
-    {
-      id: "ips-bab-5",
-      no: 5,
-      judul: "Lembaga Sosial & Pelestarian Sumber Daya Alam",
-      mapel: "IPS",
-      kelas: "Kelas IX SMP",
-      kurikulum: "Kurikulum Merdeka / Fase D",
-      waktuBaca: "15 Menit Baca",
-      totalHalaman: 3,
-      capaian: [
-        "Mengidentifikasi jenis dan fungsi lembaga sosial (keluarga, agama, ekonomi, pendidikan, politik).",
-        "Memahami prinsip pengelolaan sumber daya alam berkelanjutan (pembangunan berwawasan lingkungan).",
-        "Merancang langkah pelestarian SDA dan mitigasi kerusakan lingkungan di sekitar sekolah dan masyarakat."
-      ],
-      petaKonsep: "5 Jenis Lembaga Sosial ➔ Pengendalian Sosial ➔ Pembangunan Berkelanjutan ➔ Pelestarian SDA",
-      materiHtml: `
-        <div class="module-section-card">
-          <div class="module-badge-topic">Bagian 1: Peran Lembaga Sosial</div>
-          <div class="formula-box">
-            <div class="formula-title">5 Lembaga Sosial Utama:</div>
-            <div class="formula-item">1. Lembaga Keluarga: Unit terkecil tempat sosialisasi awal, kasih sayang, dan perlindungan.</div>
-            <div class="formula-item">2. Lembaga Pendidikan: Mewariskan ilmu pengetahuan, keterampilan, dan nilai moral.</div>
-            <div class="formula-item">3. Lembaga Ekonomi: Mengatur produksi, distribusi, dan konsumsi kebutuhan hidup.</div>
-            <div class="formula-item">4. Lembaga Agama: Memberi pedoman moral, ketenangan batin, dan hubungan dengan Tuhan.</div>
-            <div class="formula-item">5. Lembaga Politik: Mengatur kekuasaan, ketertiban hukum, dan pelayanan publik.</div>
-          </div>
-        </div>
-
-        <div class="module-section-card">
-          <div class="module-badge-topic">Bagian 2: Pelestarian SDA Berkelanjutan</div>
-          <p class="module-lead-text">
-            Pembangunan berkelanjutan memenuhi kebutuhan generasi sekarang tanpa mengorbankan hak generasi mendatang.
-          </p>
-          <div class="formula-box">
-            <div class="formula-title">Prinsip 4R & Konservasi:</div>
-            <div class="formula-item">• Reduce (Mengurangi), Reuse (Menggunakan ulang), Recycle (Mendaur ulang), Replace (Mengganti dengan ramah lingkungan).</div>
-            <div class="formula-item">• Reboisasi hutan gundul, sistem tebang pilih, serta penggunaan energi terbarukan (surya, angin, air).</div>
-          </div>
-        </div>
-      `,
-      contohSoal: [
-        {
-          no: 1,
-          judul: "Penerapan Prinsip 4R di Sekolah",
-          soal: "Siswa Kelas 9B membawa botol minum (tumbler) sendiri dari rumah sehingga mengurangi pembelian air minum kemasan plastik sekali pakai. Prinsip pelestarian lingkungan apakah yang diterapkan?",
-          diketahui: "Menggunakan tumbler untuk menekan jumlah sampah plastik sekali pakai.",
-          ditanya: "Jenis prinsip 4R",
-          pembahasan: `
-            Membawa botol minum pribadi yang dapat dipakai berulang kali bertujuan <strong>mengurangi (Reduce)</strong> timbulan sampah plastik sekali pakai sekaligus menerapkan <strong>Reuse</strong>.
-          `,
-          hasil: "Reduce (mengurangi sampah plastik) dan Reuse"
-        }
-      ],
-      cekPemahaman: [
-        {
-          id: "cp-ips-5",
-          pertanyaan: "Lembaga sosial yang berfungsi sebagai wadah sosialisasi pertama dan utama bagi seorang anak sebelum mengenal masyarakat luas adalah ...",
-          opsi: [
-            { label: "A", teks: "Lembaga Pendidikan" },
-            { label: "B", teks: "Lembaga Keluarga" },
-            { label: "C", teks: "Lembaga Ekonomi" },
-            { label: "D", teks: "Lembaga Politik" }
-          ],
-          kunci: "B",
-          penjelasan: "Keluarga adalah agen sosialisasi primer (pertama dan utama) yang membentuk kepribadian, bahasa, dan nilai dasar seorang anak."
-        }
-      ]
-    }
   ]
 };
 
@@ -3351,4 +2452,101 @@ initialData.levelData = {
       }
     ]
   }
+};
+
+// ==========================================================================
+// KONFIGURASI MULAI DARI 0 (MODUL & TUGAS KOSONG) + JADWAL REALISTIS
+// ==========================================================================
+initialData.user = {
+  ...initialData.user,
+  role: "murid",
+  level: "9",
+  kelas: "9B",
+  detailLain: "Tahun Ajaran 2025/2026 • Semester Ganjil",
+  email: "murid@edusmart.sch.id",
+  streakHari: 0,
+  targetHarianPersen: 0,
+  targetHarianTeks: "0 materi selesai",
+  waktuBelajarHariIni: "0j 0m",
+  poin: 0,
+  peringkatKelas: 1
+};
+
+// Kosongkan semua modul & tugas awal agar mulai benar-benar dari 0
+initialData.mapelUtama = initialData.mapelUtama.map(m => ({
+  ...m,
+  totalBab: 0,
+  progress: 0,
+  babList: []
+}));
+initialData.tugasList = [];
+initialData.notifikasiList = [];
+initialData.lencanaList = [];
+
+if (initialData.levelData) {
+  ["7", "8"].forEach(lvl => {
+    if (initialData.levelData[lvl]) {
+      initialData.levelData[lvl].babByMapel = {};
+      initialData.levelData[lvl].modules = {};
+      initialData.levelData[lvl].tugasList = [];
+    }
+  });
+}
+
+// Jadwal Pelajaran Fungsional & Sesuai Jam Sekolah (07.00 - 15.15)
+initialData.jadwal = {
+  Senin: [
+    { id: "j-sen-1", jam: "07.00 - 07.40", mapel: "Upacara Bendera & Pembiasaan", ruang: "Lapangan Sekolah", guru: "Wali Kelas", icon: "🏫" },
+    { id: "j-sen-2", jam: "07.40 - 09.00", mapel: "Matematika", ruang: "Ruang Kelas {kelas}", guru: "Budi Santoso, S.Pd", icon: "📐" },
+    { id: "j-sen-3", jam: "09.00 - 09.30", mapel: "Istirahat Pagi & Sholat Dhuha", ruang: "Masjid / Kantin", guru: "Istirahat", icon: "🥪" },
+    { id: "j-sen-4", jam: "09.30 - 10.50", mapel: "Bahasa Indonesia", ruang: "Ruang Kelas {kelas}", guru: "Ratna Sari, M.Pd", icon: "📚" },
+    { id: "j-sen-5", jam: "10.50 - 12.00", mapel: "Al-Qur'an / Tahfidz", ruang: "Ruang Kelas {kelas}", guru: "Ustadz H. Ahmad, Lc", icon: "📖" },
+    { id: "j-sen-6", jam: "12.00 - 12.45", mapel: "Istirahat & Sholat Dzuhur", ruang: "Masjid Sekolah", guru: "Pembiasaan Ibadah", icon: "🕌" },
+    { id: "j-sen-7", jam: "12.45 - 14.05", mapel: "IPA", ruang: "Lab IPA / Kelas {kelas}", guru: "Dra. Siti Rahmah, M.Pd", icon: "🔬" },
+    { id: "j-sen-8", jam: "14.05 - 15.00", mapel: "Bahasa Sunda", ruang: "Ruang Kelas {kelas}", guru: "Dra. Yuyun Rohanah", icon: "🎋" },
+    { id: "j-sen-9", jam: "15.00 - 15.15", mapel: "Sholat Ashar & Pulang", ruang: "Masjid Sekolah", guru: "Pembiasaan Ibadah", icon: "🕌" }
+  ],
+  Selasa: [
+    { id: "j-sel-1", jam: "07.00 - 07.30", mapel: "Tadarus Pagi & Dhuha", ruang: "Ruang Kelas {kelas}", guru: "Wali Kelas", icon: "📖" },
+    { id: "j-sel-2", jam: "07.30 - 08.50", mapel: "IPA", ruang: "Lab IPA / Kelas {kelas}", guru: "Dra. Siti Rahmah, M.Pd", icon: "🔬" },
+    { id: "j-sel-3", jam: "08.50 - 09.30", mapel: "PAI & Budi Pekerti", ruang: "Ruang Kelas {kelas}", guru: "H. Abdul Somad, M.Pd.I", icon: "🕌" },
+    { id: "j-sel-4", jam: "09.30 - 10.00", mapel: "Istirahat Pagi", ruang: "Kantin Sekolah", guru: "Istirahat", icon: "🥪" },
+    { id: "j-sel-5", jam: "10.00 - 11.20", mapel: "Bahasa Inggris", ruang: "Ruang Kelas {kelas}", guru: "Sarah Wijaya, M.Hum", icon: "🌏" },
+    { id: "j-sel-6", jam: "11.20 - 12.00", mapel: "Bimbingan Konseling (BK)", ruang: "Ruang BK / Kelas {kelas}", guru: "Rina Kusuma, S.Psi", icon: "🤝" },
+    { id: "j-sel-7", jam: "12.00 - 12.45", mapel: "Istirahat & Sholat Dzuhur", ruang: "Masjid Sekolah", guru: "Pembiasaan Ibadah", icon: "🕌" },
+    { id: "j-sel-8", jam: "12.45 - 14.05", mapel: "IPS", ruang: "Ruang Kelas {kelas}", guru: "Drs. M. Ridwan", icon: "🌍" },
+    { id: "j-sel-9", jam: "14.05 - 15.00", mapel: "Seni Budaya", ruang: "Ruang Seni / Kelas {kelas}", guru: "Tim Seni Budaya", icon: "🎨" }
+  ],
+  Rabu: [
+    { id: "j-rab-1", jam: "07.00 - 07.30", mapel: "Tadarus Pagi & Dhuha", ruang: "Ruang Kelas {kelas}", guru: "Wali Kelas", icon: "📖" },
+    { id: "j-rab-2", jam: "07.30 - 08.50", mapel: "Matematika", ruang: "Ruang Kelas {kelas}", guru: "Budi Santoso, S.Pd", icon: "📐" },
+    { id: "j-rab-3", jam: "08.50 - 09.30", mapel: "Al-Qur'an / Tahfidz", ruang: "Ruang Kelas {kelas}", guru: "Ustadz H. Ahmad, Lc", icon: "📖" },
+    { id: "j-rab-4", jam: "09.30 - 10.00", mapel: "Istirahat Pagi", ruang: "Kantin Sekolah", guru: "Istirahat", icon: "🥪" },
+    { id: "j-rab-5", jam: "10.00 - 11.20", mapel: "Bahasa Arab", ruang: "Ruang Kelas {kelas}", guru: "Ustadz Faisal, Lc, M.Ag", icon: "📜" },
+    { id: "j-rab-6", jam: "11.20 - 12.00", mapel: "Pendidikan Pancasila", ruang: "Ruang Kelas {kelas}", guru: "Drs. Hendro Wibowo", icon: "🇮🇩" },
+    { id: "j-rab-7", jam: "12.00 - 12.45", mapel: "Istirahat & Sholat Dzuhur", ruang: "Masjid Sekolah", guru: "Pembiasaan Ibadah", icon: "🕌" },
+    { id: "j-rab-8", jam: "12.45 - 14.05", mapel: "Bahasa Inggris", ruang: "Ruang Kelas {kelas}", guru: "Sarah Wijaya, M.Hum", icon: "🌏" },
+    { id: "j-rab-9", jam: "14.05 - 15.00", mapel: "Informatika", ruang: "Lab Komputer", guru: "Fajar Nugraha, S.Kom", icon: "💻" }
+  ],
+  Kamis: [
+    { id: "j-kam-1", jam: "07.00 - 07.30", mapel: "Tadarus Pagi & Dhuha", ruang: "Ruang Kelas {kelas}", guru: "Wali Kelas", icon: "📖" },
+    { id: "j-kam-2", jam: "07.30 - 08.50", mapel: "Bahasa Indonesia", ruang: "Ruang Kelas {kelas}", guru: "Ratna Sari, M.Pd", icon: "📚" },
+    { id: "j-kam-3", jam: "08.50 - 09.30", mapel: "IPS", ruang: "Ruang Kelas {kelas}", guru: "Drs. M. Ridwan", icon: "🌍" },
+    { id: "j-kam-4", jam: "09.30 - 10.00", mapel: "Istirahat Pagi", ruang: "Kantin Sekolah", guru: "Istirahat", icon: "🥪" },
+    { id: "j-kam-5", jam: "10.00 - 11.20", mapel: "Matematika", ruang: "Ruang Kelas {kelas}", guru: "Budi Santoso, S.Pd", icon: "📐" },
+    { id: "j-kam-6", jam: "11.20 - 12.00", mapel: "Al-Qur'an / Tahfidz", ruang: "Ruang Kelas {kelas}", guru: "Ustadz H. Ahmad, Lc", icon: "📖" },
+    { id: "j-kam-7", jam: "12.00 - 12.45", mapel: "Istirahat & Sholat Dzuhur", ruang: "Masjid Sekolah", guru: "Pembiasaan Ibadah", icon: "🕌" },
+    { id: "j-kam-8", jam: "12.45 - 14.05", mapel: "PAI & Budi Pekerti", ruang: "Ruang Kelas {kelas}", guru: "H. Abdul Somad, M.Pd.I", icon: "🕌" },
+    { id: "j-kam-9", jam: "14.05 - 15.00", mapel: "Ekstrakurikuler / Proyek P5", ruang: "Lingkungan Sekolah", guru: "Tim Pembina", icon: "🌱" }
+  ],
+  Jumat: [
+    { id: "j-jum-1", jam: "07.00 - 07.30", mapel: "Pembiasaan Pagi & Kultum", ruang: "Lapangan / Masjid", guru: "Wali Kelas", icon: "🏫" },
+    { id: "j-jum-2", jam: "07.30 - 08.50", mapel: "PJOK (Olahraga)", ruang: "Lapangan Olahraga", guru: "Bambang Pamungkas, S.Pd", icon: "🏃" },
+    { id: "j-jum-3", jam: "08.50 - 09.30", mapel: "Al-Qur'an / Tahfidz", ruang: "Ruang Kelas {kelas}", guru: "Ustadz H. Ahmad, Lc", icon: "📖" },
+    { id: "j-jum-4", jam: "09.30 - 10.00", mapel: "Istirahat Pagi", ruang: "Kantin Sekolah", guru: "Istirahat", icon: "🥪" },
+    { id: "j-jum-5", jam: "10.00 - 11.20", mapel: "IPA", ruang: "Lab IPA / Kelas {kelas}", guru: "Dra. Siti Rahmah, M.Pd", icon: "🔬" },
+    { id: "j-jum-6", jam: "11.20 - 13.00", mapel: "Sholat Jumat & Istirahat", ruang: "Masjid Utama Sekolah", guru: "Dewan Kemakmuran Masjid", icon: "🕌" },
+    { id: "j-jum-7", jam: "13.00 - 14.15", mapel: "Bahasa Arab", ruang: "Ruang Kelas {kelas}", guru: "Ustadz Faisal, Lc, M.Ag", icon: "📜" },
+    { id: "j-jum-8", jam: "14.15 - 14.45", mapel: "Doa Penutup & Pulang", ruang: "Ruang Kelas {kelas}", guru: "Wali Kelas", icon: "🏫" }
+  ]
 };
